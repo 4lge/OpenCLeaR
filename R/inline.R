@@ -157,7 +157,7 @@ inlineCxxPluginDouble <- function(...) {
     return(settings)
 }
 
-## helper function for inlineCL:
+## helper functions for inlineCL:
 
 .resolve_math_lib_files <- function(math_lib) {
     if (isFALSE(math_lib) || is.null(math_lib) || length(math_lib) == 0L) {
@@ -195,7 +195,32 @@ inlineCxxPluginDouble <- function(...) {
     }, character(1L), USE.NAMES = FALSE)
 }
 
+.resolve_pkg_asset <- function(spec, subdir, label) {
+    if (grepl("::", spec, fixed = TRUE)) {
+        parts <- strsplit(spec, "::", fixed = TRUE)[[1L]]
+        if (length(parts) != 2L || !nzchar(parts[1L]) || !nzchar(parts[2L])) {
+            stop(paste0(" [OpenCLeaR] Invalid package ", label, " specification: ", spec))
+        }
+        pkg_file <- system.file(subdir, parts[2L], package = parts[1L])
+        if (!nzchar(pkg_file) || !file.exists(pkg_file)) {
+            stop(paste0(" [OpenCLeaR] ", label, " '", parts[2L], "' not found in package '", parts[1L], "'."))
+        }
+        return(normalizePath(pkg_file, winslash = "/"))
+    } else if (startsWith(spec, "./") || startsWith(spec, ".\\") || startsWith(spec, "../")) {
+        if (!file.exists(spec)) {
+            stop(paste0(" [OpenCLeaR] Explicitly requested local ", label, " not found: ", spec))
+        }
+        return(normalizePath(spec, winslash = "/"))
+    } else {
+        pkg_file <- system.file(subdir, spec, package = "OpenCLeaR")
+        if (!nzchar(pkg_file) || !file.exists(pkg_file)) {
+            stop(paste0(" [OpenCLeaR] ", label, " not found in package repository: ", spec))
+        }
+        return(normalizePath(pkg_file, winslash = "/"))
+    }
+}
 
+ 
 ##' Generic GPGPU JIT compiled function for OpenCL access
 ##'
 ##' @param signature Named list or vector of R arguments (like inline::cxxfunction)
@@ -426,42 +451,15 @@ inlineCL <- function(signature, kernel_file, interface_file, debug = FALSE, math
     })
 
     ## =========================================================================
-    ## switch between local kernel and kernel in library install path (*.cl)
+    ## switch between local kernel and kernel in a library install path (*.cl)
     ## =========================================================================
-    is_local_kernel <- startsWith(kernel_file, "./") || startsWith(kernel_file, ".\\")
-    if (is_local_kernel) {
-        if (file.exists(kernel_file)) {
-            kernel_path_final <- kernel_file
-        } else {
-            stop(paste0(" [OpenCLeaR] Explicitly requested local kernel file not found: ", kernel_file))
-        }
-    } else {
-        package_kernel <- system.file("kernel", kernel_file, package = "OpenCLeaR")
-        if (package_kernel != "" && file.exists(package_kernel)) {
-            kernel_path_final <- package_kernel
-        } else {
-            stop(paste0(" [OpenCLeaR] Kernel file not found in package repository: ", kernel_file))
-        }
-    }
+    kernel_path_final <- .resolve_pkg_asset(kernel_file, "kernel", "Kernel file")
     cl_source <- paste(readLines(kernel_path_final, warn = FALSE), collapse = "\n")
 
     ## =========================================================================
-    ## switch between local interface and interface in library install path (*.cpp)
+    ## switch between local interface and interface in a library install path (*.cpp)
     ## =========================================================================
-    if (startsWith(interface_file, "./") || startsWith(interface_file, ".\\")) {
-        if (file.exists(interface_file)) {
-            interface_path_final <- interface_file
-        } else {
-            stop(paste0(" [OpenCLeaR] Explicitly requested local interface file not found: ", interface_file))
-        }
-    } else {
-        package_interface <- system.file("interface", interface_file, package = "OpenCLeaR")
-        if (package_interface != "" && file.exists(package_interface)) {
-            interface_path_final <- package_interface
-        } else {
-            stop(paste0(" [OpenCLeaR] Interface file not found in package repository: ", interface_file))
-        }
-    }
+    interface_path_final <- .resolve_pkg_asset(interface_file, "interface", "Interface file")
     cpp_source <- paste(readLines(interface_path_final, warn = FALSE), collapse = "\n")
     ## =========================================================================
     ## FP32 / FP64 switch
@@ -532,18 +530,13 @@ inlineCL <- function(signature, kernel_file, interface_file, debug = FALSE, math
     full_cl_code <- paste0(
         "    Rcpp::Function system_file(\"system.file\");\n",
         "    std::string compiler_dir = Rcpp::as<std::string>(system_file(\"bin\", Rcpp::Named(\"package\") = \"OpenCLeaR\"));\n",
-        ## Set the kernel path dynamically depending on local or global kernel.
-        if (is_local_kernel) {
-            "    std::string kernel_dir  = \".\";\n"
-        } else {
-            "    std::string kernel_dir  = Rcpp::as<std::string>(system_file(\"kernel\", Rcpp::Named(\"package\") = \"OpenCLeaR\"));\n"
-        },
+        "    std::string kernel_dir  = \"", normalizePath(dirname(kernel_path_final), winslash = "/"), "\";\n",
         ## STEP 1: Commit path to device object BEFORE the JIT compiler pipeline starts!
         "    device->set_kernel_path(kernel_dir);\n",
-        "    device->set_kernel_file(\"", kernel_file, "\");\n",
-        "    device->set_kernel_name(\"", kernel_file, "\");\n",
-	      ## add build options, currently used for RNGkind
-	      "    device->set_build_options(\"", build_opt_str, "\");\n",
+        "    device->set_kernel_file(\"", basename(kernel_path_final), "\");\n",
+        "    device->set_kernel_name(\"", basename(kernel_path_final), "\");\n",
+        ## add build options, currently used for RNGkind
+ 	    "    device->set_build_options(\"", build_opt_str, "\");\n",
         "    device->initialize_binary_cache_path();\n",
         if (isTRUE(force_float)) {
             "    device->info.is_fp64_capable = 0;\n"
@@ -807,7 +800,10 @@ oclFunction <- function(signature, kernel_file, interface_file, math_lib = TRUE,
 	  raw_sig <- paste(basename(resolved_libs), mtimes, collapse = "_")
 	  paste0("_lib", sum(utf8ToInt(raw_sig)) %% 1000000L)
 	}
-        src_files  <- c(kernel_file, interface_file)
+        src_files  <- c(
+          .resolve_pkg_asset(kernel_file, "kernel", "Kernel file"),
+          .resolve_pkg_asset(interface_file, "interface", "Interface file")
+        )        
         src_mtimes <- as.character(as.integer(file.info(src_files)$mtime))
         src_sig    <- paste0("_src", sum(utf8ToInt(paste(basename(src_files), src_mtimes, collapse = "_"))) %% 1000000L)
         ## Unique cache key for this specific device compilation
