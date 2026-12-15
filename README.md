@@ -154,10 +154,14 @@ provided a functional OpenCL ICD runtime is installed.
 * **Linux:** Nvidia CUDA OpenCL, Intel oneAPI OpenCL (CPU & GPU), AMD
   ROCm OpenCL, and PoCL (CPU).
 * **macOS / Legacy OS X:** Apple OpenCL Framework (CL 1.2) on Intel
-  Macs (AMD Radeon / Intel UHD GPUs) and Apple Silicon
-  M-series. *(Note: Intel CPUs on macOS >= 11 are intentionally
+  Macs (AMD Radeon / Intel UHD GPUs / Nvidia GPUs) and Apple Silicon
+  M-series. *(Note 1: Intel CPUs on macOS >= 11 are intentionally
   filtered out because Apple's OpenCL CPU runtime returns non-portable
-  CVMS references instead of standalone binaries).*
+  CVMS references instead of standalone binaries).* *(Note 2: When
+  running on legacy systems with Nvidia hardware and OSX <=10.13 you
+  need rather modern compilers setup via homebrew or macports in
+  /usr/local or /opt/local , try to get the latest possible version
+  there.)*
 * **Windows:** Nvidia CUDA OpenCL and Intel oneAPI OpenCL. *(If no
   OpenCL runtime is present at build time, compilation still succeeds
   via the bundled Khronos OpenCL ICD Loader).*
@@ -302,7 +306,7 @@ versions)*.
    Khronos ICD loader but it  will fail to use OpenCL.
 
 Note that you can efficiently use **Scoop** (`https://scoop.sh`), an `apt` or `port` like installer,
-under Windows too. 
+under Windows to complete this task (maybe switch your R installation completely to scoop). 
 
 To set up the complete build chain via **Scoop**, open PowerShell and run:
 ```powershell
@@ -336,9 +340,9 @@ remotes::install_github("4lge/OpenCLeaR")
 ### 🔧 3. Linux / AMD ROCm Tuning (GPUs & APUs)
 
 Note that for ROCm to be usable you need to have AMDs `rocm-llvm`
-package installed because the OpenCL compiler inluded in package
+package installed because the OpenCL compiler inlcuded in package
 OpenCLeaR (ocl_compiler{,.exe}) resorts to /opt/rocm/bin/clang for
-kernbel compilation.
+kernel compilation.
 
 When running long-running OpenCL kernels or large memory allocations
 on AMD hardware under Linux (especially recent RDNA 3 / 3.5 APUs such
