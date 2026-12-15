@@ -33,20 +33,22 @@ ___
   dependency. It is tested across Linux, macOS and Windows platforms
   and makes OpenCL platforms based on NVIDIA CUDA, AMD ROCm, Intel
   oneAPI (CPU & GPU), Apple OpenCL Framework (macOS Apple
-  Silicon/Intel), and headless Portable Compute Layers (PoCL) useable.
+  Silicon/Intel), and vendor agnostic Portable Computing Language (PoCL) 
+  useable.
 - ✅ **C++ Abstraction of low level OpenCL work:** Easy access to
   lowlevel OpenCL interface is available via a C++ interface taken
-  from (a fork of) **OpenCL-Wrapper** featuring `Device`, `Memory` and
-  `Kernel` classes.
+  from (a fork of) ** ProjectPhysX/OpenCL-Wrapper** featuring `Device`, `Memory` and
+  `Kernel` classes, originating from `https://github.com/ProjectPhysX/OpenCL-Wrapper`
 - ✅ **Built-in OpenCL C Library:** OpenCL kernels have optional
   access to a kernel library providing some alternatives to R/Rcpp
-  functions. This currently covers a collection of r|d|p<distribution>
-  functions like rnorm, dnorm, pnorm, qmvnorm ... Some linear algebra
-  functions are also available enabling full Generalized Least Squares
-  (`wls_gls_fit`) and Cholesky decomposition workflows.
-  Via the `math_lib` argument, you can also chain multiple helper
-  libraries in order across packages and local files, e.g.,
-  `math_lib = c("libkernel.cl", "./mylib.cl", "otherpkg::extra.cl")`.
+  functions. This currently covers a collection of
+  `r|d|p|q<distribution>` functions like `rnorm`, `dnorm`, `pnorm`,
+  `qmvnorm` and so on.  Some linear algebra functions are also
+  available currently enabling full Generalized Least Squares
+  (`wls_gls_fit`) and Cholesky decomposition workflows.  Via the
+  `math_lib` argument, you can also extend and chain multiple helper libraries in
+  order across packages and local files, e.g., `math_lib =
+  c("libkernel.cl", "./mylib.cl", "otherpkg::extra.cl")`.
 - ✅ **Persistent Binary Cache Management:** Utilizes scoped
   Immediately Invoked Function Expression (IIFE) closure patterns to
   cache compiled device binaries within the active R session,
@@ -54,8 +56,7 @@ ___
   binaries are also cached in a subdirectory structure located at
   `.cl_cache` in the working directory.
 - ✅**Modern C++20 Compliance:** Fully engineered for modern
-  toolchains (GCC >= 14, MSVC) via explicit `[this]` lambda
-  init-captures inside the host memory layers, guaranteeing clean,
+  toolchains (GCC >= 14, MSVC) guaranteeing clean,
   warning-free CRAN package checks. But it also detects and works on older 
   setups like legacy OSX 10.11 to 10.13 using decade old NVidia hardware.
 ___
@@ -168,6 +169,10 @@ provided a functional OpenCL ICD runtime is installed.
   execution fails due to incomplete OpenCL support in the Mesa `v3d`
   driver.
 
+### Yet to be tested Platforms
+
+* **Nvidia TEGRA** TBD
+
 ___
 ## 📦 Installation & System Prerequisites
 
@@ -180,7 +185,7 @@ R package.
 
 Choose your operating system to set up the build chain and OpenCL runtime:
 
-#### 🐧 Linux (Ubuntu / Debian / Pop!_OS)
+#### 🐧 Linux (Ubuntu / Debian / Mint)
 Install the essential compiler tools, **CMake**, and standard OpenCL headers:
 ```bash
 sudo apt update
@@ -190,9 +195,7 @@ sudo apt install build-essential cmake opencl-headers
 To enable hardware-level execution, fetch the production-ready compute
 runtimes matching your silicon:
 
-##### ▪ NVIDIA CUDA OpenCL (GeForce, RTX, Tesla, Quadro)
-
-##### ▪ NVIDIA CUDA OpenCL (GeForce, RTX, Tesla)
+##### ▪ NVIDIA CUDA OpenCL  (NVIDIA GPUs and TEGRA SOCs)
 
 Do not install the stripped-down Ubuntu upstream drivers. Set up the
 official NVIDIA network repository to get the full deployment kit
@@ -215,8 +218,8 @@ sudo apt install cuda-drivers-target-opencl opencl-icd-loaders
 
 ##### ▪ AMD ROCm OpenCL (Radeon GPUs, Ryzen APUs / Strix Halo)
 
-To prevent driver signature and scheduling mismatches, hook up the
-official AMD package manager structures:
+To prevent driver signature and scheduling mismatches, use the
+official AMD packages:
 
 ```bash
 # 1. Download and map the AMD repository signing key
@@ -251,11 +254,13 @@ sudo apt update
 sudo apt install intel-oneapi-runtime-opencl
 ```
 
-##### ▪ PoCL (Headless Server / Hardware-Independent CPU Fallback)
+Alternatively use the full Intel oneAPI stack.
 
-If you operate in pure sandbox virtualizations or non-accelerated CI
-runners without access to physical silicon, run the Portable Compute
-Layer vendor package:
+##### ▪ PoCL (Hardware-Independent CPU Fallback)
+
+If you operate in pure headless sandbox virtualizations or non-accelerated CI
+runners without access to physical silicon, run the Portable Computing
+Language (PoCL) vendor package:
 
 ```bash
 sudo apt install pocl-opencl-icd
@@ -265,22 +270,19 @@ sudo apt install pocl-opencl-icd
 You can set up the build chain either via **Homebrew** or
 **MacPorts**:
 
+Ensure the Xcode command-line compiler tools are installed:
+```bash
+xcode-select --install
+```
+
 ##### Using Homebrew:
-1. Install the Xcode command-line compiler tools:
-   ```bash
-   xcode-select --install
-   ```
-2. Install **CMake**:
+   Install **CMake**:
    ```bash
    brew install cmake
    ```
 
 ##### Using MacPorts:
-1. Install the Xcode command-line compiler tools:
-   ```bash
-   xcode-select --install
-   ```
-2. Install **CMake**:
+   Install **CMake**:
    ```bash
    sudo port install cmake
    ```
@@ -297,9 +299,10 @@ versions)*.
 3. Ensure an OpenCL ICD provider is active (e.g., via NVIDIA CUDA or
    Intel oneAPI). If no hardware driver is present at compile time,
    OpenCLeaR safely falls back to compiling via its bundled static
-   Khronos ICD loader.
+   Khronos ICD loader but it  will fail to use OpenCL.
 
-Note that you can efficiently use **Scoop**, an `apt` or `port` like installer, under Windows too. 
+Note that you can efficiently use **Scoop** (`https://scoop.sh`), an `apt` or `port` like installer,
+under Windows too. 
 
 To set up the complete build chain via **Scoop**, open PowerShell and run:
 ```powershell
@@ -331,6 +334,11 @@ remotes::install_github("4lge/OpenCLeaR")
 
 
 ### 🔧 3. Linux / AMD ROCm Tuning (GPUs & APUs)
+
+Note that for ROCm to be usable you need to have AMDs `rocm-llvm`
+package installed because the OpenCL compiler inluded in package
+OpenCLeaR (ocl_compiler{,.exe}) resorts to /opt/rocm/bin/clang for
+kernbel compilation.
 
 When running long-running OpenCL kernels or large memory allocations
 on AMD hardware under Linux (especially recent RDNA 3 / 3.5 APUs such
@@ -368,6 +376,7 @@ adjustments:
    *(Note: Modern kernels use `ttm.*` instead of the deprecated
    `amdttm.*` or `amdgpu.gttsize` parameters).*
 
+
 ### 4. Portability Note: 64-Bit Integers (`long long`) & Private Memory on Apple Silicon (macOS Metal)
 
 When writing OpenCL kernels intended to run seamlessly across
@@ -404,11 +413,11 @@ fail silently without a compiler syntax error:
 
 ## 🧪 Example Use Case: Inverse Distance Weighting (IDW)
 
-The core strength of **OpenCLeaR** is `oclFunction()`. It automates
+The core function of **OpenCLeaR** is `oclFunction()`. It automates
 compiling an OpenCL C kernel alongside an Rcpp wrapper. It creates a
 self-adapting, JIT-compiled function that manages hardware precision
 shifts (FP32/FP64) internally and utilizes an optimized global RAM
-cache.
+cache. 
 
 ### 1. The OpenCL Kernel (`inst/kernel/idw_kernel.cl`)
 
@@ -549,6 +558,9 @@ idwOCL <- (function() {
 })()
 ```
 
+### TODO: add example using `libkerenl.cl`
+
+... TBD
 
 ## Last R CMD check result
 

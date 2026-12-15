@@ -3,12 +3,15 @@ title: "OpenCLeaR Introduction: From Vector Addition to Multi-Epoch Neural Netwo
 author: "OpenCLeaR Developer"
 date: "`r Sys.Date()`"
 output:
+    pdf_document: 
+        toc: true
+        latex_engine: xelatex        
     rmarkdown::html_vignette:
         mathjax: "default"
 vignette: >
+  %\VignetteEncoding{UTF-8}
   %\VignetteIndexEntry{OpenCLeaR Introduction: From Vector Addition to Multi-Epoch Neural Network Training}
   %\VignetteEngine{knitr::rmarkdown}
-  %\VignetteEncoding{UTF-8}
 ---
 
 ```{r setup, include=FALSE}

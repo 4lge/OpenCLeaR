@@ -4,6 +4,9 @@ subtitle: "High-Performance Voxel Dispersion Modeling over Complex Topographies"
 author: "OpenCLeaR Development Team"
 date: "`r Sys.Date()`"
 output: 
+  pdf_document: 
+    toc: true  
+    latex_engine: xelatex  
   html_document:
     toc: true
     toc_depth: 3

@@ -4,13 +4,15 @@ subtitle: "Breaking the Static Compilation Barrier in Parallel R Packages"
 author: "OpenCLeaR Developer"
 date: "`r Sys.Date()`"
 output:
+  pdf_document: 
+    toc: true    
   rmarkdown::html_vignette:
     toc: true
     mathjax: "default"
 vignette: >
+  %\VignetteEncoding{UTF-8}
   %\VignetteIndexEntry{OpenCLeaR: Architectural Internals and Runtime JIT Compilation}
   %\VignetteEngine{knitr::rmarkdown}
-  %\VignetteEncoding{UTF-8}
 ---
 
 ```{r setup, include=FALSE}
@@ -411,14 +413,21 @@ processor cores.
 
 ---
 
-## 4. Minimal Validation Baseline: Dynamic IDW
+## 4. OpenCL kernel libraries
+
+TODO: introduce the default library providing R like ditriubution functions:
+ + dunif/punif/qunif/runif, ... *norm, *mvnorm, ...
+ + gls solvers
+ + machanism to use kernel libraries across different (OpenCLeaR dependent) libaries 
+
+## 5. Minimal Validation Baseline: Dynamic IDW
 
 To demonstrate the structural purity of the concept, we establish a
 minimal validation baseline using the Inverse Distance Weighting (IDW)
 kernel introduced above.
 
 
-### 4.1. Executing the Example
+### 5.1. Executing the Example
 
 Through the abstraction layers provided by OpenCLeaR, launching this
 asynchronous GPGPU engine inside an R session is reduced to an
@@ -439,14 +448,14 @@ station_z <- sin(station_x / 200) * cos(station_y / 200)
 
 # Register and compile the kernel file dynamically via oclFunction
 # (Actual compilation logic is masked cleanly behind the closure object)
-cat("⚡ Instantiating oclFunction JIT Pipeline over IDW Baseline...\n")
+cat("Instantiating oclFunction JIT Pipeline over IDW Baseline...\n")
 
 ### TODO: Fill in calls ...
 
 
 # Note: In an active session, this object bridges directly to your 
 # local 'idw_baseline.cl' source string.
-print("✅ Framework initialized. Ready for dense matrix calculations.")
+print("Framework initialized. Ready for dense matrix calculations.")
 ```
 
 ___
@@ -466,7 +475,7 @@ TBD, see https://www.stat.aau.at/alge/blogR/posts/r-code-benchmark/
 
 ___
 
-## 5. Conclusion & Future Outlook
+## 7. Conclusion & Future Outlook
 
 The architectural paradigm deployed by OpenCLeaR proves that runtime
 JIT compilation is highly viable for statistical computing inside R
