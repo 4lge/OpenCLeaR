@@ -1,0 +1,39 @@
+# Projekt-Metadaten
+PROJECT_NAME           = "OpenCLeaR"
+PROJECT_BRIEF          = "OpenCL C Statistical & Linear Algebra Kernel Library"
+OUTPUT_DIRECTORY       = inst/doc/doxygen
+
+# Eingabedateien (deckt beide gängigen Ordner ab; nicht vorhandene ignoriert Doxygen)
+INPUT                  = inst/cl inst/kernels src/backend
+FILE_PATTERNS          = *.cl *.c *.h *.hpp *.cpp
+EXTENSION_MAPPING      = cl=C
+RECURSIVE              = YES
+
+# WICHTIG für libkernel.cl: Auch static-Funktionen dokumentieren!
+EXTRACT_ALL            = YES
+EXTRACT_STATIC         = YES
+OPTIMIZE_OUTPUT_FOR_C  = YES
+
+# OpenCL-Qualifizierer und Makros für den Doxygen-Präprozessor neutralisieren
+ENABLE_PREPROCESSING   = YES
+MACRO_EXPANSION        = YES
+EXPAND_ONLY_PREDEF     = YES
+PREDEFINED             = __global= \
+                         __private= \
+                         __local= \
+                         __constant= \
+                         __kernel= \
+                         kernel= \
+                         global= \
+                         private= \
+                         local= \
+                         constant= \
+                         "__attribute__(x)=" \
+                         "RNG_PROTOTYPE=void* rng_state"
+
+# Ausgabeformate (nur HTML, kein LaTeX-Overhead)
+GENERATE_HTML          = YES
+HTML_OUTPUT            = html
+GENERATE_LATEX         = NO
+QUIET                  = YES
+WARNINGS               = YES

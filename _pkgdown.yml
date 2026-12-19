@@ -1,0 +1,12 @@
+url: ~
+template:
+  bootstrap: 5
+
+navbar:
+  structure:
+    left:  [intro, reference, articles, opencl]
+    right: [search, github]
+  components:
+    opencl:
+      text: OpenCL C API
+      href: doxygen/index.html

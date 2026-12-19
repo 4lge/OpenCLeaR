@@ -1,0 +1,62 @@
+name: Build & Deploy Docs (pkgdown + Doxygen)
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-docs:
+    runs-on: ubuntu-latest
+    env:
+      GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
+      NOT_CRAN: "true"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup R
+        uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: 'release'
+          use-public-rspm: true
+
+      - name: Install System Dependencies (OpenCL, POCL & Doxygen)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y opencl-headers ocl-icd-opencl-dev pocl-opencl-icd doxygen
+
+      - name: Setup r-lib Dependencies
+        uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          extra-packages: |
+            any::pkgdown
+            any::Rcpp
+            any::rmarkdown
+            any::knitr
+            any::ggplot2
+            any::gridExtra
+            any::roxygen2
+
+      - name: Generate NAMESPACE, Rd Files & Install Package
+        run: |
+          touch NAMESPACE.in
+          make NAMESPACE
+          make RdFiles
+          make src/RcppExports.cpp
+          R CMD INSTALL --no-multiarch --with-keep.source .
+
+      - name: Build pkgdown Site & OpenCL Doxygen API
+        run: |
+          make site
+
+      - name: Deploy to GitHub Pages
+        uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          branch: gh-pages
+          folder: docs
+
