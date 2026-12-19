@@ -9,12 +9,13 @@ var searchData=
   ['qgamma_6',['qgamma',['../libkernel_8cl.html#ac92614acb3af12511bd3e34c7294ba88',1,'libkernel.cl']]],
   ['qgeom_7',['qgeom',['../libkernel_8cl.html#a28933d490f421cdd0b16a086c4425b6d',1,'libkernel.cl']]],
   ['qhyper_8',['qhyper',['../libkernel_8cl.html#a603dbb3563ba8caffdf3207ff7e59833',1,'libkernel.cl']]],
-  ['qlnorm_9',['qlnorm',['../libkernel_8cl.html#a0cbdd9b5db82c85fa6af13c842aaca25',1,'libkernel.cl']]],
-  ['qlogis_10',['qlogis',['../libkernel_8cl.html#a67d7845b137f5a5057d78ea4a02b70f6',1,'libkernel.cl']]],
-  ['qnbinom_11',['qnbinom',['../libkernel_8cl.html#aec5449ce3e2c728d836ce0b0629fd66f',1,'libkernel.cl']]],
-  ['qnorm_12',['qnorm',['../libkernel_8cl.html#ab80ba0b7b9d3a9a97b77a3ba81bf2222',1,'libkernel.cl']]],
-  ['qpois_13',['qpois',['../libkernel_8cl.html#a958dd1f0c8703bd94f8d18bdab6aee6e',1,'libkernel.cl']]],
-  ['qt_14',['qt',['../libkernel_8cl.html#aabbb3e070c9d20b526a0da431c4863be',1,'libkernel.cl']]],
-  ['qunif_15',['qunif',['../libkernel_8cl.html#a5d42499e70c02cf00c27d0c578705ebd',1,'libkernel.cl']]],
-  ['qweibull_16',['qweibull',['../libkernel_8cl.html#adb8b1aab6cce92482d1acb42144e90ad',1,'libkernel.cl']]]
+  ['qinvgamma_9',['qinvgamma',['../libkernel_8cl.html#a004f2997260fae31ff187a63b1eff0f1',1,'libkernel.cl']]],
+  ['qlnorm_10',['qlnorm',['../libkernel_8cl.html#a0cbdd9b5db82c85fa6af13c842aaca25',1,'libkernel.cl']]],
+  ['qlogis_11',['qlogis',['../libkernel_8cl.html#a67d7845b137f5a5057d78ea4a02b70f6',1,'libkernel.cl']]],
+  ['qnbinom_12',['qnbinom',['../libkernel_8cl.html#aec5449ce3e2c728d836ce0b0629fd66f',1,'libkernel.cl']]],
+  ['qnorm_13',['qnorm',['../libkernel_8cl.html#ab80ba0b7b9d3a9a97b77a3ba81bf2222',1,'libkernel.cl']]],
+  ['qpois_14',['qpois',['../libkernel_8cl.html#a958dd1f0c8703bd94f8d18bdab6aee6e',1,'libkernel.cl']]],
+  ['qt_15',['qt',['../libkernel_8cl.html#aabbb3e070c9d20b526a0da431c4863be',1,'libkernel.cl']]],
+  ['qunif_16',['qunif',['../libkernel_8cl.html#a5d42499e70c02cf00c27d0c578705ebd',1,'libkernel.cl']]],
+  ['qweibull_17',['qweibull',['../libkernel_8cl.html#adb8b1aab6cce92482d1acb42144e90ad',1,'libkernel.cl']]]
 ];

@@ -6,6 +6,8 @@ editor_options:
 
 # 📦 OpenCLeaR: OpenCL Easy Access from R
 
+[![Documentation](https://shields.io)](https://github.io)
+
 An **R package** designed to simplify writing high-performance
 parallel algorithms in OpenCL directly from an active R interpreter
 session. It orchestrates **CMake**, **Rcpp**, and a specialized fork
@@ -118,7 +120,7 @@ automatically linked to the R package.
 
 The `inst/` directory contains runtime resources, `.cl` kernels at
 `inst/kernel` and `.cpp` interfaces at `inst/interface`. During
-installation, these files from her installed at the `kernel` and
+installation, these files are installed at the `kernel` and
 `interface` directory of the installed library and can be accessed in
 R via:
 
@@ -346,7 +348,7 @@ remotes::install_github("4lge/OpenCLeaR")
 ### 🔧 3. Linux / AMD ROCm Tuning (GPUs & APUs)
 
 Note that for ROCm to be usable you need to have AMDs `rocm-llvm`
-package installed because the OpenCL compiler inlcuded in package
+package installed because the OpenCL compiler included in package
 OpenCLeaR (ocl_compiler{,.exe}) resorts to /opt/rocm/bin/clang for
 kernel compilation.
 
@@ -618,7 +620,7 @@ yi <-
       0.28012462728656828)
 ```
 
-Calulated values from Franke function 1: 
+Calculated values from Franke function 1: 
 
 $$ f(x,y)=\frac{3}{4}\exp
 \left(-\frac{(9x-2)^{2}+(9y-2)^{2}}{4}\right)+\frac{3}{4}\exp
@@ -678,7 +680,7 @@ Result:
 image(x,y,res)
 ```
 
-![Inverse Distance Interpolation](vignettes/Rplot001.png "Inverse Distance Interpolation")
+![Inverse Distance Interpolation](man/figures/idw_example.png "Inverse Distance Interpolation") 
 
 ### Example using `libkernel.cl`
 
@@ -689,8 +691,8 @@ use in your OpenCL kernels contains currently:
   cumulative probability distribution functions, quantile functions
   and random number generators using (almost) the same call scheme as
   R. Note that these functions are also directly available via the
-  namescpace of this library (using a `OCL` suffix in their
-  namescompared to Rs namwes). This is manly intended to be able to
+  namespace of this library (using a `OCL` suffix in their
+  names compared to R's nawes). This is mainly intended to be able to
   run the unit tests which compare the `libkernel.cl` versions of
   distributions, RNGs and so with Rs output. In general this direct
   use of OpenCL versions of R functions will not gain speedups because
@@ -698,7 +700,7 @@ use in your OpenCL kernels contains currently:
 
   The list currently includes `d<distrib>`,
   `p<distrib>`,`q<distrib>`,`r<distrib>` functions with the following
-  options for `<distrib`\ to choose from:
+  options for `<distrib>` to choose from:
 
   - `beta`
   - `binom`
@@ -720,7 +722,7 @@ use in your OpenCL kernels contains currently:
   - `weibull`
 
   And you will find R interfaces to these OpenCL-C functions under
-  names like `dbetaOCL()`, `pbinomnOCL()` , `qcauchyOCL()`,
+  names like `dbetaOCL()`, `pbinomOCL()` , `qcauchyOCL()`,
   `rchisqOCL()`, ... and so on.
 
   Note that the RNG functions only return a single random number, so
