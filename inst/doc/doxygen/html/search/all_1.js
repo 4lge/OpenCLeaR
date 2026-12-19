@@ -1,23 +1,4 @@
 var searchData=
 [
-  ['dbeta_0',['dbeta',['../libkernel_8cl.html#a1ebee01de753e010e44e67f4191e3818',1,'libkernel.cl']]],
-  ['dbinom_1',['dbinom',['../libkernel_8cl.html#ad14ff875c7aa4fe01b1bfcd355ad7aa2',1,'libkernel.cl']]],
-  ['dcauchy_2',['dcauchy',['../libkernel_8cl.html#a55d73a375e4e419815d5dd64e655998d',1,'libkernel.cl']]],
-  ['dchisq_3',['dchisq',['../libkernel_8cl.html#a1a3995bcce6ef850f62a09cdb618cb9a',1,'libkernel.cl']]],
-  ['device_4',['Device',['../classDevice.html',1,'']]],
-  ['device_5finfo_5',['Device_Info',['../structDevice__Info.html',1,'']]],
-  ['dexp_6',['dexp',['../libkernel_8cl.html#ac5cabf83dc5b792056bdcc1e822964a0',1,'libkernel.cl']]],
-  ['df_7',['df',['../libkernel_8cl.html#ab79d53d14821f294e3a823f04709fb0e',1,'libkernel.cl']]],
-  ['dgamma_8',['dgamma',['../libkernel_8cl.html#aba54babf98bd3bf230fa2f5422c4e817',1,'libkernel.cl']]],
-  ['dgeom_9',['dgeom',['../libkernel_8cl.html#a5a5581994166950f68e9dbe3c339445b',1,'libkernel.cl']]],
-  ['dhyper_10',['dhyper',['../libkernel_8cl.html#a242f9efca5fb0333cd3bcfef48ec1ac0',1,'libkernel.cl']]],
-  ['dinvgamma_11',['dinvgamma',['../libkernel_8cl.html#a33eeed68bc9b06199df7437c327d1a9b',1,'libkernel.cl']]],
-  ['dlnorm_12',['dlnorm',['../libkernel_8cl.html#aa10896e78248af0b3401b14d0a5109be',1,'libkernel.cl']]],
-  ['dlogis_13',['dlogis',['../libkernel_8cl.html#a6faf7d0914d9c83f407590594c6431ba',1,'libkernel.cl']]],
-  ['dnbinom_14',['dnbinom',['../libkernel_8cl.html#ab383f3a73a942f831efe6b22730ae500',1,'libkernel.cl']]],
-  ['dnorm_15',['dnorm',['../libkernel_8cl.html#a0f695f99ebccfcf3dcb7f122fa74fb29',1,'libkernel.cl']]],
-  ['dpois_16',['dpois',['../libkernel_8cl.html#ae910d0c879442a411848371dec5676f3',1,'libkernel.cl']]],
-  ['dt_17',['dt',['../libkernel_8cl.html#a85a41514f408aa56d30b3da21fed8502',1,'libkernel.cl']]],
-  ['dunif_18',['dunif',['../libkernel_8cl.html#a8fd57f9184ce2ae2e52d640dacdede2d',1,'libkernel.cl']]],
-  ['dweibull_19',['dweibull',['../libkernel_8cl.html#a30085b37fa5fe30f88cb39efccab307b',1,'libkernel.cl']]]
+  ['barrier_0',['barrier',['../classDevice.html#adbbeb6d54f0ecedf00a8d099c85866db',1,'Device']]]
 ];

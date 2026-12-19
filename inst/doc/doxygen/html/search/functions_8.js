@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['wls_5fgls_5ffit_0',['wls_gls_fit',['../libkernel_8cl.html#ac269f80c31ab22434f5b8296559bcedc',1,'libkernel.cl']]]
+  ['kernel_0',['Kernel',['../classKernel.html#a1f5f0e651f82d3b1e1c6dd548755ccfc',1,'Kernel']]]
 ];

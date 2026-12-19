@@ -1,6 +1,6 @@
 <map id="Device" name="Device">
-<area shape="rect" id="Node000001" title=" " alt="" coords="20,225,83,251"/>
-<area shape="rect" id="Node000002" href="$structDevice__Info.html" title=" " alt="" coords="5,137,97,163"/>
+<area shape="rect" id="Node000001" title="Manages an active OpenCL device, command queue, and compiled program." alt="" coords="20,225,83,251"/>
+<area shape="rect" id="Node000002" href="$structDevice__Info.html" title="Hardware metadata and capability flags for an OpenCL device." alt="" coords="5,137,97,163"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="54,177,54,225,49,225,49,177"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="24,5,79,31"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="54,44,54,137,49,137,49,44"/>

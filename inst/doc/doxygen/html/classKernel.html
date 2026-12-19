@@ -80,15 +80,20 @@ $(function() {
   <div class="summary">
 <a href="#pub-methods">Public Member Functions</a> &#124;
 <a href="classKernel-members.html">List of all members</a>  </div>
-  <div class="headertitle"><div class="title">Kernel Class Reference</div></div>
+  <div class="headertitle"><div class="title">Kernel Class Reference<div class="ingroups"><a class="el" href="group__cpp__api.html">C++ Host-Device API (Rcpp Interface)</a></div></div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>Binds arguments and dispatches a compiled <code>__kernel</code> function on an OpenCL <code><a class="el" href="classDevice.html" title="Manages an active OpenCL device, command queue, and compiled program.">Device</a></code>.  
+ <a href="classKernel.html#details">More...</a></p>
+
+<p><code>#include &lt;<a class="el" href="opencl_8hpp_source.html">opencl.hpp</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a1f5f0e651f82d3b1e1c6dd548755ccfc" id="r_a1f5f0e651f82d3b1e1c6dd548755ccfc"><td class="memTemplParams" colspan="2"><a id="a1f5f0e651f82d3b1e1c6dd548755ccfc" name="a1f5f0e651f82d3b1e1c6dd548755ccfc"></a>
-template&lt;class... T&gt; </td></tr>
-<tr class="memitem:a1f5f0e651f82d3b1e1c6dd548755ccfc"><td class="memTemplItemLeft" align="right" valign="top">&#160;</td><td class="memTemplItemRight" valign="bottom"><b>Kernel</b> (const <a class="el" href="classDevice.html">Device</a> &amp;device, const ulong N, const string &amp;name, const T &amp;... parameters)</td></tr>
+<tr class="memitem:a1f5f0e651f82d3b1e1c6dd548755ccfc" id="r_a1f5f0e651f82d3b1e1c6dd548755ccfc"><td class="memTemplParams" colspan="2">template&lt;class... T&gt; </td></tr>
+<tr class="memitem:a1f5f0e651f82d3b1e1c6dd548755ccfc"><td class="memTemplItemLeft" align="right" valign="top">&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classKernel.html#a1f5f0e651f82d3b1e1c6dd548755ccfc">Kernel</a> (const <a class="el" href="classDevice.html">Device</a> &amp;device, const ulong N, const string &amp;name, const T &amp;... parameters)</td></tr>
+<tr class="memdesc:a1f5f0e651f82d3b1e1c6dd548755ccfc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a 1D kernel dispatch object and binds all kernel arguments.  <br /></td></tr>
 <tr class="separator:a1f5f0e651f82d3b1e1c6dd548755ccfc"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad947840d4fbaa0104df11721e9ad05c4" id="r_ad947840d4fbaa0104df11721e9ad05c4"><td class="memTemplParams" colspan="2"><a id="ad947840d4fbaa0104df11721e9ad05c4" name="ad947840d4fbaa0104df11721e9ad05c4"></a>
 template&lt;class... T&gt; </td></tr>
@@ -98,11 +103,11 @@ template&lt;class... T&gt; </td></tr>
 template&lt;class... T&gt; </td></tr>
 <tr class="memitem:a71f37ae850c11c63c7211758011218e6"><td class="memTemplItemLeft" align="right" valign="top">&#160;</td><td class="memTemplItemRight" valign="bottom"><b>Kernel</b> (const <a class="el" href="classDevice.html">Device</a> &amp;device, const ulong N, const ulong M, const uint workgroup_size, const string &amp;name, const T &amp;... parameters)</td></tr>
 <tr class="separator:a71f37ae850c11c63c7211758011218e6"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a4c9b573d95bd9b4763bb490fd08b2801" id="r_a4c9b573d95bd9b4763bb490fd08b2801"><td class="memItemLeft" align="right" valign="top"><a id="a4c9b573d95bd9b4763bb490fd08b2801" name="a4c9b573d95bd9b4763bb490fd08b2801"></a>
-<a class="el" href="classKernel.html">Kernel</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>set_ranges</b> (const ulong N, const ulong workgroup_size=(ulong) WORKGROUP_SIZE)</td></tr>
+<tr class="memitem:a4c9b573d95bd9b4763bb490fd08b2801" id="r_a4c9b573d95bd9b4763bb490fd08b2801"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classKernel.html">Kernel</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classKernel.html#a4c9b573d95bd9b4763bb490fd08b2801">set_ranges</a> (const ulong N, const ulong workgroup_size=(ulong) WORKGROUP_SIZE)</td></tr>
+<tr class="memdesc:a4c9b573d95bd9b4763bb490fd08b2801"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configures the 1D global and local ND-range execution grid.  <br /></td></tr>
 <tr class="separator:a4c9b573d95bd9b4763bb490fd08b2801"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a67816427a1623fe102d65802e50d196e" id="r_a67816427a1623fe102d65802e50d196e"><td class="memItemLeft" align="right" valign="top"><a id="a67816427a1623fe102d65802e50d196e" name="a67816427a1623fe102d65802e50d196e"></a>
-<a class="el" href="classKernel.html">Kernel</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>set_ranges_2d</b> (const ulong N, const ulong M, const ulong workgroup_size=(ulong) WORKGROUP_SIZE)</td></tr>
+<tr class="memitem:a67816427a1623fe102d65802e50d196e" id="r_a67816427a1623fe102d65802e50d196e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classKernel.html">Kernel</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classKernel.html#a67816427a1623fe102d65802e50d196e">set_ranges_2d</a> (const ulong N, const ulong M, const ulong workgroup_size=(ulong) WORKGROUP_SIZE)</td></tr>
+<tr class="memdesc:a67816427a1623fe102d65802e50d196e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configures a 2D global and local ND-range execution grid.  <br /></td></tr>
 <tr class="separator:a67816427a1623fe102d65802e50d196e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2273c48c613bf3e69494a69d4d052659" id="r_a2273c48c613bf3e69494a69d4d052659"><td class="memItemLeft" align="right" valign="top"><a id="a2273c48c613bf3e69494a69d4d052659" name="a2273c48c613bf3e69494a69d4d052659"></a>
 const ulong&#160;</td><td class="memItemRight" valign="bottom"><b>range</b> () const</td></tr>
@@ -113,24 +118,192 @@ uint&#160;</td><td class="memItemRight" valign="bottom"><b>get_number_of_paramet
 <tr class="memitem:a3184ca82813d4da5a96955a0eaabdaa5" id="r_a3184ca82813d4da5a96955a0eaabdaa5"><td class="memTemplParams" colspan="2"><a id="a3184ca82813d4da5a96955a0eaabdaa5" name="a3184ca82813d4da5a96955a0eaabdaa5"></a>
 template&lt;class... T&gt; </td></tr>
 <tr class="memitem:a3184ca82813d4da5a96955a0eaabdaa5"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="classKernel.html">Kernel</a> &amp;&#160;</td><td class="memTemplItemRight" valign="bottom"><b>add_parameters</b> (const T &amp;... parameters)</td></tr>
+<tr class="memdesc:a3184ca82813d4da5a96955a0eaabdaa5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Appends additional kernel arguments after the currently bound parameters. <br /></td></tr>
 <tr class="separator:a3184ca82813d4da5a96955a0eaabdaa5"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4a8aad946b41d542ec890f3303ce8932" id="r_a4a8aad946b41d542ec890f3303ce8932"><td class="memTemplParams" colspan="2"><a id="a4a8aad946b41d542ec890f3303ce8932" name="a4a8aad946b41d542ec890f3303ce8932"></a>
 template&lt;class... T&gt; </td></tr>
 <tr class="memitem:a4a8aad946b41d542ec890f3303ce8932"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="classKernel.html">Kernel</a> &amp;&#160;</td><td class="memTemplItemRight" valign="bottom"><b>set_parameters</b> (const uint starting_position, const T &amp;... parameters)</td></tr>
+<tr class="memdesc:a4a8aad946b41d542ec890f3303ce8932"><td class="mdescLeft">&#160;</td><td class="mdescRight">Updates one or more kernel arguments starting at <code>starting_position</code> (useful for ping-pong buffer swaps). <br /></td></tr>
 <tr class="separator:a4a8aad946b41d542ec890f3303ce8932"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4de0ffbd6abf685647726d33b9eaea60" id="r_a4de0ffbd6abf685647726d33b9eaea60"><td class="memItemLeft" align="right" valign="top"><a id="a4de0ffbd6abf685647726d33b9eaea60" name="a4de0ffbd6abf685647726d33b9eaea60"></a>
 <a class="el" href="classKernel.html">Kernel</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>enqueue_run</b> (const uint t=1u, const vector&lt; Event &gt; *event_waitlist=nullptr, Event *event_returned=nullptr)</td></tr>
+<tr class="memdesc:a4de0ffbd6abf685647726d33b9eaea60"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enqueues the kernel <code>t</code> times onto the command queue without blocking. <br /></td></tr>
 <tr class="separator:a4de0ffbd6abf685647726d33b9eaea60"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a48ce7a90d43113df43117bd29cbf9202" id="r_a48ce7a90d43113df43117bd29cbf9202"><td class="memItemLeft" align="right" valign="top"><a id="a48ce7a90d43113df43117bd29cbf9202" name="a48ce7a90d43113df43117bd29cbf9202"></a>
 <a class="el" href="classKernel.html">Kernel</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>run</b> (const uint t=1u, const vector&lt; Event &gt; *event_waitlist=nullptr, Event *event_returned=nullptr)</td></tr>
+<tr class="memdesc:a48ce7a90d43113df43117bd29cbf9202"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enqueues the kernel <code>t</code> times and blocks until execution finishes. <br /></td></tr>
 <tr class="separator:a48ce7a90d43113df43117bd29cbf9202"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a73a5915654c0fd08f744ce0fa0d8e8b7" id="r_a73a5915654c0fd08f744ce0fa0d8e8b7"><td class="memItemLeft" align="right" valign="top"><a id="a73a5915654c0fd08f744ce0fa0d8e8b7" name="a73a5915654c0fd08f744ce0fa0d8e8b7"></a>
 <a class="el" href="classKernel.html">Kernel</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>operator()</b> (const uint t=1u, const vector&lt; Event &gt; *event_waitlist=nullptr, Event *event_returned=nullptr)</td></tr>
+<tr class="memdesc:a73a5915654c0fd08f744ce0fa0d8e8b7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Shorthand operator equivalent to <code>run(t)</code>. <br /></td></tr>
 <tr class="separator:a73a5915654c0fd08f744ce0fa0d8e8b7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3f7703b0ecce1e54aa558870ff1f784f" id="r_a3f7703b0ecce1e54aa558870ff1f784f"><td class="memItemLeft" align="right" valign="top"><a id="a3f7703b0ecce1e54aa558870ff1f784f" name="a3f7703b0ecce1e54aa558870ff1f784f"></a>
 <a class="el" href="classKernel.html">Kernel</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>finish_queue</b> ()</td></tr>
 <tr class="separator:a3f7703b0ecce1e54aa558870ff1f784f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Binds arguments and dispatches a compiled <code>__kernel</code> function on an OpenCL <code><a class="el" href="classDevice.html" title="Manages an active OpenCL device, command queue, and compiled program.">Device</a></code>. </p>
+<p>Uses variadic templates to bind <code><a class="el" href="classMemory.html" title="Paired host and OpenCL device buffer with automatic zero-copy support on unified-memory devices.">Memory</a>&lt;T&gt;</code> buffers and scalar arguments in order, automatically padding the 1D/2D global ND-range to multiples of <code>WORKGROUP_SIZE</code> (64) with safe <code>cl::NullRange</code> fallback for small grids (<code>N &lt; workgroup_size</code>). </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a1f5f0e651f82d3b1e1c6dd548755ccfc" name="a1f5f0e651f82d3b1e1c6dd548755ccfc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1f5f0e651f82d3b1e1c6dd548755ccfc">&#9670;&#160;</a></span>Kernel()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class... T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Kernel::Kernel </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classDevice.html">Device</a> &amp;&#160;</td>
+          <td class="paramname"><em>device</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const ulong&#160;</td>
+          <td class="paramname"><em>N</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const string &amp;&#160;</td>
+          <td class="paramname"><em>name</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const T &amp;...&#160;</td>
+          <td class="paramname"><em>parameters</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Constructs a 1D kernel dispatch object and binds all kernel arguments. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">device</td><td>Target OpenCL <code><a class="el" href="classDevice.html" title="Manages an active OpenCL device, command queue, and compiled program.">Device</a></code> (pass <code>*device</code>). </td></tr>
+    <tr><td class="paramname">N</td><td>Total number of 1D work-items. </td></tr>
+    <tr><td class="paramname">name</td><td>Name of the <code>__kernel</code> function in the <code>.cl</code> source. </td></tr>
+    <tr><td class="paramname">parameters</td><td>Variadic list of <code><a class="el" href="classMemory.html" title="Paired host and OpenCL device buffer with automatic zero-copy support on unified-memory devices.">Memory</a>&lt;T&gt;</code> buffers and scalar constants matching the kernel signature. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a4c9b573d95bd9b4763bb490fd08b2801" name="a4c9b573d95bd9b4763bb490fd08b2801"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4c9b573d95bd9b4763bb490fd08b2801">&#9670;&#160;</a></span>set_ranges()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classKernel.html">Kernel</a> &amp; Kernel::set_ranges </td>
+          <td>(</td>
+          <td class="paramtype">const ulong&#160;</td>
+          <td class="paramname"><em>N</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const ulong&#160;</td>
+          <td class="paramname"><em>workgroup_size</em> = <code>(ulong)WORKGROUP_SIZE</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Configures the 1D global and local ND-range execution grid. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">N</td><td>Total number of work-items. </td></tr>
+    <tr><td class="paramname">workgroup_size</td><td>Local workgroup size (defaults to <code>WORKGROUP_SIZE = 64</code>). </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a67816427a1623fe102d65802e50d196e" name="a67816427a1623fe102d65802e50d196e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a67816427a1623fe102d65802e50d196e">&#9670;&#160;</a></span>set_ranges_2d()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classKernel.html">Kernel</a> &amp; Kernel::set_ranges_2d </td>
+          <td>(</td>
+          <td class="paramtype">const ulong&#160;</td>
+          <td class="paramname"><em>N</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const ulong&#160;</td>
+          <td class="paramname"><em>M</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const ulong&#160;</td>
+          <td class="paramname"><em>workgroup_size</em> = <code>(ulong)WORKGROUP_SIZE</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Configures a 2D global and local ND-range execution grid. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">N</td><td>Grid extent along dimension 0 (<code>get_global_id(0)</code>). </td></tr>
+    <tr><td class="paramname">M</td><td>Grid extent along dimension 1 (<code>get_global_id(1)</code>). </td></tr>
+    <tr><td class="paramname">workgroup_size</td><td>Local workgroup size (defaults to <code>WORKGROUP_SIZE = 64</code>). </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <hr/>The documentation for this class was generated from the following file:<ul>
 <li>src/backend/lib/OpenCL-Wrapper/src/<a class="el" href="opencl_8hpp_source.html">opencl.hpp</a></li>
 </ul>
