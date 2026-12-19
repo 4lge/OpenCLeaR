@@ -58,6 +58,7 @@
   <main id="main" class="col-md-9"><div class="section level1">
 <div class="page-header"><h1 id="package-openclear-opencl-easy-access-from-r">📦 OpenCLeaR: OpenCL Easy Access from R<a class="anchor" aria-label="anchor" href="#package-openclear-opencl-easy-access-from-r"></a>
 </h1></div>
+<p><a href="https://github.io" class="external-link"><img src="https://shields.io" alt="Documentation"></a></p>
 <p>An <strong>R package</strong> designed to simplify writing high-performance parallel algorithms in OpenCL directly from an active R interpreter session. It orchestrates <strong>CMake</strong>, <strong>Rcpp</strong>, and a specialized fork of <strong>OpenCL-Wrapper</strong> to deliver platform-independent Just-In-Time (JIT) compilation and runtime execution grids.</p>
 <p>OpenCLeaR removes the rigid barriers of traditional ahead-of-time (AOT) package compilation. It allows developers to inject dynamic mathematical functions, custom probability densities, or complex neighborhood stencil masks straight into hardware-parallelized GPGPU execution planes at runtime.</p>
 <p>The underlying codebase is a fork of the <strong>rcpp-cmake-template</strong> package outlined on Medium (see <code>https://medium.com/@mail_17803/building-hardware-accelerated-r-packages-with-rcpp-and-cmake-a-practical-template-114d13b08a97</code>) and hosted at GitHub (<code>https://github.com/jmaerte/cmake-rcpp-template</code>).</p>
@@ -119,7 +120,7 @@
 <div class="section level2">
 <h2 id="open_file_folder-the-inst-folder">📂 The <code>inst</code> Folder<a class="anchor" aria-label="anchor" href="#open_file_folder-the-inst-folder"></a>
 </h2>
-<p>The <code>inst/</code> directory contains runtime resources, <code>.cl</code> kernels at <code>inst/kernel</code> and <code>.cpp</code> interfaces at <code>inst/interface</code>. During installation, these files from her installed at the <code>kernel</code> and <code>interface</code> directory of the installed library and can be accessed in R via:</p>
+<p>The <code>inst/</code> directory contains runtime resources, <code>.cl</code> kernels at <code>inst/kernel</code> and <code>.cpp</code> interfaces at <code>inst/interface</code>. During installation, these files are installed at the <code>kernel</code> and <code>interface</code> directory of the installed library and can be accessed in R via:</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"kernel"</span>, package <span class="op">=</span> <span class="st">"OpenCLeaR"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"interface"</span>, package <span class="op">=</span> <span class="st">"OpenCLeaR"</span><span class="op">)</span></span></code></pre></div>
@@ -301,7 +302,7 @@
 <div class="section level3">
 <h3 id="wrench-3-linux--amd-rocm-tuning-gpus--apus">🔧 3. Linux / AMD ROCm Tuning (GPUs &amp; APUs)<a class="anchor" aria-label="anchor" href="#wrench-3-linux--amd-rocm-tuning-gpus--apus"></a>
 </h3>
-<p>Note that for ROCm to be usable you need to have AMDs <code>rocm-llvm</code> package installed because the OpenCL compiler inlcuded in package OpenCLeaR (ocl_compiler{,.exe}) resorts to /opt/rocm/bin/clang for kernel compilation.</p>
+<p>Note that for ROCm to be usable you need to have AMDs <code>rocm-llvm</code> package installed because the OpenCL compiler included in package OpenCLeaR (ocl_compiler{,.exe}) resorts to /opt/rocm/bin/clang for kernel compilation.</p>
 <p>When running long-running OpenCL kernels or large memory allocations on AMD hardware under Linux (especially recent RDNA 3 / 3.5 APUs such as Ryzen AI / Strix Point / Strix Halo using <code>amdgpu</code> and ROCm), default driver watchdogs and memory caps may trigger GPU ring timeouts or allocation errors. Consider applying the following system adjustments:</p>
 <ol style="list-style-type: decimal">
 <li><p><strong>Kernel &amp; Firmware Version (RDNA 3.5 / Strix):</strong> Use <strong>Linux kernel &gt;= 6.19</strong> together with up-to-date <code>linux-firmware</code> (<code>firmware-amd-graphics</code>) to avoid MES scheduler / firmware lockups under compute load. <em>(On older kernels 6.12–6.18, adding <code>amdgpu.cwsr_enable=0</code> to the kernel command line can serve as a workaround).</em></p></li>
@@ -521,7 +522,7 @@
 <span>      <span class="fl">0.10848865448497236</span>, <span class="fl">0.055402178782969713</span>, <span class="fl">0.8297235150821507</span>,</span>
 <span>      <span class="fl">0.5811977565754205</span>, <span class="fl">0.47009237529709935</span>, <span class="fl">0.36501412000507116</span>,</span>
 <span>      <span class="fl">0.28012462728656828</span><span class="op">)</span></span></code></pre></div>
-<p>Calulated values from Franke function 1:</p>
+<p>Calculated values from Franke function 1:</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mn>3</mn><mn>4</mn></mfrac><mrow><mi>exp</mi><mo>⁡</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><mn>9</mn><mi>x</mi><mo>−</mo><mn>2</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>9</mn><mi>y</mi><mo>−</mo><mn>2</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><mn>4</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mfrac><mn>3</mn><mn>4</mn></mfrac><mrow><mi>exp</mi><mo>⁡</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><mn>9</mn><mi>x</mi><mo>+</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><mn>49</mn></mfrac><mo>−</mo><mfrac><mrow><mn>9</mn><mi>y</mi><mo>+</mo><mn>1</mn></mrow><mn>10</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mrow><mi>exp</mi><mo>⁡</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><mn>9</mn><mi>x</mi><mo>−</mo><mn>7</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>9</mn><mi>y</mi><mo>−</mo><mn>3</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><mn>4</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mfrac><mn>1</mn><mn>5</mn></mfrac><mrow><mi>exp</mi><mo>⁡</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mo stretchy="false" form="prefix">(</mo><mn>9</mn><mi>x</mi><mo>−</mo><mn>4</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mn>9</mn><mi>y</mi><mo>−</mo><mn>7</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex"> f(x,y)=\frac{3}{4}\exp
 \left(-\frac{(9x-2)^{2}+(9y-2)^{2}}{4}\right)+\frac{3}{4}\exp
 \left(-\frac{(9x+1)^{2}}{49}-\frac{9y+1}{10}\right)+\frac{1}{2}\exp
@@ -568,7 +569,7 @@
 <div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/image.html" class="external-link">image</a></span><span class="op">(</span><span class="va">x</span>,<span class="va">y</span>,<span class="va">res</span><span class="op">)</span></span></code></pre></div>
 <div class="float">
-<img src="articles/Rplot001.png" title="Inverse Distance Interpolation" alt="Inverse Distance Interpolation"><div class="figcaption">Inverse Distance Interpolation</div>
+<img src="reference/figures/idw_example.png" title="Inverse Distance Interpolation" alt="Inverse Distance Interpolation"><div class="figcaption">Inverse Distance Interpolation</div>
 </div>
 </div>
 <div class="section level3">
@@ -578,8 +579,8 @@
 <p>The accompanying library <code>libkernel.cl</code> of C functions for immediate use in your OpenCL kernels contains currently:</p>
 <ul>
 <li>
-<p>R-like functions to access probability distribution functions, cumulative probability distribution functions, quantile functions and random number generators using (almost) the same call scheme as R. Note that these functions are also directly available via the namescpace of this library (using a <code>OCL</code> suffix in their namescompared to Rs namwes). This is manly intended to be able to run the unit tests which compare the <code>libkernel.cl</code> versions of distributions, RNGs and so with Rs output. In general this direct use of OpenCL versions of R functions will not gain speedups because GPU programming overhead will dominate the computing time.</p>
-<p>The list currently includes <code>d&lt;distrib&gt;</code>, <code>p&lt;distrib&gt;</code>,<code>q&lt;distrib&gt;</code>,<code>r&lt;distrib&gt;</code> functions with the following options for <code>&lt;distrib</code> to choose from:</p>
+<p>R-like functions to access probability distribution functions, cumulative probability distribution functions, quantile functions and random number generators using (almost) the same call scheme as R. Note that these functions are also directly available via the namespace of this library (using a <code>OCL</code> suffix in their names compared to R’s nawes). This is mainly intended to be able to run the unit tests which compare the <code>libkernel.cl</code> versions of distributions, RNGs and so with Rs output. In general this direct use of OpenCL versions of R functions will not gain speedups because GPU programming overhead will dominate the computing time.</p>
+<p>The list currently includes <code>d&lt;distrib&gt;</code>, <code>p&lt;distrib&gt;</code>,<code>q&lt;distrib&gt;</code>,<code>r&lt;distrib&gt;</code> functions with the following options for <code>&lt;distrib&gt;</code> to choose from:</p>
 <ul>
 <li><code>beta</code></li>
 <li><code>binom</code></li>
@@ -600,7 +601,7 @@
 <li><code>unif</code></li>
 <li><code>weibull</code></li>
 </ul>
-<p>And you will find R interfaces to these OpenCL-C functions under names like <code><a href="reference/dbetaOCL.html">dbetaOCL()</a></code>, <code>pbinomnOCL()</code> , <code><a href="reference/qcauchyOCL.html">qcauchyOCL()</a></code>, <code><a href="reference/rchisqOCL.html">rchisqOCL()</a></code>, … and so on.</p>
+<p>And you will find R interfaces to these OpenCL-C functions under names like <code><a href="reference/dbetaOCL.html">dbetaOCL()</a></code>, <code><a href="reference/pbinomOCL.html">pbinomOCL()</a></code> , <code><a href="reference/qcauchyOCL.html">qcauchyOCL()</a></code>, <code><a href="reference/rchisqOCL.html">rchisqOCL()</a></code>, … and so on.</p>
 <p>Note that the RNG functions only return a single random number, so in OpenCL-C <code>int res=rbinom(20,0.5);</code> is in R <code>res &lt;- rbinom(1,20,0.5)</code>, if you need a vector of random numbers run a for loop in <code>C</code> to fill your result vector manually.</p>
 </li>
 <li><p>some linear algebra functions helpful for solving least squares, weighted least squares and generalized least squares problems. For an example look into the Geostatistics vignette.</p></li>

@@ -17,6 +17,13 @@
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
+<script type="text/x-mathjax-config">
+MathJax.Hub.Config({
+  extensions: ["tex2jax.js"],
+  jax: ["input/TeX","output/HTML-CSS"],
+});
+</script>
+<script type="text/javascript" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@2/MathJax.js"></script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 </head>
 <body>
@@ -256,7 +263,7 @@ static real&#160;</td><td class="memItemRight" valign="bottom"><b>tan</b> (int x
 <tr class="memitem:aee1ddfb5d43b2ff0e6353a77f5d3ee20" id="r_aee1ddfb5d43b2ff0e6353a77f5d3ee20"><td class="memItemLeft" align="right" valign="top">static real&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aee1ddfb5d43b2ff0e6353a77f5d3ee20">qchisq</a> (real p, int <a class="el" href="#ab79d53d14821f294e3a823f04709fb0e">df</a>)</td></tr>
 <tr class="memdesc:aee1ddfb5d43b2ff0e6353a77f5d3ee20"><td class="mdescLeft">&#160;</td><td class="mdescRight">Quantile function (inverse CDF) of the Chi-Squared distribution.  <br /></td></tr>
 <tr class="memitem:a8f75d4cd03b220ad2e3997c60774a317" id="r_a8f75d4cd03b220ad2e3997c60774a317"><td class="memItemLeft" align="right" valign="top">static real&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8f75d4cd03b220ad2e3997c60774a317">rchisq_internal</a> (int <a class="el" href="#ab79d53d14821f294e3a823f04709fb0e">df</a>, void *rng_state)</td></tr>
-<tr class="memdesc:a8f75d4cd03b220ad2e3997c60774a317"><td class="mdescLeft">&#160;</td><td class="mdescRight">Generates an Inverse-Gamma pseudo-random variate via reciprocal Gamma sampling.  <br /></td></tr>
+<tr class="memdesc:a8f75d4cd03b220ad2e3997c60774a317"><td class="mdescLeft">&#160;</td><td class="mdescRight">Generates a Chi-Squared pseudo-random variate via Gamma sampling.  <br /></td></tr>
 <tr class="memitem:a85a41514f408aa56d30b3da21fed8502" id="r_a85a41514f408aa56d30b3da21fed8502"><td class="memItemLeft" align="right" valign="top">static real&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a85a41514f408aa56d30b3da21fed8502">dt</a> (real x, int <a class="el" href="#ab79d53d14821f294e3a823f04709fb0e">df</a>)</td></tr>
 <tr class="memdesc:a85a41514f408aa56d30b3da21fed8502"><td class="mdescLeft">&#160;</td><td class="mdescRight">Probability density function (PDF) of the Student's t-distribution.  <br /></td></tr>
 <tr class="memitem:a32f74bd347f4832ec835e4710b8fb999" id="r_a32f74bd347f4832ec835e4710b8fb999"><td class="memItemLeft" align="right" valign="top">static real&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a32f74bd347f4832ec835e4710b8fb999">pt</a> (real q, int <a class="el" href="#ab79d53d14821f294e3a823f04709fb0e">df</a>)</td></tr>
@@ -264,15 +271,15 @@ static real&#160;</td><td class="memItemRight" valign="bottom"><b>tan</b> (int x
 <tr class="memitem:aabbb3e070c9d20b526a0da431c4863be" id="r_aabbb3e070c9d20b526a0da431c4863be"><td class="memItemLeft" align="right" valign="top">static real&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aabbb3e070c9d20b526a0da431c4863be">qt</a> (real p, int <a class="el" href="#ab79d53d14821f294e3a823f04709fb0e">df</a>)</td></tr>
 <tr class="memdesc:aabbb3e070c9d20b526a0da431c4863be"><td class="mdescLeft">&#160;</td><td class="mdescRight">Quantile function (inverse CDF) of the Student's t-distribution.  <br /></td></tr>
 <tr class="memitem:aa3c620d28b218214fb6e293e7f24a0cd" id="r_aa3c620d28b218214fb6e293e7f24a0cd"><td class="memItemLeft" align="right" valign="top">static real&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa3c620d28b218214fb6e293e7f24a0cd">rt_internal</a> (int <a class="el" href="#ab79d53d14821f294e3a823f04709fb0e">df</a>, void *rng_state)</td></tr>
-<tr class="memdesc:aa3c620d28b218214fb6e293e7f24a0cd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Generates a Student's t-distributed pseudo-random variate via normal-chi-squared ratio. Computes Z / sqrt(V / \nu) where Z ~ N(0, 1) (Box-Muller) and V ~ \chi^2(\nu).  <br /></td></tr>
-<tr class="memitem:a33eeed68bc9b06199df7437c327d1a9b" id="r_a33eeed68bc9b06199df7437c327d1a9b"><td class="memItemLeft" align="right" valign="top"><a id="a33eeed68bc9b06199df7437c327d1a9b" name="a33eeed68bc9b06199df7437c327d1a9b"></a>
-static real&#160;</td><td class="memItemRight" valign="bottom"><b>dinvgamma</b> (const real x, const real shape, const real rate)</td></tr>
-<tr class="memitem:a7845ab1e2478dc01697c2427fd48b41d" id="r_a7845ab1e2478dc01697c2427fd48b41d"><td class="memItemLeft" align="right" valign="top"><a id="a7845ab1e2478dc01697c2427fd48b41d" name="a7845ab1e2478dc01697c2427fd48b41d"></a>
-static real&#160;</td><td class="memItemRight" valign="bottom"><b>pinvgamma</b> (const real x, const real shape, const real rate)</td></tr>
-<tr class="memitem:a004f2997260fae31ff187a63b1eff0f1" id="r_a004f2997260fae31ff187a63b1eff0f1"><td class="memItemLeft" align="right" valign="top"><a id="a004f2997260fae31ff187a63b1eff0f1" name="a004f2997260fae31ff187a63b1eff0f1"></a>
-static real&#160;</td><td class="memItemRight" valign="bottom"><b>qinvgamma</b> (const real p, const real shape, const real rate)</td></tr>
-<tr class="memitem:a44b0381cdf609f4fb28ecf0b3bc6a283" id="r_a44b0381cdf609f4fb28ecf0b3bc6a283"><td class="memItemLeft" align="right" valign="top"><a id="a44b0381cdf609f4fb28ecf0b3bc6a283" name="a44b0381cdf609f4fb28ecf0b3bc6a283"></a>
-static real&#160;</td><td class="memItemRight" valign="bottom"><b>rinvgamma_internal</b> (const real shape, const real rate, void *rng_state)</td></tr>
+<tr class="memdesc:aa3c620d28b218214fb6e293e7f24a0cd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Generates a Student's t-distributed pseudo-random variate via normal-chi-squared ratio. Computes Z / sqrt(V / \( \nu \)) where Z ~ N(0, 1) (Box-Muller) and V ~ \( \chi^2 \)( \( \nu \)).  <br /></td></tr>
+<tr class="memitem:a33eeed68bc9b06199df7437c327d1a9b" id="r_a33eeed68bc9b06199df7437c327d1a9b"><td class="memItemLeft" align="right" valign="top">static real&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a33eeed68bc9b06199df7437c327d1a9b">dinvgamma</a> (const real x, const real shape, const real rate)</td></tr>
+<tr class="memdesc:a33eeed68bc9b06199df7437c327d1a9b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Probability density function (PDF) of the Inverse-Gamma distribution.  <br /></td></tr>
+<tr class="memitem:a7845ab1e2478dc01697c2427fd48b41d" id="r_a7845ab1e2478dc01697c2427fd48b41d"><td class="memItemLeft" align="right" valign="top">static real&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7845ab1e2478dc01697c2427fd48b41d">pinvgamma</a> (const real x, const real shape, const real rate)</td></tr>
+<tr class="memdesc:a7845ab1e2478dc01697c2427fd48b41d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cumulative distribution function (CDF) of the Inverse-Gamma distribution.  <br /></td></tr>
+<tr class="memitem:a004f2997260fae31ff187a63b1eff0f1" id="r_a004f2997260fae31ff187a63b1eff0f1"><td class="memItemLeft" align="right" valign="top">static real&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a004f2997260fae31ff187a63b1eff0f1">qinvgamma</a> (const real p, const real shape, const real rate)</td></tr>
+<tr class="memdesc:a004f2997260fae31ff187a63b1eff0f1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Quantile function (inverse CDF) of the Inverse-Gamma distribution.  <br /></td></tr>
+<tr class="memitem:a44b0381cdf609f4fb28ecf0b3bc6a283" id="r_a44b0381cdf609f4fb28ecf0b3bc6a283"><td class="memItemLeft" align="right" valign="top">static real&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a44b0381cdf609f4fb28ecf0b3bc6a283">rinvgamma_internal</a> (const real shape, const real rate, void *rng_state)</td></tr>
+<tr class="memdesc:a44b0381cdf609f4fb28ecf0b3bc6a283"><td class="mdescLeft">&#160;</td><td class="mdescRight">Generates an Inverse-Gamma pseudo-random variate via reciprocal Gamma sampling.  <br /></td></tr>
 <tr class="memitem:a022a21e828cb0f2c058e6a44ede1e62b" id="r_a022a21e828cb0f2c058e6a44ede1e62b"><td class="memItemLeft" align="right" valign="top">static real&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a022a21e828cb0f2c058e6a44ede1e62b">core_incomplete_beta</a> (real x, real a, real b)</td></tr>
 <tr class="memdesc:a022a21e828cb0f2c058e6a44ede1e62b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Regularized incomplete beta function I_x(a, b) via modified Lentz's method.  <br /></td></tr>
 <tr class="memitem:a1ebee01de753e010e44e67f4191e3818" id="r_a1ebee01de753e010e44e67f4191e3818"><td class="memItemLeft" align="right" valign="top">static real&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1ebee01de753e010e44e67f4191e3818">dbeta</a> (real x, real shape1, real shape2)</td></tr>
@@ -322,7 +329,7 @@ static real&#160;</td><td class="memItemRight" valign="bottom"><b>rinvgamma_inte
 <tr class="memitem:a7d3286ae0e186e71a1d60e9c356e54ab" id="r_a7d3286ae0e186e71a1d60e9c356e54ab"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7d3286ae0e186e71a1d60e9c356e54ab">restore_original_coefficients</a> (const real *c_norm, int degree, real x_min, real x_scale, real *a_orig, real *binom_space)</td></tr>
 <tr class="memdesc:a7d3286ae0e186e71a1d60e9c356e54ab"><td class="mdescLeft">&#160;</td><td class="mdescRight">Transforms normalized polynomial coefficients back to the original unscaled x-domain.  <br /></td></tr>
 <tr class="memitem:a8a3c2231dd4f8f2ba02442cbe93ef2a9" id="r_a8a3c2231dd4f8f2ba02442cbe93ef2a9"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8a3c2231dd4f8f2ba02442cbe93ef2a9">core_cholesky</a> (const real *Sigma, int m, real *L)</td></tr>
-<tr class="memdesc:a8a3c2231dd4f8f2ba02442cbe93ef2a9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes the lower-triangular Cholesky decomposition \Sigma = L * L^T.  <br /></td></tr>
+<tr class="memdesc:a8a3c2231dd4f8f2ba02442cbe93ef2a9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes the lower-triangular Cholesky decomposition \( \Sigma \) = L * L^T.  <br /></td></tr>
 <tr class="memitem:ac269f80c31ab22434f5b8296559bcedc" id="r_ac269f80c31ab22434f5b8296559bcedc"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac269f80c31ab22434f5b8296559bcedc">wls_gls_fit</a> (const real *A_in, const real *b_in, int m, int n, const real *Sigma, const real *weights, real *x_out, real *workspace_A_tilde, real *workspace_b_tilde, real *workspace_L, real *workspace_col, real *workspace_R, real *workspace_qty)</td></tr>
 <tr class="memdesc:ac269f80c31ab22434f5b8296559bcedc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fits Ordinary (OLS), Weighted (WLS), or Generalized Least Squares (GLS) models.  <br /></td></tr>
 <tr class="memitem:a9e38bfaeaee764ffebb62e76bfe59520" id="r_a9e38bfaeaee764ffebb62e76bfe59520"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9e38bfaeaee764ffebb62e76bfe59520">ls_poly_fit</a> (const real *x_data, const real *y_data, int m, int degree, real *a_out, real *total_workspace)</td></tr>
@@ -389,7 +396,8 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>0 on success, or -1 if A is not positive-definite or arguments are invalid. @references<ul>
+<dl class="section return"><dt>Returns</dt><dd>0 on success, or -1 if A is not positive-definite or arguments are invalid. </dd></dl>
+<dl class="section user"><dt>References:</dt><dd><ul>
 <li>Golub, G. H., &amp; Van Loan, C. F. (2013). Matrix Computations (4th ed.), Section 4.2.3. </li>
 </ul>
 </dd></dl>
@@ -453,7 +461,7 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
 <div class="line">}</div>
 </div><!-- fragment -->
 <p>Evaluates the probability density function (or log-density) of MVN(mu, Sigma). </p>
-<p>Lazily factorizes <span class="tt">Sigma_L</span> if dirty, solves L * y = (x - \mu) via forward substitution in <span class="tt">workspace</span>, and computes -0.5 * (d * log(2\pi) + log|\Sigma| + y^T y).</p>
+<p>Lazily factorizes <span class="tt">Sigma_L</span> if dirty, solves L * y = (x - \( \mu \)) via forward substitution in <span class="tt">workspace</span>, and computes -0.5 * (d * log(2 \( \pi \)) + log| \( \Sigma \)| + y^T y).</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">x</td><td>Evaluation point vector of length <span class="tt">dim</span>. </td></tr>
@@ -608,7 +616,7 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
 <div class="ttc" id="alibkernel_8cl_html_a6aa9835ce2c8b585aa373bf73f36b2a5"><div class="ttname"><a href="#a6aa9835ce2c8b585aa373bf73f36b2a5">rnorm_internal</a></div><div class="ttdeci">static real rnorm_internal(real mu, real sigma, void *rng_state)</div><div class="ttdoc">Generates a normally distributed pseudo-random variate via the Box-Muller transform.</div><div class="ttdef"><b>Definition</b> libkernel.cl:465</div></div>
 </div><!-- fragment -->
 <p>Generates a multivariate normal random vector (all buffers in <span class="tt">__private</span> memory). </p>
-<p>Computes X = \mu + L * Z where \Sigma = L * L^T and Z ~ N(0, I_d) is generated on the fly using Box-Muller pairs without storing Z in a temporary vector.</p>
+<p>Computes X = \( \mu \) + L * Z where \( \Sigma \) = L * L^T and Z ~ N(0, I_d) is generated on the fly using Box-Muller pairs without storing Z in a temporary vector.</p>
 <p>Automatically creates cholesky factor of Sigma if necessary, that's why it's called Sigma_L and is one element larger than dim^2 wich serves as dirty flag</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
@@ -810,7 +818,7 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_function" href="#a00f7169179ec6b149eb175ecc63b3b68">rbeta_internal</a>((shape1), (shape2), RNG_ARGS)</div>
-<div class="ttc" id="alibkernel_8cl_html_a00f7169179ec6b149eb175ecc63b3b68"><div class="ttname"><a href="#a00f7169179ec6b149eb175ecc63b3b68">rbeta_internal</a></div><div class="ttdeci">static real rbeta_internal(real shape1, real shape2, void *rng_state)</div><div class="ttdoc">Generates a Beta-distributed pseudo-random variate via ratio of Gamma variates.</div><div class="ttdef"><b>Definition</b> libkernel.cl:1695</div></div>
+<div class="ttc" id="alibkernel_8cl_html_a00f7169179ec6b149eb175ecc63b3b68"><div class="ttname"><a href="#a00f7169179ec6b149eb175ecc63b3b68">rbeta_internal</a></div><div class="ttdeci">static real rbeta_internal(real shape1, real shape2, void *rng_state)</div><div class="ttdoc">Generates a Beta-distributed pseudo-random variate via ratio of Gamma variates.</div><div class="ttdef"><b>Definition</b> libkernel.cl:1730</div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -856,7 +864,7 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_function" href="#aab1d27f830ee4976a37b13312d1c0bee">rcauchy_internal</a>((location), (scale), RNG_ARGS)</div>
-<div class="ttc" id="alibkernel_8cl_html_aab1d27f830ee4976a37b13312d1c0bee"><div class="ttname"><a href="#aab1d27f830ee4976a37b13312d1c0bee">rcauchy_internal</a></div><div class="ttdeci">static real rcauchy_internal(real location, real scale, void *rng_state)</div><div class="ttdoc">Generates a Cauchy-distributed pseudo-random variate via inverse transform sampling.</div><div class="ttdef"><b>Definition</b> libkernel.cl:2050</div></div>
+<div class="ttc" id="alibkernel_8cl_html_aab1d27f830ee4976a37b13312d1c0bee"><div class="ttname"><a href="#aab1d27f830ee4976a37b13312d1c0bee">rcauchy_internal</a></div><div class="ttdeci">static real rcauchy_internal(real location, real scale, void *rng_state)</div><div class="ttdoc">Generates a Cauchy-distributed pseudo-random variate via inverse transform sampling.</div><div class="ttdef"><b>Definition</b> libkernel.cl:2085</div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -875,8 +883,8 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_function" href="#a8f75d4cd03b220ad2e3997c60774a317">rchisq_internal</a>((<a class="code hl_function" href="#ab79d53d14821f294e3a823f04709fb0e">df</a>), RNG_ARGS)</div>
-<div class="ttc" id="alibkernel_8cl_html_a8f75d4cd03b220ad2e3997c60774a317"><div class="ttname"><a href="#a8f75d4cd03b220ad2e3997c60774a317">rchisq_internal</a></div><div class="ttdeci">static real rchisq_internal(int df, void *rng_state)</div><div class="ttdoc">Generates an Inverse-Gamma pseudo-random variate via reciprocal Gamma sampling.</div><div class="ttdef"><b>Definition</b> libkernel.cl:1433</div></div>
-<div class="ttc" id="alibkernel_8cl_html_ab79d53d14821f294e3a823f04709fb0e"><div class="ttname"><a href="#ab79d53d14821f294e3a823f04709fb0e">df</a></div><div class="ttdeci">static real df(real x, int df1, int df2)</div><div class="ttdoc">Probability density function (PDF) of the F-distribution.</div><div class="ttdef"><b>Definition</b> libkernel.cl:1816</div></div>
+<div class="ttc" id="alibkernel_8cl_html_a8f75d4cd03b220ad2e3997c60774a317"><div class="ttname"><a href="#a8f75d4cd03b220ad2e3997c60774a317">rchisq_internal</a></div><div class="ttdeci">static real rchisq_internal(int df, void *rng_state)</div><div class="ttdoc">Generates a Chi-Squared pseudo-random variate via Gamma sampling.</div><div class="ttdef"><b>Definition</b> libkernel.cl:1432</div></div>
+<div class="ttc" id="alibkernel_8cl_html_ab79d53d14821f294e3a823f04709fb0e"><div class="ttname"><a href="#ab79d53d14821f294e3a823f04709fb0e">df</a></div><div class="ttdeci">static real df(real x, int df1, int df2)</div><div class="ttdoc">Probability density function (PDF) of the F-distribution.</div><div class="ttdef"><b>Definition</b> libkernel.cl:1851</div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -918,7 +926,7 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_function" href="#a89414c34462bb0930085fe3865267093">rf_internal</a>((df1), (df2), RNG_ARGS)</div>
-<div class="ttc" id="alibkernel_8cl_html_a89414c34462bb0930085fe3865267093"><div class="ttname"><a href="#a89414c34462bb0930085fe3865267093">rf_internal</a></div><div class="ttdeci">static real rf_internal(int df1, int df2, void *rng_state)</div><div class="ttdoc">Generates an F-distributed pseudo-random variate via ratio of scaled Chi-Squared variates.</div><div class="ttdef"><b>Definition</b> libkernel.cl:1894</div></div>
+<div class="ttc" id="alibkernel_8cl_html_a89414c34462bb0930085fe3865267093"><div class="ttname"><a href="#a89414c34462bb0930085fe3865267093">rf_internal</a></div><div class="ttdeci">static real rf_internal(int df1, int df2, void *rng_state)</div><div class="ttdoc">Generates an F-distributed pseudo-random variate via ratio of scaled Chi-Squared variates.</div><div class="ttdef"><b>Definition</b> libkernel.cl:1929</div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -1010,7 +1018,8 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
         </tr>
       </table>
 </div><div class="memdoc">
-<b>Value:</b><div class="fragment"><div class="line">rinvgamma_internal((shape), (rate), RNG_ARGS)</div>
+<b>Value:</b><div class="fragment"><div class="line"><a class="code hl_function" href="#a44b0381cdf609f4fb28ecf0b3bc6a283">rinvgamma_internal</a>((shape), (rate), RNG_ARGS)</div>
+<div class="ttc" id="alibkernel_8cl_html_a44b0381cdf609f4fb28ecf0b3bc6a283"><div class="ttname"><a href="#a44b0381cdf609f4fb28ecf0b3bc6a283">rinvgamma_internal</a></div><div class="ttdeci">static real rinvgamma_internal(const real shape, const real rate, void *rng_state)</div><div class="ttdoc">Generates an Inverse-Gamma pseudo-random variate via reciprocal Gamma sampling.</div><div class="ttdef"><b>Definition</b> libkernel.cl:1507</div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -1033,7 +1042,7 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_function" href="#a8b170bca3f7d1216ffb50fa914dc91f4">rlnorm_internal</a>((meanlog), (sdlog), RNG_ARGS)</div>
-<div class="ttc" id="alibkernel_8cl_html_a8b170bca3f7d1216ffb50fa914dc91f4"><div class="ttname"><a href="#a8b170bca3f7d1216ffb50fa914dc91f4">rlnorm_internal</a></div><div class="ttdeci">static real rlnorm_internal(real meanlog, real sdlog, void *rng_state)</div><div class="ttdoc">Generates a Log-Normal pseudo-random variate via exponentiated Normal draw.</div><div class="ttdef"><b>Definition</b> libkernel.cl:1970</div></div>
+<div class="ttc" id="alibkernel_8cl_html_a8b170bca3f7d1216ffb50fa914dc91f4"><div class="ttname"><a href="#a8b170bca3f7d1216ffb50fa914dc91f4">rlnorm_internal</a></div><div class="ttdeci">static real rlnorm_internal(real meanlog, real sdlog, void *rng_state)</div><div class="ttdoc">Generates a Log-Normal pseudo-random variate via exponentiated Normal draw.</div><div class="ttdef"><b>Definition</b> libkernel.cl:2005</div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -1056,7 +1065,7 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_function" href="#aa9408ace0678db9ec48bef580e08734a">rlogis_internal</a>((location), (scale), RNG_ARGS)</div>
-<div class="ttc" id="alibkernel_8cl_html_aa9408ace0678db9ec48bef580e08734a"><div class="ttname"><a href="#aa9408ace0678db9ec48bef580e08734a">rlogis_internal</a></div><div class="ttdeci">static real rlogis_internal(real location, real scale, void *rng_state)</div><div class="ttdoc">Generates a Logistically distributed pseudo-random variate via inverse transform.</div><div class="ttdef"><b>Definition</b> libkernel.cl:2129</div></div>
+<div class="ttc" id="alibkernel_8cl_html_aa9408ace0678db9ec48bef580e08734a"><div class="ttname"><a href="#aa9408ace0678db9ec48bef580e08734a">rlogis_internal</a></div><div class="ttdeci">static real rlogis_internal(real location, real scale, void *rng_state)</div><div class="ttdoc">Generates a Logistically distributed pseudo-random variate via inverse transform.</div><div class="ttdef"><b>Definition</b> libkernel.cl:2164</div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -1171,7 +1180,7 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_function" href="#aa3c620d28b218214fb6e293e7f24a0cd">rt_internal</a>((<a class="code hl_function" href="#ab79d53d14821f294e3a823f04709fb0e">df</a>), RNG_ARGS)</div>
-<div class="ttc" id="alibkernel_8cl_html_aa3c620d28b218214fb6e293e7f24a0cd"><div class="ttname"><a href="#aa3c620d28b218214fb6e293e7f24a0cd">rt_internal</a></div><div class="ttdeci">static real rt_internal(int df, void *rng_state)</div><div class="ttdoc">Generates a Student&#39;s t-distributed pseudo-random variate via normal-chi-squared ratio....</div><div class="ttdef"><b>Definition</b> libkernel.cl:1787</div></div>
+<div class="ttc" id="alibkernel_8cl_html_aa3c620d28b218214fb6e293e7f24a0cd"><div class="ttname"><a href="#aa3c620d28b218214fb6e293e7f24a0cd">rt_internal</a></div><div class="ttdeci">static real rt_internal(int df, void *rng_state)</div><div class="ttdoc">Generates a Student&#39;s t-distributed pseudo-random variate via normal-chi-squared ratio....</div><div class="ttdef"><b>Definition</b> libkernel.cl:1822</div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -1254,7 +1263,7 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
 </table>
 </div><div class="memdoc">
 
-<p>Computes the lower-triangular Cholesky decomposition \Sigma = L * L^T. </p>
+<p>Computes the lower-triangular Cholesky decomposition \( \Sigma \) = L * L^T. </p>
 <p>Uses the Cholesky-Banachiewicz row-by-row algorithm on a symmetric positive-definite m x m matrix. Zeroes the upper triangle of L explicitly.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
@@ -1264,7 +1273,8 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>0 on success, or -1 if Sigma is non-positive-definite or arguments are invalid. @references<ul>
+<dl class="section return"><dt>Returns</dt><dd>0 on success, or -1 if Sigma is non-positive-definite or arguments are invalid. </dd></dl>
+<dl class="section user"><dt>References:</dt><dd><ul>
 <li>Golub, G. H., &amp; Van Loan, C. F. (2013). Matrix Computations (4th ed.), Section 4.2.3. </li>
 </ul>
 </dd></dl>
@@ -1364,7 +1374,8 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Regularized incomplete beta value I_x(a, b) in. @references<ul>
+<dl class="section return"><dt>Returns</dt><dd>Regularized incomplete beta value I_x(a, b) in. </dd></dl>
+<dl class="section user"><dt>References:</dt><dd><ul>
 <li>Lentz, W. J. (1976). "Generating Bessel functions in Mie scattering calculations
     using continued fractions". Applied Optics, 15(3), 668-671.</li>
 <li>Press, W. H., Teukolsky, S. A., Vetterling, W. T., &amp; Flannery, B. P. (2007). Numerical Recipes: The Art of Scientific Computing (3rd ed.), Section 6.4 ("betacf"). </li>
@@ -1439,7 +1450,8 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>0 on success, or -1 on invalid dimensions, null pointers, or rank deficiency. @references<ul>
+<dl class="section return"><dt>Returns</dt><dd>0 on success, or -1 on invalid dimensions, null pointers, or rank deficiency. </dd></dl>
+<dl class="section user"><dt>References:</dt><dd><ul>
 <li>Golub, G. H., &amp; Van Loan, C. F. (2013). Matrix Computations (4th ed.). Johns Hopkins University Press, Section 5.2.1 (Householder QR Factorization) &amp; Section 5.3.3. </li>
 </ul>
 </dd></dl>
@@ -1479,7 +1491,7 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
 </div><div class="memdoc">
 
 <p>Probability density function (PDF) of the Beta distribution. </p>
-<p>Evaluates f(x; a, b) = \frac{x^{a-1}(1-x)^{b-1}}{B(a, b)} in log-space via <span class="tt">lgamma</span>.</p>
+<p>Evaluates f(x; a, b) = \( \frac{x^{a-1}(1-x)^{b-1}}{B(a, b)} \) in log-space via <span class="tt">lgamma</span>.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">x</td><td>Quantile in. </td></tr>
@@ -1525,7 +1537,7 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
 </div><div class="memdoc">
 
 <p>Probability mass function (PMF) of the Binomial distribution. </p>
-<p>Evaluates \binom{n}{k} p^k (1-p)^{n-k} in log-space using <span class="tt">lgamma</span> to prevent integer and floating-point overflow for large n.</p>
+<p>Evaluates \( \binom{n}{k} \) p^k (1-p)^{n-k} in log-space using <span class="tt">lgamma</span> to prevent integer and floating-point overflow for large n.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">x</td><td>Non-negative integer number of successes k. </td></tr>
@@ -1571,16 +1583,16 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
 </div><div class="memdoc">
 
 <p>Probability density function (PDF) of the Cauchy distribution. </p>
-<p>Evaluates f(x; x_0, \gamma) = \frac{1}{\pi \gamma [1 + ((x - x_0)/\gamma)^2]}.</p>
+<p>Evaluates f(x; x_0, \( \gamma \)) = \( \frac{1}{\pi \gamma [1 + ((x - x_0)/\gamma)^2]} \).</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">x</td><td>Quantile at which to evaluate the density. </td></tr>
     <tr><td class="paramname">location</td><td>Location parameter x_0. </td></tr>
-    <tr><td class="paramname">scale</td><td>Scale parameter \gamma (strictly positive). </td></tr>
+    <tr><td class="paramname">scale</td><td>Scale parameter \( \gamma \) (strictly positive). </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Density value f(x; x_0, \gamma). </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Density value f(x; x_0, \( \gamma \)). </dd></dl>
 
 </div>
 </div>
@@ -1612,15 +1624,15 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
 </div><div class="memdoc">
 
 <p>Probability density function (PDF) of the Chi-Squared distribution. </p>
-<p>Parameterized via the Gamma equivalence: \chi^2(\nu) \equiv Gamma(shape = \nu/2, rate = 1/2).</p>
+<p>Parameterized via the Gamma equivalence: \( \chi^2 \)( \( \nu \)) \equiv Gamma(shape = \( \nu \)/2, rate = 1/2).</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">x</td><td>Quantile at which to evaluate the density (non-negative). </td></tr>
-    <tr><td class="paramname">df</td><td>Degrees of freedom \nu (positive integer). </td></tr>
+    <tr><td class="paramname">df</td><td>Degrees of freedom \( \nu \) (positive integer). </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Density value f(x; \nu). </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Density value f(x; \( \nu \)). </dd></dl>
 
 </div>
 </div>
@@ -1655,11 +1667,11 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">x</td><td>Quantile at which to evaluate the density (non-negative). </td></tr>
-    <tr><td class="paramname">rate</td><td>Rate parameter (\lambda, strictly positive). </td></tr>
+    <tr><td class="paramname">rate</td><td>Rate parameter ( \( \lambda \), strictly positive). </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Density \lambda * exp(-\lambda * x), or 0.0 if x is negative or rate is non-positive. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Density \( \lambda \) * exp(- \( \lambda \) * x), or 0.0 if x is negative or rate is non-positive. </dd></dl>
 
 </div>
 </div>
@@ -1742,16 +1754,16 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
 </div><div class="memdoc">
 
 <p>Probability density function (PDF) of the Gamma distribution (shape-rate parameterization). </p>
-<p>Evaluates f(x; \alpha, \beta) = \frac{\beta^\alpha}{\Gamma(\alpha)} x^{\alpha - 1} e^{-\beta x} in log-space via <span class="tt">lgamma</span> to prevent numerical overflow.</p>
+<p>Evaluates f(x; \( \alpha \), \( \beta \)) = \( \frac{\beta^\alpha}{\Gamma(\alpha)} \) x^{ \( \alpha \) - 1} e^{- \( \beta \) x} in log-space via <span class="tt">lgamma</span> to prevent numerical overflow.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">x</td><td>Quantile at which to evaluate the density (non-negative). </td></tr>
-    <tr><td class="paramname">shape</td><td>Shape parameter \alpha (strictly positive). </td></tr>
-    <tr><td class="paramname">rate</td><td>Rate parameter \beta (strictly positive, inverse scale). </td></tr>
+    <tr><td class="paramname">shape</td><td>Shape parameter \( \alpha \) (strictly positive). </td></tr>
+    <tr><td class="paramname">rate</td><td>Rate parameter \( \beta \) (strictly positive, inverse scale). </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Density value f(x; \alpha, \beta). </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Density value f(x; \( \alpha \), \( \beta \)). </dd></dl>
 
 </div>
 </div>
@@ -1833,7 +1845,7 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
 </div><div class="memdoc">
 
 <p>Probability mass function (PMF) of the Hypergeometric distribution. </p>
-<p>Models the probability of drawing x white balls in k draws without replacement from an urn containing m white and n black balls: P(X = x) = \frac{\binom{m}{x}\binom{n}{k-x}}{\binom{m+n}{k}}, evaluated via <span class="tt">lgamma</span> to prevent combinatorial overflow.</p>
+<p>Models the probability of drawing x white balls in k draws without replacement from an urn containing m white and n black balls: P(X = x) = \( \frac{\binom{m}{x} \) \( \binom{n}{k-x} \)}{ \( \binom{m+n}{k} \)}, evaluated via <span class="tt">lgamma</span> to prevent combinatorial overflow.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">x</td><td>Non-negative integer number of white balls drawn. </td></tr>
@@ -1844,6 +1856,52 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Probability mass P(X = x), or 0.0 outside the valid support. </dd></dl>
+
+</div>
+</div>
+<a id="a33eeed68bc9b06199df7437c327d1a9b" name="a33eeed68bc9b06199df7437c327d1a9b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a33eeed68bc9b06199df7437c327d1a9b">&#9670;&#160;</a></span>dinvgamma()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">real dinvgamma </td>
+          <td>(</td>
+          <td class="paramtype">const real</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const real</td>          <td class="paramname"><span class="paramname"><em>shape</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const real</td>          <td class="paramname"><span class="paramname"><em>rate</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Probability density function (PDF) of the Inverse-Gamma distribution. </p>
+<p>Evaluates f(x; \( \alpha \), \( \beta \)) = \( \frac{\beta^\alpha}{\Gamma(\alpha)} \) x^{- \( \alpha \) - 1} e^{- \( \beta \) / x} in log-space via <span class="tt">lgamma</span>.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">x</td><td>Quantile at which to evaluate the density (strictly positive). </td></tr>
+    <tr><td class="paramname">shape</td><td>Shape parameter \( \alpha \) (strictly positive). </td></tr>
+    <tr><td class="paramname">rate</td><td>Rate/scale parameter \( \beta \) (strictly positive, where X = 1/Y, Y ~ Gamma( \( \alpha \), \( \beta \))). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Density value f(x; \( \alpha \), \( \beta \)). </dd></dl>
 
 </div>
 </div>
@@ -1884,12 +1942,12 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">x</td><td>Quantile at which to evaluate the density (positive). </td></tr>
-    <tr><td class="paramname">meanlog</td><td>Mean of the distribution on the log scale (\mu). </td></tr>
-    <tr><td class="paramname">sdlog</td><td>Standard deviation on the log scale (\sigma, positive). </td></tr>
+    <tr><td class="paramname">meanlog</td><td>Mean of the distribution on the log scale ( \( \mu \)). </td></tr>
+    <tr><td class="paramname">sdlog</td><td>Standard deviation on the log scale ( \( \sigma \), positive). </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Density value f(x; \mu, \sigma). </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Density value f(x; \( \mu \), \( \sigma \)). </dd></dl>
 
 </div>
 </div>
@@ -1926,16 +1984,16 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
 </div><div class="memdoc">
 
 <p>Probability density function (PDF) of the Logistic distribution. </p>
-<p>Evaluates f(x; \mu, s) = \frac{e^{-(x-\mu)/s}}{s (1 + e^{-(x-\mu)/s})^2}, guarded against floating-point overflow for |z| above 50.</p>
+<p>Evaluates f(x; \( \mu \), s) = \( \frac{e^{-(x-\mu)/s}}{s (1 + e^{-(x-\mu)/s})^2} \), guarded against floating-point overflow for |z| above 50.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">x</td><td>Quantile at which to evaluate the density. </td></tr>
-    <tr><td class="paramname">location</td><td>Location parameter \mu. </td></tr>
+    <tr><td class="paramname">location</td><td>Location parameter \( \mu \). </td></tr>
     <tr><td class="paramname">scale</td><td>Scale parameter s (strictly positive). </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Density value f(x; \mu, s). </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Density value f(x; \( \mu \), s). </dd></dl>
 
 </div>
 </div>
@@ -1972,7 +2030,7 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
 </div><div class="memdoc">
 
 <p>Probability mass function (PMF) of the Negative Binomial distribution. </p>
-<p>Models the number of failures k before <span class="tt">size</span> successes occur: P(X = k) = \frac{\Gamma(k + r)}{\Gamma(k + 1)\Gamma(r)} p^r (1 - p)^k, evaluated in log-space via <span class="tt">lgamma</span>.</p>
+<p>Models the number of failures k before <span class="tt">size</span> successes occur: P(X = k) = \( \frac{\Gamma(k + r)}{\Gamma(k + 1)\Gamma(r)} \) p^r (1 - p)^k, evaluated in log-space via <span class="tt">lgamma</span>.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">x</td><td>Non-negative integer number of failures k. </td></tr>
@@ -2021,12 +2079,12 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">x</td><td>Quantile at which to evaluate the density. </td></tr>
-    <tr><td class="paramname">mean</td><td>Mean parameter (\mu). </td></tr>
-    <tr><td class="paramname">sd</td><td>Standard deviation (\sigma, strictly positive). </td></tr>
+    <tr><td class="paramname">mean</td><td>Mean parameter ( \( \mu \)). </td></tr>
+    <tr><td class="paramname">sd</td><td>Standard deviation ( \( \sigma \), strictly positive). </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Density value f(x; \mu, \sigma), or 0.0 if sd is non-positive. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Density value f(x; \( \mu \), \( \sigma \)), or 0.0 if sd is non-positive. </dd></dl>
 
 </div>
 </div>
@@ -2058,11 +2116,11 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
 </div><div class="memdoc">
 
 <p>Probability mass function (PMF) of the Poisson distribution. </p>
-<p>Evaluated in log-space using <span class="tt">lgamma(k + 1)</span> to prevent factorial overflow: P(X = k) = exp(-\lambda + k * log(\lambda) - log(k!)).</p>
+<p>Evaluated in log-space using <span class="tt">lgamma(k + 1)</span> to prevent factorial overflow: P(X = k) = exp(- \( \lambda \) + k * log( \( \lambda \)) - log(k!)).</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">x</td><td>Non-negative integer quantile k. </td></tr>
-    <tr><td class="paramname">lambda</td><td>Mean and variance parameter (\lambda, non-negative). </td></tr>
+    <tr><td class="paramname">lambda</td><td>Mean and variance parameter ( \( \lambda \), non-negative). </td></tr>
   </table>
   </dd>
 </dl>
@@ -2098,15 +2156,15 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
 </div><div class="memdoc">
 
 <p>Probability density function (PDF) of the Student's t-distribution. </p>
-<p>Evaluates f(x; \nu) = \frac{\Gamma((\nu+1)/2)}{\sqrt{\nu\pi}\Gamma(\nu/2)} (1 + x^2/\nu)^{-(\nu+1)/2} in log-space via <span class="tt">lgamma</span>.</p>
+<p>Evaluates f(x; \( \nu \)) = \( \frac{\Gamma((\nu+1)/2)}{\sqrt{\nu\pi}\Gamma(\nu/2)} \)} (1 + x^2/ \( \nu \))^{-( \( \nu \)+1)/2} in log-space via <span class="tt">lgamma</span>.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">x</td><td>Quantile at which to evaluate the density. </td></tr>
-    <tr><td class="paramname">df</td><td>Degrees of freedom \nu &gt; 0. </td></tr>
+    <tr><td class="paramname">df</td><td>Degrees of freedom \( \nu \) &gt; 0. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Density value f(x; \nu). </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Density value f(x; \( \nu \)). </dd></dl>
 
 </div>
 </div>
@@ -2188,16 +2246,16 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
 </div><div class="memdoc">
 
 <p>Probability density function (PDF) of the Weibull distribution. </p>
-<p>Evaluates f(x; k, \lambda) = (k / \lambda) * (x / \lambda)^{k - 1} * exp(-(x / \lambda)^k).</p>
+<p>Evaluates f(x; k, \( \lambda \)) = (k / \( \lambda \)) * (x / \( \lambda \))^{k - 1} * exp(-(x / \( \lambda \))^k).</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">x</td><td>Quantile at which to evaluate the density (non-negative). </td></tr>
     <tr><td class="paramname">shape</td><td>Shape parameter k (strictly positive). </td></tr>
-    <tr><td class="paramname">scale</td><td>Scale parameter \lambda (strictly positive). </td></tr>
+    <tr><td class="paramname">scale</td><td>Scale parameter \( \lambda \) (strictly positive). </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Density value f(x; k, \lambda). </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Density value f(x; k, \( \lambda \)). </dd></dl>
 
 </div>
 </div>
@@ -2261,7 +2319,8 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>0 on success, or -1 on invalid arguments. @references<ul>
+<dl class="section return"><dt>Returns</dt><dd>0 on success, or -1 on invalid arguments. </dd></dl>
+<dl class="section user"><dt>References:</dt><dd><ul>
 <li>Higham, N. J. (2002). Accuracy and Stability of Numerical Algorithms (2nd ed.). SIAM, Chapter 22 (Vandermonde Systems and Conditioning via Domain Shifting/Scaling). </li>
 </ul>
 </dd></dl>
@@ -2373,7 +2432,8 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Uniformly distributed 32-bit unsigned integer. @references<ul>
+<dl class="section return"><dt>Returns</dt><dd>Uniformly distributed 32-bit unsigned integer. </dd></dl>
+<dl class="section user"><dt>References:</dt><dd><ul>
 <li>Matsumoto, M., &amp; Nishimura, T. (1998). "Mersenne Twister: A 623-dimensionally
     equidistributed uniform pseudo-random number generator". ACM Transactions on Modeling and Computer Simulation (TOMACS), 8(1), 3-30. </li>
 </ul>
@@ -2459,7 +2519,7 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
 </div><div class="memdoc">
 
 <p>Cumulative distribution function (CDF) of the Binomial distribution. </p>
-<p>Computes the lower tail sum \sum_{i=0}^{\lfloor q \rfloor} \binom{n}{i} p^i (1-p)^{n-i}.</p>
+<p>Computes the lower tail sum \sum_{i=0}^{\lfloor q \rfloor} \( \binom{n}{i} \) p^i (1-p)^{n-i}.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">q</td><td>Quantile threshold. </td></tr>
@@ -2505,12 +2565,12 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
 </div><div class="memdoc">
 
 <p>Cumulative distribution function (CDF) of the Cauchy distribution. </p>
-<p>Evaluates F(q; x_0, \gamma) = 0.5 + (1 / \pi) * atan((q - x_0) / \gamma).</p>
+<p>Evaluates F(q; x_0, \( \gamma \)) = 0.5 + (1 / \( \pi \)) * atan((q - x_0) / \( \gamma \)).</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">q</td><td>Quantile threshold. </td></tr>
     <tr><td class="paramname">location</td><td>Location parameter x_0. </td></tr>
-    <tr><td class="paramname">scale</td><td>Scale parameter \gamma (strictly positive). </td></tr>
+    <tr><td class="paramname">scale</td><td>Scale parameter \( \gamma \) (strictly positive). </td></tr>
   </table>
   </dd>
 </dl>
@@ -2550,7 +2610,7 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">q</td><td>Quantile threshold. </td></tr>
-    <tr><td class="paramname">df</td><td>Degrees of freedom \nu (positive integer). </td></tr>
+    <tr><td class="paramname">df</td><td>Degrees of freedom \( \nu \) (positive integer). </td></tr>
   </table>
   </dd>
 </dl>
@@ -2589,11 +2649,11 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">q</td><td>Quantile at which to evaluate the CDF. </td></tr>
-    <tr><td class="paramname">rate</td><td>Rate parameter (\lambda, strictly positive). </td></tr>
+    <tr><td class="paramname">rate</td><td>Rate parameter ( \( \lambda \), strictly positive). </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Cumulative probability 1 - exp(-\lambda * q) for non-negative q, else 0.0. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Cumulative probability 1 - exp(- \( \lambda \) * q) for non-negative q, else 0.0. </dd></dl>
 
 </div>
 </div>
@@ -2639,7 +2699,8 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Cumulative probability P(F &lt;= q). @references<ul>
+<dl class="section return"><dt>Returns</dt><dd>Cumulative probability P(F &lt;= q). </dd></dl>
+<dl class="section user"><dt>References:</dt><dd><ul>
 <li>Abramowitz, M., &amp; Stegun, I. A. (1964). Handbook of Mathematical Functions, Eq. 26.6.2. </li>
 </ul>
 </dd></dl>
@@ -2679,16 +2740,17 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
 </div><div class="memdoc">
 
 <p>Cumulative distribution function (CDF) of the Gamma distribution. </p>
-<p>Computes the regularized lower incomplete gamma function P(\alpha, \beta q) using power series expansion: P(a, x) = e^{-x} x^a \sum_{k=0}^{\infty} \frac{x^k}{\Gamma(a + k + 1)}.</p>
+<p>Computes the regularized lower incomplete gamma function P( \( \alpha \), \( \beta \) q) using power series expansion: P(a, x) = e^{-x} x^a \sum_{k=0}^{\infty} \( \frac{x^k}{\Gamma(a + k + 1)} \).</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">q</td><td>Quantile threshold. </td></tr>
-    <tr><td class="paramname">shape</td><td>Shape parameter \alpha (strictly positive). </td></tr>
-    <tr><td class="paramname">rate</td><td>Rate parameter \beta (strictly positive). </td></tr>
+    <tr><td class="paramname">shape</td><td>Shape parameter \( \alpha \) (strictly positive). </td></tr>
+    <tr><td class="paramname">rate</td><td>Rate parameter \( \beta \) (strictly positive). </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Cumulative probability P(X &lt;= q). @references<ul>
+<dl class="section return"><dt>Returns</dt><dd>Cumulative probability P(X &lt;= q). </dd></dl>
+<dl class="section user"><dt>References:</dt><dd><ul>
 <li>Abramowitz, M., &amp; Stegun, I. A. (1964). Handbook of Mathematical Functions with Formulas, Graphs, and Mathematical Tables. National Bureau of Standards, Eq. 6.5.29. </li>
 </ul>
 </dd></dl>
@@ -2787,6 +2849,52 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
 
 </div>
 </div>
+<a id="a7845ab1e2478dc01697c2427fd48b41d" name="a7845ab1e2478dc01697c2427fd48b41d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7845ab1e2478dc01697c2427fd48b41d">&#9670;&#160;</a></span>pinvgamma()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">real pinvgamma </td>
+          <td>(</td>
+          <td class="paramtype">const real</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const real</td>          <td class="paramname"><span class="paramname"><em>shape</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const real</td>          <td class="paramname"><span class="paramname"><em>rate</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Cumulative distribution function (CDF) of the Inverse-Gamma distribution. </p>
+<p>Evaluated via the upper incomplete gamma identity: F_{InvGamma}(x; \( \alpha \), \( \beta \)) = 1 - F_{Gamma}(1/x; \( \alpha \), \( \beta \)).</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">x</td><td>Quantile threshold (strictly positive). </td></tr>
+    <tr><td class="paramname">shape</td><td>Shape parameter \( \alpha \) (strictly positive). </td></tr>
+    <tr><td class="paramname">rate</td><td>Rate/scale parameter \( \beta \) (strictly positive). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Cumulative probability P(X &lt;= x). </dd></dl>
+
+</div>
+</div>
 <a id="a9eae80c7c4aa97d25893eb83f8c691d6" name="a9eae80c7c4aa97d25893eb83f8c691d6"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a9eae80c7c4aa97d25893eb83f8c691d6">&#9670;&#160;</a></span>plnorm()</h2>
 
@@ -2824,8 +2932,8 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">q</td><td>Quantile threshold. </td></tr>
-    <tr><td class="paramname">meanlog</td><td>Mean on the log scale (\mu). </td></tr>
-    <tr><td class="paramname">sdlog</td><td>Standard deviation on the log scale (\sigma, positive). </td></tr>
+    <tr><td class="paramname">meanlog</td><td>Mean on the log scale ( \( \mu \)). </td></tr>
+    <tr><td class="paramname">sdlog</td><td>Standard deviation on the log scale ( \( \sigma \), positive). </td></tr>
   </table>
   </dd>
 </dl>
@@ -2866,11 +2974,11 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
 </div><div class="memdoc">
 
 <p>Cumulative distribution function (CDF) of the Logistic distribution. </p>
-<p>Evaluates F(q; \mu, s) = \frac{1}{1 + e^{-(q-\mu)/s}}.</p>
+<p>Evaluates F(q; \( \mu \), s) = \( \frac{1}{1 + e^{-(q-\mu)/s}} \).</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">q</td><td>Quantile threshold. </td></tr>
-    <tr><td class="paramname">location</td><td>Location parameter \mu. </td></tr>
+    <tr><td class="paramname">location</td><td>Location parameter \( \mu \). </td></tr>
     <tr><td class="paramname">scale</td><td>Scale parameter s (strictly positive). </td></tr>
   </table>
   </dd>
@@ -2958,16 +3066,17 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
 </div><div class="memdoc">
 
 <p>Cumulative distribution function (CDF) of the Normal distribution. </p>
-<p>Computed via the built-in OpenCL complementary error function <span class="tt">erfc</span> for high numerical accuracy in the lower tail: \Phi(z) = 0.5 * erfc(-z / sqrt(2)).</p>
+<p>Computed via the built-in OpenCL complementary error function <span class="tt">erfc</span> for high numerical accuracy in the lower tail: \( \Phi \)(z) = 0.5 * erfc(-z / sqrt(2)).</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">x</td><td>Quantile at which to evaluate the CDF. </td></tr>
-    <tr><td class="paramname">mean</td><td>Mean parameter (\mu). </td></tr>
-    <tr><td class="paramname">sd</td><td>Standard deviation (\sigma, strictly positive). </td></tr>
+    <tr><td class="paramname">mean</td><td>Mean parameter ( \( \mu \)). </td></tr>
+    <tr><td class="paramname">sd</td><td>Standard deviation ( \( \sigma \), strictly positive). </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Cumulative probability P(X &lt;= x), or 0.0 if sd is non-positive. @references<ul>
+<dl class="section return"><dt>Returns</dt><dd>Cumulative probability P(X &lt;= x), or 0.0 if sd is non-positive. </dd></dl>
+<dl class="section user"><dt>References:</dt><dd><ul>
 <li>Cody, W. J. (1969). "Rational Chebyshev approximations for the error function". Mathematics of Computation, 23(107), 631-637. </li>
 </ul>
 </dd></dl>
@@ -3006,7 +3115,7 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">q</td><td>Quantile threshold. </td></tr>
-    <tr><td class="paramname">lambda</td><td>Mean parameter (\lambda, non-negative). </td></tr>
+    <tr><td class="paramname">lambda</td><td>Mean parameter ( \( \lambda \), non-negative). </td></tr>
   </table>
   </dd>
 </dl>
@@ -3045,11 +3154,12 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">q</td><td>Quantile threshold. </td></tr>
-    <tr><td class="paramname">df</td><td>Degrees of freedom \nu &gt; 0. </td></tr>
+    <tr><td class="paramname">df</td><td>Degrees of freedom \( \nu \) &gt; 0. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Cumulative probability P(T &lt;= q). @references<ul>
+<dl class="section return"><dt>Returns</dt><dd>Cumulative probability P(T &lt;= q). </dd></dl>
+<dl class="section user"><dt>References:</dt><dd><ul>
 <li>Abramowitz, M., &amp; Stegun, I. A. (1964). Handbook of Mathematical Functions, Eq. 26.7.1. </li>
 </ul>
 </dd></dl>
@@ -3134,12 +3244,12 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
 </div><div class="memdoc">
 
 <p>Cumulative distribution function (CDF) of the Weibull distribution. </p>
-<p>Computes F(q; k, \lambda) = 1 - exp(-(q / \lambda)^k) for non-negative q.</p>
+<p>Computes F(q; k, \( \lambda \)) = 1 - exp(-(q / \( \lambda \))^k) for non-negative q.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">q</td><td>Quantile threshold. </td></tr>
     <tr><td class="paramname">shape</td><td>Shape parameter k (strictly positive). </td></tr>
-    <tr><td class="paramname">scale</td><td>Scale parameter \lambda (strictly positive). </td></tr>
+    <tr><td class="paramname">scale</td><td>Scale parameter \( \lambda \) (strictly positive). </td></tr>
   </table>
   </dd>
 </dl>
@@ -3189,7 +3299,8 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Quantile x in [0, 1] such that I_x(a, b) = p. @references<ul>
+<dl class="section return"><dt>Returns</dt><dd>Quantile x in [0, 1] such that I_x(a, b) = p. </dd></dl>
+<dl class="section user"><dt>References:</dt><dd><ul>
 <li>Press, W. H., Teukolsky, S. A., Vetterling, W. T., &amp; Flannery, B. P. (2007). Numerical Recipes (3rd ed.), Section 9.4 ("rtsafe" Safeguarded Newton-Raphson). </li>
 </ul>
 </dd></dl>
@@ -3275,12 +3386,12 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
 </div><div class="memdoc">
 
 <p>Quantile function (inverse CDF) of the Cauchy distribution. </p>
-<p>Evaluates Q(p; x_0, \gamma) = x_0 + \gamma * tan(\pi * (p - 0.5)).</p>
+<p>Evaluates Q(p; x_0, \( \gamma \)) = x_0 + \( \gamma \) * tan( \( \pi \) * (p - 0.5)).</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">p</td><td>Probability level in. </td></tr>
     <tr><td class="paramname">location</td><td>Location parameter x_0. </td></tr>
-    <tr><td class="paramname">scale</td><td>Scale parameter \gamma (strictly positive). </td></tr>
+    <tr><td class="paramname">scale</td><td>Scale parameter \( \gamma \) (strictly positive). </td></tr>
   </table>
   </dd>
 </dl>
@@ -3320,7 +3431,7 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">p</td><td>Probability level in. </td></tr>
-    <tr><td class="paramname">df</td><td>Degrees of freedom \nu (positive integer). </td></tr>
+    <tr><td class="paramname">df</td><td>Degrees of freedom \( \nu \) (positive integer). </td></tr>
   </table>
   </dd>
 </dl>
@@ -3359,11 +3470,11 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">p</td><td>Probability level in. </td></tr>
-    <tr><td class="paramname">rate</td><td>Rate parameter (\lambda, strictly positive). </td></tr>
+    <tr><td class="paramname">rate</td><td>Rate parameter ( \( \lambda \), strictly positive). </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Quantile -log(1 - p) / \lambda. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Quantile -log(1 - p) / \( \lambda \). </dd></dl>
 
 </div>
 </div>
@@ -3450,12 +3561,13 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">p</td><td>Probability level in. </td></tr>
-    <tr><td class="paramname">shape</td><td>Shape parameter \alpha (strictly positive). </td></tr>
-    <tr><td class="paramname">rate</td><td>Rate parameter \beta (strictly positive). </td></tr>
+    <tr><td class="paramname">shape</td><td>Shape parameter \( \alpha \) (strictly positive). </td></tr>
+    <tr><td class="paramname">rate</td><td>Rate parameter \( \beta \) (strictly positive). </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Quantile x such that P(X &lt;= x) = p. @references<ul>
+<dl class="section return"><dt>Returns</dt><dd>Quantile x such that P(X &lt;= x) = p. </dd></dl>
+<dl class="section user"><dt>References:</dt><dd><ul>
 <li>Wilson, E. B., &amp; Hilferty, M. M. (1931). "The Distribution of Chi-Square". Proceedings of the National Academy of Sciences, 17(12), 684-688. </li>
 </ul>
 </dd></dl>
@@ -3498,7 +3610,8 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Smallest integer k such that P(X &lt;= k) &gt;= p, or -1 for invalid arguments. @references<ul>
+<dl class="section return"><dt>Returns</dt><dd>Smallest integer k such that P(X &lt;= k) &gt;= p, or -1 for invalid arguments. </dd></dl>
+<dl class="section user"><dt>References:</dt><dd><ul>
 <li>R Core Team. R <span class="tt">src/nmath/qgeom.c</span> discrete inversion formula. </li>
 </ul>
 </dd></dl>
@@ -3557,6 +3670,52 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
 
 </div>
 </div>
+<a id="a004f2997260fae31ff187a63b1eff0f1" name="a004f2997260fae31ff187a63b1eff0f1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a004f2997260fae31ff187a63b1eff0f1">&#9670;&#160;</a></span>qinvgamma()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">real qinvgamma </td>
+          <td>(</td>
+          <td class="paramtype">const real</td>          <td class="paramname"><span class="paramname"><em>p</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const real</td>          <td class="paramname"><span class="paramname"><em>shape</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const real</td>          <td class="paramname"><span class="paramname"><em>rate</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Quantile function (inverse CDF) of the Inverse-Gamma distribution. </p>
+<p>Evaluated via Q_{InvGamma}(p; \( \alpha \), \( \beta \)) = 1 / Q_{Gamma}(1 - p; \( \alpha \), \( \beta \)).</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">p</td><td>Probability level in. </td></tr>
+    <tr><td class="paramname">shape</td><td>Shape parameter \( \alpha \) (strictly positive). </td></tr>
+    <tr><td class="paramname">rate</td><td>Rate/scale parameter \( \beta \) (strictly positive). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Quantile x such that P(X &lt;= x) = p. </dd></dl>
+
+</div>
+</div>
 <a id="a0cbdd9b5db82c85fa6af13c842aaca25" name="a0cbdd9b5db82c85fa6af13c842aaca25"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a0cbdd9b5db82c85fa6af13c842aaca25">&#9670;&#160;</a></span>qlnorm()</h2>
 
@@ -3594,8 +3753,8 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">p</td><td>Probability level in. </td></tr>
-    <tr><td class="paramname">meanlog</td><td>Mean on the log scale (\mu). </td></tr>
-    <tr><td class="paramname">sdlog</td><td>Standard deviation on the log scale (\sigma, positive). </td></tr>
+    <tr><td class="paramname">meanlog</td><td>Mean on the log scale ( \( \mu \)). </td></tr>
+    <tr><td class="paramname">sdlog</td><td>Standard deviation on the log scale ( \( \sigma \), positive). </td></tr>
   </table>
   </dd>
 </dl>
@@ -3636,11 +3795,11 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
 </div><div class="memdoc">
 
 <p>Quantile function (inverse CDF) of the Logistic distribution. </p>
-<p>Evaluates the logit transform Q(p; \mu, s) = \mu + s * log(p / (1 - p)).</p>
+<p>Evaluates the logit transform Q(p; \( \mu \), s) = \( \mu \) + s * log(p / (1 - p)).</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">p</td><td>Probability level in. </td></tr>
-    <tr><td class="paramname">location</td><td>Location parameter \mu. </td></tr>
+    <tr><td class="paramname">location</td><td>Location parameter \( \mu \). </td></tr>
     <tr><td class="paramname">scale</td><td>Scale parameter s (strictly positive). </td></tr>
   </table>
   </dd>
@@ -3732,12 +3891,13 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">p</td><td>Probability level in. </td></tr>
-    <tr><td class="paramname">mu</td><td>Mean parameter (\mu). </td></tr>
-    <tr><td class="paramname">sigma</td><td>Standard deviation (\sigma, strictly positive). </td></tr>
+    <tr><td class="paramname">mu</td><td>Mean parameter ( \( \mu \)). </td></tr>
+    <tr><td class="paramname">sigma</td><td>Standard deviation ( \( \sigma \), strictly positive). </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Quantile x such that P(X &lt;= x) = p. @references<ul>
+<dl class="section return"><dt>Returns</dt><dd>Quantile x such that P(X &lt;= x) = p. </dd></dl>
+<dl class="section user"><dt>References:</dt><dd><ul>
 <li>Wichura, M. J. (1988). "Algorithm AS 241: The Percentage Points of the Normal Distribution". Applied Statistics, 37(3), 477-484. </li>
 </ul>
 </dd></dl>
@@ -3772,11 +3932,11 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
 </div><div class="memdoc">
 
 <p>Quantile function (inverse CDF) of the Poisson distribution. </p>
-<p>Uses sequential upward summation of PMF terms via the recurrence p_k = p_{k-1} * (\lambda / k) until the cumulative sum reaches p - \epsilon.</p>
+<p>Uses sequential upward summation of PMF terms via the recurrence p_k = p_{k-1} * ( \( \lambda \) / k) until the cumulative sum reaches p - \( \epsilon \).</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">p</td><td>Probability level in. </td></tr>
-    <tr><td class="paramname">lambda</td><td>Mean parameter (\lambda, non-negative). </td></tr>
+    <tr><td class="paramname">lambda</td><td>Mean parameter ( \( \lambda \), non-negative). </td></tr>
   </table>
   </dd>
 </dl>
@@ -3812,15 +3972,16 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
 </div><div class="memdoc">
 
 <p>Quantile function (inverse CDF) of the Student's t-distribution. </p>
-<p>Initializes with the first-order Cornish-Fisher / Peizer-Pratt asymptotic expansion z + (z^3 + z) / (4\nu), followed by up to 12 Newton-Raphson iterations.</p>
+<p>Initializes with the first-order Cornish-Fisher / Peizer-Pratt asymptotic expansion z + (z^3 + z) / (4 \( \nu \)), followed by up to 12 Newton-Raphson iterations.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">p</td><td>Probability level in. </td></tr>
-    <tr><td class="paramname">df</td><td>Degrees of freedom \nu &gt; 0. </td></tr>
+    <tr><td class="paramname">df</td><td>Degrees of freedom \( \nu \) &gt; 0. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Quantile x such that P(T &lt;= x) = p. @references</dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Quantile x such that P(T &lt;= x) = p. </dd></dl>
+<dl class="section user"><dt>References:</dt><dd></dd></dl>
 <p>Cornish, E. A., &amp; Fisher, R. A. (1937). "Moments and Cumulants in the Specification
 of Distributions". Revue de l'Institut International de Statistique, 5(4), 307-320. </p>
 
@@ -3904,12 +4065,12 @@ of Distributions". Revue de l'Institut International de Statistique, 5(4), 307-3
 </div><div class="memdoc">
 
 <p>Quantile function (inverse CDF) of the Weibull distribution. </p>
-<p>Computes Q(p; k, \lambda) = \lambda * (-log(1 - p))^{1 / k}.</p>
+<p>Computes Q(p; k, \( \lambda \)) = \( \lambda \) * (-log(1 - p))^{1 / k}.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">p</td><td>Probability level in. </td></tr>
     <tr><td class="paramname">shape</td><td>Shape parameter k (strictly positive). </td></tr>
-    <tr><td class="paramname">scale</td><td>Scale parameter \lambda (strictly positive). </td></tr>
+    <tr><td class="paramname">scale</td><td>Scale parameter \( \lambda \) (strictly positive). </td></tr>
   </table>
   </dd>
 </dl>
@@ -3998,7 +4159,8 @@ of Distributions". Revue de l'Institut International de Statistique, 5(4), 307-3
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Pseudo-random draw from Beta(a, b). @references<ul>
+<dl class="section return"><dt>Returns</dt><dd>Pseudo-random draw from Beta(a, b). </dd></dl>
+<dl class="section user"><dt>References:</dt><dd><ul>
 <li>Devroye, L. (1986). Non-Uniform Random Variate Generation. Springer-Verlag, Chapter 9, Section 4 (Johnk's / Gamma Ratio Theorem). </li>
 </ul>
 </dd></dl>
@@ -4047,7 +4209,8 @@ of Distributions". Revue de l'Institut International de Statistique, 5(4), 307-3
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Number of successes in {0, ..., n}. @references<ul>
+<dl class="section return"><dt>Returns</dt><dd>Number of successes in {0, ..., n}. </dd></dl>
+<dl class="section user"><dt>References:</dt><dd><ul>
 <li>Devroye, L. (1986). Non-Uniform Random Variate Generation. Springer-Verlag, Chapter 10, Section 4 (Waiting Time / Bernoulli Sum Method). </li>
 </ul>
 </dd></dl>
@@ -4087,16 +4250,17 @@ of Distributions". Revue de l'Institut International de Statistique, 5(4), 307-3
 </div><div class="memdoc">
 
 <p>Generates a Cauchy-distributed pseudo-random variate via inverse transform sampling. </p>
-<p>Evaluates x_0 + \gamma * tan(\pi * (U - 0.5)) where U ~ U(0, 1).</p>
+<p>Evaluates x_0 + \( \gamma \) * tan( \( \pi \) * (U - 0.5)) where U ~ U(0, 1).</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">location</td><td>Location parameter x_0. </td></tr>
-    <tr><td class="paramname">scale</td><td>Scale parameter \gamma (strictly positive). </td></tr>
+    <tr><td class="paramname">scale</td><td>Scale parameter \( \gamma \) (strictly positive). </td></tr>
     <tr><td class="paramname">RNG_PROTOTYPE</td><td>Generator state arguments injected by macro. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Pseudo-random draw from Cauchy(x_0, \gamma). @references<ul>
+<dl class="section return"><dt>Returns</dt><dd>Pseudo-random draw from Cauchy(x_0, \( \gamma \)). </dd></dl>
+<dl class="section user"><dt>References:</dt><dd><ul>
 <li>Devroye, L. (1986). Non-Uniform Random Variate Generation. Springer-Verlag, Chapter 9, Section 2 (Inversion Method for Cauchy Variates). </li>
 </ul>
 </dd></dl>
@@ -4130,17 +4294,16 @@ of Distributions". Revue de l'Institut International de Statistique, 5(4), 307-3
 </table>
 </div><div class="memdoc">
 
-<p>Generates an Inverse-Gamma pseudo-random variate via reciprocal Gamma sampling. </p>
-<p>Draws G ~ Gamma(\alpha, \beta) and returns 1 / G, guarded against division by zero.</p>
+<p>Generates a Chi-Squared pseudo-random variate via Gamma sampling. </p>
+<p>Draws from Gamma(shape = \( \nu \)/2, rate = 1/2) using <span class="tt"><a class="el" href="#ac8504735b6bafd8f9927f69b9a12954a" title="Generates a Gamma-distributed pseudo-random variate via the Marsaglia-Tsang method.">rgamma_internal</a></span>.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">shape</td><td>Shape parameter \alpha (strictly positive). </td></tr>
-    <tr><td class="paramname">rate</td><td>Rate/scale parameter \beta (strictly positive). </td></tr>
+    <tr><td class="paramname">df</td><td>Degrees of freedom \( \nu \) (positive integer). </td></tr>
     <tr><td class="paramname">RNG_PROTOTYPE</td><td>Generator state arguments injected by macro. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Pseudo-random draw from InvGamma(\alpha, \beta). </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Pseudo-random draw from \( \chi^2 \)( \( \nu \)). </dd></dl>
 
 </div>
 </div>
@@ -4236,15 +4399,16 @@ of Distributions". Revue de l'Institut International de Statistique, 5(4), 307-3
 </div><div class="memdoc">
 
 <p>Generates an Exponentially distributed pseudo-random variate via inverse transform sampling. </p>
-<p>Uses -log(1 - U) / \lambda where U ~ U(0, 1) so that 1 - U lies in (0, 1], preventing log(0).</p>
+<p>Uses -log(1 - U) / \( \lambda \) where U ~ U(0, 1) so that 1 - U lies in (0, 1], preventing log(0).</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">rate</td><td>Rate parameter (\lambda, strictly positive). </td></tr>
+    <tr><td class="paramname">rate</td><td>Rate parameter ( \( \lambda \), strictly positive). </td></tr>
     <tr><td class="paramname">RNG_PROTOTYPE</td><td>Generator state arguments injected by macro. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Pseudo-random draw from Exp(\lambda). @references<ul>
+<dl class="section return"><dt>Returns</dt><dd>Pseudo-random draw from Exp( \( \lambda \)). </dd></dl>
+<dl class="section user"><dt>References:</dt><dd><ul>
 <li>Devroye, L. (1986). Non-Uniform Random Variate Generation. Springer-Verlag, Chapter 2, Section 2 (Inversion Method). </li>
 </ul>
 </dd></dl>
@@ -4284,7 +4448,7 @@ of Distributions". Revue de l'Institut International de Statistique, 5(4), 307-3
 </div><div class="memdoc">
 
 <p>Generates an F-distributed pseudo-random variate via ratio of scaled Chi-Squared variates. </p>
-<p>Draws V_1 ~ \chi^2(d_1) and V_2 ~ \chi^2(d_2) and computes (V_1 / d_1) / (V_2 / d_2).</p>
+<p>Draws V_1 ~ \( \chi^2 \)(d_1) and V_2 ~ \( \chi^2 \)(d_2) and computes (V_1 / d_1) / (V_2 / d_2).</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">df1</td><td>Numerator degrees of freedom d_1 (positive integer). </td></tr>
@@ -4330,16 +4494,17 @@ of Distributions". Revue de l'Institut International de Statistique, 5(4), 307-3
 </div><div class="memdoc">
 
 <p>Generates a Gamma-distributed pseudo-random variate via the Marsaglia-Tsang method. </p>
-<p>Uses Marsaglia &amp; Tsang's (2000) squeeze acceptance-rejection transformation for shape &gt;= 1. For shape below 1, applies the recursion-free Ahrens-Dieter shape boost (\alpha + 1) scaled by U^{1/\alpha} to adhere to OpenCL C's no-recursion constraint.</p>
+<p>Uses Marsaglia &amp; Tsang's (2000) squeeze acceptance-rejection transformation for shape &gt;= 1. For shape below 1, applies the recursion-free Ahrens-Dieter shape boost ( \( \alpha \) + 1) scaled by U^{1/ \( \alpha \)} to adhere to OpenCL C's no-recursion constraint.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">shape</td><td>Shape parameter \alpha (strictly positive). </td></tr>
-    <tr><td class="paramname">rate</td><td>Rate parameter \beta (strictly positive). </td></tr>
+    <tr><td class="paramname">shape</td><td>Shape parameter \( \alpha \) (strictly positive). </td></tr>
+    <tr><td class="paramname">rate</td><td>Rate parameter \( \beta \) (strictly positive). </td></tr>
     <tr><td class="paramname">RNG_PROTOTYPE</td><td>Generator state arguments injected by macro. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Pseudo-random draw from Gamma(\alpha, \beta). @references<ul>
+<dl class="section return"><dt>Returns</dt><dd>Pseudo-random draw from Gamma( \( \alpha \), \( \beta \)). </dd></dl>
+<dl class="section user"><dt>References:</dt><dd><ul>
 <li>Marsaglia, G., &amp; Tsang, W. W. (2000). "A Simple Method for Generating Gamma Variables". ACM Transactions on Mathematical Software (TOMS), 26(3), 363-372.</li>
 <li>Ahrens, J. H., &amp; Dieter, U. (1974). "Computer methods for sampling from gamma, beta,
    Poisson and binomial distributions". Computing, 12(3), 223-246. </li>
@@ -4384,7 +4549,8 @@ of Distributions". Revue de l'Institut International de Statistique, 5(4), 307-3
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Pseudo-random integer draw from Geom(prob). @references<ul>
+<dl class="section return"><dt>Returns</dt><dd>Pseudo-random integer draw from Geom(prob). </dd></dl>
+<dl class="section user"><dt>References:</dt><dd><ul>
 <li>Devroye, L. (1986). Non-Uniform Random Variate Generation. Springer-Verlag, Chapter 10, Section 2.1 (Geometric Variates by Truncation of Exponential). </li>
 </ul>
 </dd></dl>
@@ -4439,10 +4605,57 @@ of Distributions". Revue de l'Institut International de Statistique, 5(4), 307-3
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Number of white balls drawn in {max(0, k - n), ..., min(m, k)}. @references<ul>
+<dl class="section return"><dt>Returns</dt><dd>Number of white balls drawn in {max(0, k - n), ..., min(m, k)}. </dd></dl>
+<dl class="section user"><dt>References:</dt><dd><ul>
 <li>Devroye, L. (1986). Non-Uniform Random Variate Generation. Springer-Verlag, Chapter 10, Section 6.1 (Direct Urn Simulation for Hypergeometric Variates). </li>
 </ul>
 </dd></dl>
+
+</div>
+</div>
+<a id="a44b0381cdf609f4fb28ecf0b3bc6a283" name="a44b0381cdf609f4fb28ecf0b3bc6a283"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a44b0381cdf609f4fb28ecf0b3bc6a283">&#9670;&#160;</a></span>rinvgamma_internal()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">real rinvgamma_internal </td>
+          <td>(</td>
+          <td class="paramtype">const real</td>          <td class="paramname"><span class="paramname"><em>shape</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const real</td>          <td class="paramname"><span class="paramname"><em>rate</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>rng_state</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Generates an Inverse-Gamma pseudo-random variate via reciprocal Gamma sampling. </p>
+<p>Draws G ~ Gamma( \( \alpha \), \( \beta \)) and returns 1 / G, guarded against division by zero.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">shape</td><td>Shape parameter \( \alpha \) (strictly positive). </td></tr>
+    <tr><td class="paramname">rate</td><td>Rate/scale parameter \( \beta \) (strictly positive). </td></tr>
+    <tr><td class="paramname">RNG_PROTOTYPE</td><td>Generator state arguments injected by macro. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Pseudo-random draw from InvGamma( \( \alpha \), \( \beta \)). </dd></dl>
 
 </div>
 </div>
@@ -4479,16 +4692,16 @@ of Distributions". Revue de l'Institut International de Statistique, 5(4), 307-3
 </div><div class="memdoc">
 
 <p>Generates a Log-Normal pseudo-random variate via exponentiated Normal draw. </p>
-<p>Generates Z ~ N(0, 1) using Box-Muller and returns exp(\mu + \sigma Z).</p>
+<p>Generates Z ~ N(0, 1) using Box-Muller and returns exp( \( \mu \) + \( \sigma \) Z).</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">meanlog</td><td>Mean on the log scale (\mu). </td></tr>
-    <tr><td class="paramname">sdlog</td><td>Standard deviation on the log scale (\sigma, positive). </td></tr>
+    <tr><td class="paramname">meanlog</td><td>Mean on the log scale ( \( \mu \)). </td></tr>
+    <tr><td class="paramname">sdlog</td><td>Standard deviation on the log scale ( \( \sigma \), positive). </td></tr>
     <tr><td class="paramname">RNG_PROTOTYPE</td><td>Generator state arguments injected by macro. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Pseudo-random draw from LogNormal(\mu, \sigma^2). </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Pseudo-random draw from LogNormal( \( \mu \), \( \sigma \)^2). </dd></dl>
 
 </div>
 </div>
@@ -4525,16 +4738,17 @@ of Distributions". Revue de l'Institut International de Statistique, 5(4), 307-3
 </div><div class="memdoc">
 
 <p>Generates a Logistically distributed pseudo-random variate via inverse transform. </p>
-<p>Evaluates \mu + s * log(U / (1 - U)) where U ~ U(0, 1), clamped away from 0 to prevent -Inf.</p>
+<p>Evaluates \( \mu \) + s * log(U / (1 - U)) where U ~ U(0, 1), clamped away from 0 to prevent -Inf.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">location</td><td>Location parameter \mu. </td></tr>
+    <tr><td class="paramname">location</td><td>Location parameter \( \mu \). </td></tr>
     <tr><td class="paramname">scale</td><td>Scale parameter s (strictly positive). </td></tr>
     <tr><td class="paramname">RNG_PROTOTYPE</td><td>Generator state arguments injected by macro. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Pseudo-random draw from Logistic(\mu, s). @references<ul>
+<dl class="section return"><dt>Returns</dt><dd>Pseudo-random draw from Logistic( \( \mu \), s). </dd></dl>
+<dl class="section user"><dt>References:</dt><dd><ul>
 <li>Devroye, L. (1986). Non-Uniform Random Variate Generation. Springer-Verlag, Chapter 9, Section 2 (Inversion Method for Logistic Variates). </li>
 </ul>
 </dd></dl>
@@ -4583,7 +4797,8 @@ of Distributions". Revue de l'Institut International de Statistique, 5(4), 307-3
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Pseudo-random integer draw from NBinom(size, prob). @references<ul>
+<dl class="section return"><dt>Returns</dt><dd>Pseudo-random integer draw from NBinom(size, prob). </dd></dl>
+<dl class="section user"><dt>References:</dt><dd><ul>
 <li>Devroye, L. (1986). Non-Uniform Random Variate Generation. Springer-Verlag, Chapter 3, Section 2 (Sequential Inversion for Discrete Distributions). </li>
 </ul>
 </dd></dl>
@@ -4626,13 +4841,14 @@ of Distributions". Revue de l'Institut International de Statistique, 5(4), 307-3
 <p>Alternates between cosine and sine components based on work-item ID parity to avoid caching a spare variate in thread-private memory.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">mu</td><td>Mean parameter (\mu). </td></tr>
-    <tr><td class="paramname">sigma</td><td>Standard deviation (\sigma, strictly positive). </td></tr>
+    <tr><td class="paramname">mu</td><td>Mean parameter ( \( \mu \)). </td></tr>
+    <tr><td class="paramname">sigma</td><td>Standard deviation ( \( \sigma \), strictly positive). </td></tr>
     <tr><td class="paramname">RNG_PROTOTYPE</td><td>Generator state arguments injected by macro. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Pseudo-random draw from N(\mu, \sigma^2). @references<ul>
+<dl class="section return"><dt>Returns</dt><dd>Pseudo-random draw from N( \( \mu \), \( \sigma \)^2). </dd></dl>
+<dl class="section user"><dt>References:</dt><dd><ul>
 <li>Box, G. E. P., &amp; Muller, M. E. (1958). "A Note on the Generation of Random Normal
     Deviates". The Annals of Mathematical Statistics, 29(2), 610-611. </li>
 </ul>
@@ -4668,15 +4884,16 @@ of Distributions". Revue de l'Institut International de Statistique, 5(4), 307-3
 </div><div class="memdoc">
 
 <p>Generates a Poisson-distributed pseudo-random integer using Knuth's algorithm. </p>
-<p>Multiplies independent U(0, 1) variates until the product falls below exp(-\lambda). Complexity is O(\lambda); capped at 100,000 iterations as a GPU loop guard.</p>
+<p>Multiplies independent U(0, 1) variates until the product falls below exp(- \( \lambda \)). Complexity is O( \( \lambda \)); capped at 100,000 iterations as a GPU loop guard.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">lambda</td><td>Mean parameter (\lambda, non-negative). </td></tr>
+    <tr><td class="paramname">lambda</td><td>Mean parameter ( \( \lambda \), non-negative). </td></tr>
     <tr><td class="paramname">RNG_PROTOTYPE</td><td>Generator state arguments injected by macro. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Pseudo-random integer draw from Pois(\lambda). @references<ul>
+<dl class="section return"><dt>Returns</dt><dd>Pseudo-random integer draw from Pois( \( \lambda \)). </dd></dl>
+<dl class="section user"><dt>References:</dt><dd><ul>
 <li>Knuth, D. E. (1997). The Art of Computer Programming, Volume 2: Seminumerical Algorithms (3rd ed.). Addison-Wesley, Section 3.4.1, Algorithm Q. </li>
 </ul>
 </dd></dl>
@@ -4710,15 +4927,15 @@ of Distributions". Revue de l'Institut International de Statistique, 5(4), 307-3
 </table>
 </div><div class="memdoc">
 
-<p>Generates a Student's t-distributed pseudo-random variate via normal-chi-squared ratio. Computes Z / sqrt(V / \nu) where Z ~ N(0, 1) (Box-Muller) and V ~ \chi^2(\nu). </p>
+<p>Generates a Student's t-distributed pseudo-random variate via normal-chi-squared ratio. Computes Z / sqrt(V / \( \nu \)) where Z ~ N(0, 1) (Box-Muller) and V ~ \( \chi^2 \)( \( \nu \)). </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">df</td><td>Degrees of freedom \nu &gt; 0. </td></tr>
+    <tr><td class="paramname">df</td><td>Degrees of freedom \( \nu \) &gt; 0. </td></tr>
     <tr><td class="paramname">RNG_PROTOTYPE</td><td>Generator state arguments injected by macro. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Pseudo-random draw from t(\nu). </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Pseudo-random draw from t( \( \nu \)). </dd></dl>
 
 </div>
 </div>
@@ -4800,16 +5017,17 @@ of Distributions". Revue de l'Institut International de Statistique, 5(4), 307-3
 </div><div class="memdoc">
 
 <p>Generates a Weibull-distributed pseudo-random variate via inverse transform sampling. </p>
-<p>Uses \lambda * (-log(1 - U))^{1 / k} where U ~ U(0, 1) so that 1 - U lies in (0, 1].</p>
+<p>Uses \( \lambda \) * (-log(1 - U))^{1 / k} where U ~ U(0, 1) so that 1 - U lies in (0, 1].</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">shape</td><td>Shape parameter k (strictly positive). </td></tr>
-    <tr><td class="paramname">scale</td><td>Scale parameter \lambda (strictly positive). </td></tr>
+    <tr><td class="paramname">scale</td><td>Scale parameter \( \lambda \) (strictly positive). </td></tr>
     <tr><td class="paramname">RNG_PROTOTYPE</td><td>Generator state arguments injected by macro. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Pseudo-random draw from Weibull(k, \lambda). @references<ul>
+<dl class="section return"><dt>Returns</dt><dd>Pseudo-random draw from Weibull(k, \( \lambda \)). </dd></dl>
+<dl class="section user"><dt>References:</dt><dd><ul>
 <li>Devroye, L. (1986). Non-Uniform Random Variate Generation. Springer-Verlag, Chapter 9, Section 1 (Inversion Method for Weibull Variates). </li>
 </ul>
 </dd></dl>
@@ -4899,7 +5117,7 @@ of Distributions". Revue de l'Institut International de Statistique, 5(4), 307-3
 </div><div class="memdoc">
 
 <p>Fits Ordinary (OLS), Weighted (WLS), or Generalized Least Squares (GLS) models. </p>
-<p>Whitens the design matrix A and response vector b using either the Cholesky factor L of the error covariance matrix \Sigma (solving L * \tilde{A} = A and L * \tilde{b} = b via forward substitution) or diagonal observation weights w_i, then invokes <span class="tt"><a class="el" href="#af216432f0ace15f2d70683764fe4f4d5" title="Solves the linear least-squares problem min ||A * x - b||_2 via Householder QR decomposition.">core_qr_ls_solve</a></span>. Operates completely without dynamic memory allocation using caller-supplied workspaces.</p>
+<p>Whitens the design matrix A and response vector b using either the Cholesky factor L of the error covariance matrix \( \Sigma \) (solving L * \( \tilde{A} \) = A and L * \( \tilde{b} \) = b via forward substitution) or diagonal observation weights w_i, then invokes <span class="tt"><a class="el" href="#af216432f0ace15f2d70683764fe4f4d5" title="Solves the linear least-squares problem min ||A * x - b||_2 via Householder QR decomposition.">core_qr_ls_solve</a></span>. Operates completely without dynamic memory allocation using caller-supplied workspaces.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">A_in</td><td>Pointer to the m x n design matrix (row-major). </td></tr>
@@ -4914,11 +5132,12 @@ of Distributions". Revue de l'Institut International de Statistique, 5(4), 307-3
     <tr><td class="paramname">workspace_L</td><td>Workspace buffer (length m * m) for Cholesky factor (only needed if Sigma != NULL). </td></tr>
     <tr><td class="paramname">workspace_col</td><td>Workspace buffer (length m) for column extraction (only needed if Sigma != NULL). </td></tr>
     <tr><td class="paramname">workspace_R</td><td>Workspace buffer (length m * n) for QR upper triangular matrix R. </td></tr>
-    <tr><td class="paramname">workspace_qty</td><td>Workspace buffer (length m) for QR rotated response Q^T \tilde{b}. </td></tr>
+    <tr><td class="paramname">workspace_qty</td><td>Workspace buffer (length m) for QR rotated response Q^T \( \tilde{b} \). </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>0 on success, or -1 on invalid inputs, non-positive-definite Sigma, or rank deficiency. @references<ul>
+<dl class="section return"><dt>Returns</dt><dd>0 on success, or -1 on invalid inputs, non-positive-definite Sigma, or rank deficiency. </dd></dl>
+<dl class="section user"><dt>References:</dt><dd><ul>
 <li>Aitken, A. C. (1936). "On Least Squares and Linear Combination of Observations". Proceedings of the Royal Society of Edinburgh, 55, 42-48.</li>
 <li>Golub, G. H., &amp; Van Loan, C. F. (2013). Matrix Computations (4th ed.), Section 6.1. </li>
 </ul>
