@@ -52,7 +52,7 @@
 #else
   #define REAL_MIN FLT_MIN
 #endif
-// oerloads for int arguments to functions working on real  arguments
+// overloads for int arguments to functions working on real  arguments
 __attribute__((overloadable)) static inline real lgamma(int x) { return lgamma((real)x); }
 __attribute__((overloadable)) static inline real log(int x)    { return log((real)x); }
 __attribute__((overloadable)) static inline real sqrt(int x)   { return sqrt((real)x); }
@@ -64,7 +64,7 @@ __attribute__((overloadable)) static inline real tan(int x)    { return tan((rea
 
 
 // =========================================================================
-// GENERATOR-AGNOSTISCHES RNG-INTERFACE (INIT_RNG & RNG_ARGS)
+// GENERATOR-AGNOSTIC RNG-INTERFACE (INIT_RNG & RNG_ARGS)
 // =========================================================================
 
 #ifdef USE_FAST_RNG
@@ -126,9 +126,10 @@ static inline real rand_01(__private uint4* rng_state) {
 #define RNG_PROTOTYPE __private uint4* rng_state
 #define RNG_01_ARGS   rng_state
 #define RNG_ARGS      &fast_rng_state
+
 #else
 
-// use Mersenne Twister, if we can afford the 624 elements in memory
+// use Mersenne Twister, if we can afford the 624 elements in memory, currently the default
 
 #define INIT_RNG(seed) \
     uint mt[624]; \
@@ -189,13 +190,13 @@ static inline real rand_01(__private int* idx, __private uint* mt) {
 #endif
 
 
-// Optionaler Alias für Übergangszeit
+// Optional alias for transition period not to break older code
 #define INIT_MT(seed) INIT_RNG(seed)
 
 
 
 // =========================================================================
-// CENTRAL FORWARD DECLARATIONS (Verhindert Reihenfolge-Fehler)
+// CENTRAL FORWARD DECLARATIONS (prevents sequence errors)
 // =========================================================================
 
 // --- Normal Distribution ---
@@ -539,7 +540,7 @@ static inline real runif_internal(real min, real max, RNG_PROTOTYPE) {
 
 
 // =========================================================================
-// POISSON DISTRIBUTION (Poisson distribution)
+// POISSON DISTRIBUTION
 // =========================================================================
 
 /**
@@ -649,13 +650,13 @@ static inline int rpois_internal(real lambda, RNG_PROTOTYPE) {
 #define rpois(lambda) rpois_internal((lambda), RNG_ARGS)
 
 // =========================================================================
-// binomial distribution
+// BINOMIAL DISTRIBUTION
 // =========================================================================
 
 /**
  * @brief Probability mass function (PMF) of the Binomial distribution.
  *
- * Evaluates @f$ \binom{n}{k} @f$ p^k (1-p)^{n-k} in log-space using `lgamma` to prevent
+ * Evaluates @f$ \choose{n}{k} @f$ p^k (1-p)^{n-k} in log-space using `lgamma` to prevent
  * integer and floating-point overflow for large n.
  *
  * @param x Non-negative integer number of successes k.
@@ -755,7 +756,7 @@ static inline int rbinom_internal(int n, real p, RNG_PROTOTYPE) {
 #define rbinom(size, prob) rbinom_internal((size), (prob), RNG_ARGS)
 
 // =========================================================================
-// exponential distribution
+// EXPONENTIAL DISTRIBUTION
 // =========================================================================
 
 /**
@@ -817,7 +818,7 @@ static inline real rexp_internal(real rate, RNG_PROTOTYPE) {
 #define rexp(rate) rexp_internal((rate), RNG_ARGS)
 
 // =========================================================================
-// geometric distribution
+// GEOMETRIC DISTRIBUTION
 // =========================================================================
 
 /**
@@ -916,7 +917,7 @@ static inline int rgeom_internal(real prob, RNG_PROTOTYPE) {
 
 
 // =========================================================================
-// negative binomial distribution
+// NEGATIVE BINOMIAL DISTRIBUTION
 // =========================================================================
 
 /**
@@ -1019,7 +1020,7 @@ static inline int rnbinom_internal(int size, real prob, RNG_PROTOTYPE) {
 #define rnbinom(size, prob) rnbinom_internal((size), (prob), RNG_ARGS)
 
 // =========================================================================
-// hypergeometric distribution
+// HYPERGEOMETRIC DISTRIBUTION
 // =========================================================================
 
 /**
@@ -1129,7 +1130,7 @@ static inline int rhyper_internal(int m, int n, int k, RNG_PROTOTYPE) {
 #define rhyper(m, n, k) rhyper_internal((m), (n), (k), RNG_ARGS)
 
 // =========================================================================
-// gamma distribution
+// GAMMA DISTRIBUTION
 // =========================================================================
 
 /**
@@ -1293,7 +1294,7 @@ static inline real rgamma_internal(real shape, real rate, RNG_PROTOTYPE) {
 #define rgamma(shape, rate) rgamma_internal((shape), (rate), RNG_ARGS)
 
 // =========================================================================
-// weibull distribution
+// WEIBULL DISTRIBUTION
 // =========================================================================
 
 /**
@@ -1370,11 +1371,11 @@ static inline real rweibull_internal(real shape, real scale, RNG_PROTOTYPE) {
   return scale * pow(-log((real)1.0f - u), (real)1.0f / shape);
 }
 
-// 🎯 The macro hides the MT variables for the kernel call
+// The macro hides the MT variables for the kernel call
 #define rweibull(shape, scale) rweibull_internal((shape), (scale), RNG_ARGS)
 
 // =========================================================================
-// chi-squared distribution
+// CHI-SQUARED DISTRIBUTION
 // =========================================================================
 
 /**
@@ -1513,7 +1514,7 @@ static inline real rinvgamma_internal(const real shape, const real rate, RNG_PRO
 #define rinvgamma(shape, rate) rinvgamma_internal((shape), (rate), RNG_ARGS)
 
 // ==============================================================================
-// beta distribution & student-t distribution (stabilized via continued fractions)
+// BETA DISTRIBUTION & STUDENT-T DISTRIBUTION (STABILIZED VIA CONTINUED FRACTIONS)
 // ===============================================================================
 
 /**
@@ -2298,8 +2299,8 @@ static inline int generate_poly_design_matrix_safe(const real *x_data, int m, in
 /**
  * @brief Transforms normalized polynomial coefficients back to the original unscaled x-domain.
  *
- * Expands \sum_{j=0}^{d} c_j ((x - x_min) / x_scale)^j using Pascal's triangle binomial
- * coefficients to recover \sum_{k=0}^{d} a_k x^k without dynamic memory allocation.
+ * Expands @f$\sum_{j=0}^{d} c_j ((x - x_{min}) / x_{scale})^j@f$ using Pascal's triangle binomial
+ * coefficients to recover @f$\sum_{k=0}^{d} a_k x^k@f$ without dynamic memory allocation.
  *
  * @param c_norm      Pointer to the (degree + 1) coefficients fitted on the normalized domain.
  * @param degree      Polynomial degree d (degree >= 0).
@@ -2341,7 +2342,7 @@ static inline int restore_original_coefficients(const real *c_norm, int degree, 
 }
 
 /**
- * @brief Computes the lower-triangular Cholesky decomposition @f$ \Sigma @f$ = L * L^T.
+ * @brief Computes the lower-triangular Cholesky decomposition @f$ \Sigma = L * L^T @f$.
  *
  * Uses the Cholesky-Banachiewicz row-by-row algorithm on a symmetric positive-definite
  * m x m matrix. Zeroes the upper triangle of L explicitly.
@@ -2395,7 +2396,7 @@ static inline void core_forward_substitute(const real *L, int m, const real *inp
  * @brief Fits Ordinary (OLS), Weighted (WLS), or Generalized Least Squares (GLS) models.
  *
  * Whitens the design matrix A and response vector b using either the Cholesky factor L of
- * the error covariance matrix @f$ \Sigma @f$ (solving L * @f$ \tilde{A} @f$ = A and L * @f$ \tilde{b} @f$ = b via
+ * the error covariance matrix @f$ \Sigma @f$ (solving $f@L * \tilde{A} = A and L * \tilde{b}  = b @f$ via
  * forward substitution) or diagonal observation weights w_i, then invokes `core_qr_ls_solve`.
  * Operates completely without dynamic memory allocation using caller-supplied workspaces.
  *
@@ -2510,7 +2511,7 @@ static inline int ls_poly_fit(const real *x_data, const real *y_data, int m, int
  * @brief In-place lower-triangular Cholesky decomposition (`__private` address space).
  *
  * Overwrites the lower triangle of the symmetric positive-definite `dim x dim` matrix `A`
- * with its Cholesky factor L such that A = L * L^T, while preserving the upper triangle.
+ * with its Cholesky factor L such that @f$ A = L * L^T @f$, while preserving the upper triangle.
  * dense implementation of core_cholesky.
  *
  * Recalculates L in the lower triangle only if the flag at A[dim*dim] <= 0.
@@ -2565,7 +2566,7 @@ DEFINE_CORE_CHOLESKY_COMPACT(__global)
 /**
  * @brief Generates a multivariate normal random vector (all buffers in `__private` memory).
  *
- * Computes X = @f$ \mu @f$ + L * Z where @f$ \Sigma @f$ = L * L^T and Z ~ N(0, I_d)
+ * Computes @f$ X = \mu + L * Z @f$ where @f$ \Sigma = L * L^T @f$ and @f$ Z \sim N(0, I_d) @f$
  * is generated on the fly using Box-Muller pairs without storing Z in
  * a temporary vector.
  *

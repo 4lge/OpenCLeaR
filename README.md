@@ -1,8 +1,3 @@
----
-editor_options: 
-  markdown: 
-    wrap: 72 
----
 
 # 📦 OpenCLeaR: OpenCL Easy Access from R
 
@@ -692,7 +687,7 @@ use in your OpenCL kernels contains currently:
   and random number generators using (almost) the same call scheme as
   R. Note that these functions are also directly available via the
   namespace of this library (using a `OCL` suffix in their
-  names compared to R's nawes). This is mainly intended to be able to
+  names compared to R's names). This is mainly intended to be able to
   run the unit tests which compare the `libkernel.cl` versions of
   distributions, RNGs and so with Rs output. In general this direct
   use of OpenCL versions of R functions will not gain speedups because

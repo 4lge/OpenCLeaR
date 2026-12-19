@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['ls_5fpoly_5ffit_0',['ls_poly_fit',['../libkernel_8cl.html#a9e38bfaeaee764ffebb62e76bfe59520',1,'libkernel.cl']]]
+  ['mt_5frand_0',['mt_rand',['../libkernel_8cl.html#a3d055228da8788fdba29c8c2844ce376',1,'libkernel.cl']]]
 ];
