@@ -1,10 +1,5 @@
 var libkernel_8cl =
 [
-    [ "DEFINE_CORE_CHOLESKY_COMPACT", "libkernel_8cl.html#a644118fd22aa7bc8c8dfff73d1ff0b02", null ],
-    [ "DEFINE_DMVNORM", "libkernel_8cl.html#a9ee5afde22cc48f7a064b2bbb0f59fad", null ],
-    [ "DEFINE_PMVNORM_INTERNAL", "libkernel_8cl.html#a2133505dd81bfddcd996ae34e2d602cc", null ],
-    [ "DEFINE_QMVNORM_INTERNAL", "libkernel_8cl.html#a68e21b4e33e046f33aa078a97d0194d4", null ],
-    [ "DEFINE_RMVNORM_INTERNAL", "libkernel_8cl.html#a19d2ddac7da4aff56d6d443b05269438", null ],
     [ "core_cholesky", "libkernel_8cl.html#a8a3c2231dd4f8f2ba02442cbe93ef2a9", null ],
     [ "core_forward_substitute", "libkernel_8cl.html#ab43711da2645928a0c610636a70104ef", null ],
     [ "core_incomplete_beta", "libkernel_8cl.html#a022a21e828cb0f2c058e6a44ede1e62b", null ],
@@ -28,7 +23,6 @@ var libkernel_8cl =
     [ "dunif", "libkernel_8cl.html#a8fd57f9184ce2ae2e52d640dacdede2d", null ],
     [ "dweibull", "libkernel_8cl.html#a30085b37fa5fe30f88cb39efccab307b", null ],
     [ "generate_poly_design_matrix_safe", "libkernel_8cl.html#a06b0f7814fe0430c01a20e65a88a0cfd", null ],
-    [ "ls_poly_fit", "libkernel_8cl.html#a9e38bfaeaee764ffebb62e76bfe59520", null ],
     [ "mt_rand", "libkernel_8cl.html#a3d055228da8788fdba29c8c2844ce376", null ],
     [ "pbeta", "libkernel_8cl.html#a0d7bfa8d29ee76fb2a42e58caceba14d", null ],
     [ "pbinom", "libkernel_8cl.html#a92fd43bc9a0c75af06e93fc4d2e50d8b", null ],
@@ -85,6 +79,5 @@ var libkernel_8cl =
     [ "rpois_internal", "libkernel_8cl.html#a782aa5e68bb05435aa1c1fc200878109", null ],
     [ "rt_internal", "libkernel_8cl.html#aa3c620d28b218214fb6e293e7f24a0cd", null ],
     [ "runif_internal", "libkernel_8cl.html#aa54fb133531827dac2142d97514ccff7", null ],
-    [ "rweibull_internal", "libkernel_8cl.html#a68e0f69c93a25cecd3afa655eed08ae7", null ],
-    [ "wls_gls_fit", "libkernel_8cl.html#ac269f80c31ab22434f5b8296559bcedc", null ]
+    [ "rweibull_internal", "libkernel_8cl.html#a68e0f69c93a25cecd3afa655eed08ae7", null ]
 ];

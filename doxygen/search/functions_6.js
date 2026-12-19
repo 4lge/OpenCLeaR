@@ -1,21 +1,12 @@
 var searchData=
 [
-  ['qbeta_0',['qbeta',['../libkernel_8cl.html#a5ffc8a585d60a5d635ccb643c069adc7',1,'libkernel.cl']]],
-  ['qbinom_1',['qbinom',['../libkernel_8cl.html#aff0b06ecd4b7c6a2768c21a053b873a9',1,'libkernel.cl']]],
-  ['qcauchy_2',['qcauchy',['../libkernel_8cl.html#af39f40d9cfdd939ef4c728cf643a9045',1,'libkernel.cl']]],
-  ['qchisq_3',['qchisq',['../libkernel_8cl.html#aee1ddfb5d43b2ff0e6353a77f5d3ee20',1,'libkernel.cl']]],
-  ['qexp_4',['qexp',['../libkernel_8cl.html#a2d6b7454faf1b61b37e1516d264ad7c7',1,'libkernel.cl']]],
-  ['qf_5',['qf',['../libkernel_8cl.html#a5f669a1908d606d199ad3adeb36bb7fc',1,'libkernel.cl']]],
-  ['qgamma_6',['qgamma',['../libkernel_8cl.html#ac92614acb3af12511bd3e34c7294ba88',1,'libkernel.cl']]],
-  ['qgeom_7',['qgeom',['../libkernel_8cl.html#a28933d490f421cdd0b16a086c4425b6d',1,'libkernel.cl']]],
-  ['qhyper_8',['qhyper',['../libkernel_8cl.html#a603dbb3563ba8caffdf3207ff7e59833',1,'libkernel.cl']]],
-  ['qinvgamma_9',['qinvgamma',['../libkernel_8cl.html#a004f2997260fae31ff187a63b1eff0f1',1,'libkernel.cl']]],
-  ['qlnorm_10',['qlnorm',['../libkernel_8cl.html#a0cbdd9b5db82c85fa6af13c842aaca25',1,'libkernel.cl']]],
-  ['qlogis_11',['qlogis',['../libkernel_8cl.html#a67d7845b137f5a5057d78ea4a02b70f6',1,'libkernel.cl']]],
-  ['qnbinom_12',['qnbinom',['../libkernel_8cl.html#aec5449ce3e2c728d836ce0b0629fd66f',1,'libkernel.cl']]],
-  ['qnorm_13',['qnorm',['../libkernel_8cl.html#ab80ba0b7b9d3a9a97b77a3ba81bf2222',1,'libkernel.cl']]],
-  ['qpois_14',['qpois',['../libkernel_8cl.html#a958dd1f0c8703bd94f8d18bdab6aee6e',1,'libkernel.cl']]],
-  ['qt_15',['qt',['../libkernel_8cl.html#aabbb3e070c9d20b526a0da431c4863be',1,'libkernel.cl']]],
-  ['qunif_16',['qunif',['../libkernel_8cl.html#a5d42499e70c02cf00c27d0c578705ebd',1,'libkernel.cl']]],
-  ['qweibull_17',['qweibull',['../libkernel_8cl.html#adb8b1aab6cce92482d1acb42144e90ad',1,'libkernel.cl']]]
+  ['generate_5fpoly_5fdesign_5fmatrix_5fsafe_0',['generate_poly_design_matrix_safe',['../libkernel_8cl.html#a06b0f7814fe0430c01a20e65a88a0cfd',1,'libkernel.cl']]],
+  ['get_5fbinary_5fcache_5fpath_1',['get_binary_cache_path',['../classDevice.html#a2e114c0173402fb10506b907f7680e0d',1,'Device']]],
+  ['get_5fc_5fcode_2',['get_c_code',['../classDevice.html#abbfbd2efb89e901de0277b9336cb179d',1,'Device']]],
+  ['get_5fcl_5fcontext_3',['get_cl_context',['../classDevice.html#ad2a60f6e420ab2817bc6dd01ce834cab',1,'Device']]],
+  ['get_5fcl_5fprogram_4',['get_cl_program',['../classDevice.html#a68e32e25069defe194716e557f88ec88',1,'Device']]],
+  ['get_5fcl_5fqueue_5',['get_cl_queue',['../classDevice.html#a6cd0348c00480e2d698bdbc51db699a7',1,'Device']]],
+  ['get_5fcompiled_5fcode_6',['get_compiled_code',['../classDevice.html#a499a2672748770ef9d3c6e89c4178733',1,'Device']]],
+  ['get_5fkernel_5fcode_7',['get_kernel_code',['../classDevice.html#ade21e009327f35ce1f2c471bbc485a07',1,'Device']]],
+  ['get_5fmath_5flibrary_5fpath_8',['get_math_library_path',['../classDevice.html#a080a106dc98ee4040e545730ac15883e',1,'Device']]]
 ];

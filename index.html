@@ -579,7 +579,7 @@
 <p>The accompanying library <code>libkernel.cl</code> of C functions for immediate use in your OpenCL kernels contains currently:</p>
 <ul>
 <li>
-<p>R-like functions to access probability distribution functions, cumulative probability distribution functions, quantile functions and random number generators using (almost) the same call scheme as R. Note that these functions are also directly available via the namespace of this library (using a <code>OCL</code> suffix in their names compared to R’s nawes). This is mainly intended to be able to run the unit tests which compare the <code>libkernel.cl</code> versions of distributions, RNGs and so with Rs output. In general this direct use of OpenCL versions of R functions will not gain speedups because GPU programming overhead will dominate the computing time.</p>
+<p>R-like functions to access probability distribution functions, cumulative probability distribution functions, quantile functions and random number generators using (almost) the same call scheme as R. Note that these functions are also directly available via the namespace of this library (using a <code>OCL</code> suffix in their names compared to R’s names). This is mainly intended to be able to run the unit tests which compare the <code>libkernel.cl</code> versions of distributions, RNGs and so with Rs output. In general this direct use of OpenCL versions of R functions will not gain speedups because GPU programming overhead will dominate the computing time.</p>
 <p>The list currently includes <code>d&lt;distrib&gt;</code>, <code>p&lt;distrib&gt;</code>,<code>q&lt;distrib&gt;</code>,<code>r&lt;distrib&gt;</code> functions with the following options for <code>&lt;distrib&gt;</code> to choose from:</p>
 <ul>
 <li><code>beta</code></li>

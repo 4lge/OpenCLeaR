@@ -96,9 +96,14 @@ $(function(){initNavTree('classDevice.html','','classDevice-members'); });
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">Device Class Reference</div></div>
+  <div class="headertitle"><div class="title">Device Class Reference<div class="ingroups"><a class="el" href="group__cpp__api.html">C++ Host-Device API (Rcpp Interface)</a></div></div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>Manages an active OpenCL device, command queue, and compiled program.  
+ <a href="#details">More...</a></p>
+
+<p><code>#include &lt;<a class="el" href="opencl_8hpp_source.html">opencl.hpp</a>&gt;</code></p>
 <div class="dynheader">
 Collaboration diagram for Device:</div>
 <div class="dyncontent">
@@ -109,50 +114,67 @@ Collaboration diagram for Device:</div>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:ac05bc8c23619f4c67279dd8cdd19399b" id="r_ac05bc8c23619f4c67279dd8cdd19399b"><td class="memItemLeft" align="right" valign="top"><a id="ac05bc8c23619f4c67279dd8cdd19399b" name="ac05bc8c23619f4c67279dd8cdd19399b"></a>
 bool&#160;</td><td class="memItemRight" valign="bottom"><b>exists</b> () const</td></tr>
+<tr class="memdesc:ac05bc8c23619f4c67279dd8cdd19399b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns <span class="tt">true</span> if the OpenCL device context and queue are initialized. <br /></td></tr>
 <tr class="memitem:a9092693850b24cfce63780fb9c7bc590" id="r_a9092693850b24cfce63780fb9c7bc590"><td class="memItemLeft" align="right" valign="top"><a id="a9092693850b24cfce63780fb9c7bc590" name="a9092693850b24cfce63780fb9c7bc590"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>exists</b> (bool state)</td></tr>
 <tr class="memitem:a3b8509b1909a3d5abe382690c83706ad" id="r_a3b8509b1909a3d5abe382690c83706ad"><td class="memItemLeft" align="right" valign="top"><a id="a3b8509b1909a3d5abe382690c83706ad" name="a3b8509b1909a3d5abe382690c83706ad"></a>
 int&#160;</td><td class="memItemRight" valign="bottom"><b>device_index</b> () const</td></tr>
+<tr class="memdesc:a3b8509b1909a3d5abe382690c83706ad"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the global OpenCL device index (<span class="tt">0</span>-based). <br /></td></tr>
 <tr class="memitem:a85c16eed1cbdb426be4e1e26bb13bfaa" id="r_a85c16eed1cbdb426be4e1e26bb13bfaa"><td class="memItemLeft" align="right" valign="top"><a id="a85c16eed1cbdb426be4e1e26bb13bfaa" name="a85c16eed1cbdb426be4e1e26bb13bfaa"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>device_index</b> (int id)</td></tr>
 <tr class="memitem:a13bbf7f201c60dc174f85c65eded3d40" id="r_a13bbf7f201c60dc174f85c65eded3d40"><td class="memItemLeft" align="right" valign="top"><a id="a13bbf7f201c60dc174f85c65eded3d40" name="a13bbf7f201c60dc174f85c65eded3d40"></a>
 int&#160;</td><td class="memItemRight" valign="bottom"><b>device_id</b> () const</td></tr>
+<tr class="memdesc:a13bbf7f201c60dc174f85c65eded3d40"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the device index within its OpenCL platform. <br /></td></tr>
 <tr class="memitem:a02bb171420b62173d12c76c8c3600456" id="r_a02bb171420b62173d12c76c8c3600456"><td class="memItemLeft" align="right" valign="top"><a id="a02bb171420b62173d12c76c8c3600456" name="a02bb171420b62173d12c76c8c3600456"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>device_id</b> (int id)</td></tr>
 <tr class="memitem:a753501bbbf50b8fb5c75c97e89a1cf58" id="r_a753501bbbf50b8fb5c75c97e89a1cf58"><td class="memItemLeft" align="right" valign="top"><a id="a753501bbbf50b8fb5c75c97e89a1cf58" name="a753501bbbf50b8fb5c75c97e89a1cf58"></a>
 int&#160;</td><td class="memItemRight" valign="bottom"><b>platform_id</b> () const</td></tr>
+<tr class="memdesc:a753501bbbf50b8fb5c75c97e89a1cf58"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the OpenCL platform index. <br /></td></tr>
 <tr class="memitem:ad72ae7b1d9996caf23c901d338288ac3" id="r_ad72ae7b1d9996caf23c901d338288ac3"><td class="memItemLeft" align="right" valign="top"><a id="ad72ae7b1d9996caf23c901d338288ac3" name="ad72ae7b1d9996caf23c901d338288ac3"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>platform_id</b> (int id)</td></tr>
 <tr class="memitem:a26e066837eb96399044c395283d6b914" id="r_a26e066837eb96399044c395283d6b914"><td class="memItemLeft" align="right" valign="top"><a id="a26e066837eb96399044c395283d6b914" name="a26e066837eb96399044c395283d6b914"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>initialize_hardware</b> (const <a class="el" href="structDevice__Info.html">Device_Info</a> &amp;info)</td></tr>
 <tr class="memitem:afc065dea494c73c1b24bac9ff7b0e30f" id="r_afc065dea494c73c1b24bac9ff7b0e30f"><td class="memItemLeft" align="right" valign="top"><a id="afc065dea494c73c1b24bac9ff7b0e30f" name="afc065dea494c73c1b24bac9ff7b0e30f"></a>
 &#160;</td><td class="memItemRight" valign="bottom"><b>Device</b> (const <a class="el" href="structDevice__Info.html">Device_Info</a> &amp;info, const string &amp;opencl_c_code=get_opencl_c_code())</td></tr>
+<tr class="memdesc:afc065dea494c73c1b24bac9ff7b0e30f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs an active <span class="tt"><a class="el" href="classDevice.html" title="Manages an active OpenCL device, command queue, and compiled program.">Device</a></span> from a discovered <span class="tt"><a class="el" href="structDevice__Info.html" title="Hardware metadata and capability flags for an OpenCL device.">Device_Info</a></span> descriptor. <br /></td></tr>
 <tr class="memitem:ac31e25fae6c14cc1ba023e54c77c7cc6" id="r_ac31e25fae6c14cc1ba023e54c77c7cc6"><td class="memItemLeft" align="right" valign="top"><a id="ac31e25fae6c14cc1ba023e54c77c7cc6" name="ac31e25fae6c14cc1ba023e54c77c7cc6"></a>
 &#160;</td><td class="memItemRight" valign="bottom"><b>Device</b> (cl_context ext_context, cl_device_id ext_device, cl_command_queue ext_queue, int idx=0, int p_idx=0, int d_idx=0)</td></tr>
+<tr class="memdesc:ac31e25fae6c14cc1ba023e54c77c7cc6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Wraps pre-created raw C OpenCL handles (<span class="tt">cl_context</span>, <span class="tt">cl_device_id</span>, <span class="tt">cl_command_queue</span>) without retaining them. <br /></td></tr>
 <tr class="memitem:a144e70cf7b81f9508fe5c5bfee9df409" id="r_a144e70cf7b81f9508fe5c5bfee9df409"><td class="memItemLeft" align="right" valign="top"><a id="a144e70cf7b81f9508fe5c5bfee9df409" name="a144e70cf7b81f9508fe5c5bfee9df409"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>update_from_handles</b> (cl_context ext_context, cl_device_id ext_device, cl_command_queue ext_queue=NULL, int idx=0, int p_idx=0, int d_idx=0)</td></tr>
 <tr class="memitem:adbbeb6d54f0ecedf00a8d099c85866db" id="r_adbbeb6d54f0ecedf00a8d099c85866db"><td class="memItemLeft" align="right" valign="top"><a id="adbbeb6d54f0ecedf00a8d099c85866db" name="adbbeb6d54f0ecedf00a8d099c85866db"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>barrier</b> (const vector&lt; Event &gt; *event_waitlist=nullptr, Event *event_returned=nullptr)</td></tr>
+<tr class="memdesc:adbbeb6d54f0ecedf00a8d099c85866db"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inserts an OpenCL command queue barrier synchronizing prior enqueued commands. <br /></td></tr>
 <tr class="memitem:af7c21b6ff2d700d2ba15c5e8e874a7e0" id="r_af7c21b6ff2d700d2ba15c5e8e874a7e0"><td class="memItemLeft" align="right" valign="top"><a id="af7c21b6ff2d700d2ba15c5e8e874a7e0" name="af7c21b6ff2d700d2ba15c5e8e874a7e0"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>finish_queue</b> ()</td></tr>
+<tr class="memdesc:af7c21b6ff2d700d2ba15c5e8e874a7e0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Blocks the host thread until all queued commands on this device have completed. <br /></td></tr>
 <tr class="memitem:ad2a60f6e420ab2817bc6dd01ce834cab" id="r_ad2a60f6e420ab2817bc6dd01ce834cab"><td class="memItemLeft" align="right" valign="top"><a id="ad2a60f6e420ab2817bc6dd01ce834cab" name="ad2a60f6e420ab2817bc6dd01ce834cab"></a>
 cl::Context&#160;</td><td class="memItemRight" valign="bottom"><b>get_cl_context</b> () const</td></tr>
+<tr class="memdesc:ad2a60f6e420ab2817bc6dd01ce834cab"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the underlying Khronos <span class="tt">cl::Context</span>. <br /></td></tr>
 <tr class="memitem:a68e32e25069defe194716e557f88ec88" id="r_a68e32e25069defe194716e557f88ec88"><td class="memItemLeft" align="right" valign="top"><a id="a68e32e25069defe194716e557f88ec88" name="a68e32e25069defe194716e557f88ec88"></a>
 cl::Program&#160;</td><td class="memItemRight" valign="bottom"><b>get_cl_program</b> () const</td></tr>
+<tr class="memdesc:a68e32e25069defe194716e557f88ec88"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the compiled <span class="tt">cl::Program</span> for the active kernel. <br /></td></tr>
 <tr class="memitem:a6cd0348c00480e2d698bdbc51db699a7" id="r_a6cd0348c00480e2d698bdbc51db699a7"><td class="memItemLeft" align="right" valign="top"><a id="a6cd0348c00480e2d698bdbc51db699a7" name="a6cd0348c00480e2d698bdbc51db699a7"></a>
 cl::CommandQueue&#160;</td><td class="memItemRight" valign="bottom"><b>get_cl_queue</b> () const</td></tr>
+<tr class="memdesc:a6cd0348c00480e2d698bdbc51db699a7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the active <span class="tt">cl::CommandQueue</span>. <br /></td></tr>
 <tr class="memitem:a7c6773c8a75e00d3bf877c717e5f6597" id="r_a7c6773c8a75e00d3bf877c717e5f6597"><td class="memItemLeft" align="right" valign="top"><a id="a7c6773c8a75e00d3bf877c717e5f6597" name="a7c6773c8a75e00d3bf877c717e5f6597"></a>
 bool&#160;</td><td class="memItemRight" valign="bottom"><b>is_initialized</b> () const</td></tr>
+<tr class="memdesc:a7c6773c8a75e00d3bf877c717e5f6597"><td class="mdescLeft">&#160;</td><td class="mdescRight">Alias for <span class="tt"><a class="el" href="#ac05bc8c23619f4c67279dd8cdd19399b" title="Returns true if the OpenCL device context and queue are initialized.">exists()</a></span>; returns <span class="tt">true</span> when the device is ready. <br /></td></tr>
 <tr class="memitem:a280d0ba810ab8aab1362b534b0b0acfe" id="r_a280d0ba810ab8aab1362b534b0b0acfe"><td class="memItemLeft" align="right" valign="top"><a id="a280d0ba810ab8aab1362b534b0b0acfe" name="a280d0ba810ab8aab1362b534b0b0acfe"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>set_c_code</b> (const string &amp;c_code)</td></tr>
+<tr class="memdesc:a280d0ba810ab8aab1362b534b0b0acfe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the injected OpenCL C helper/math library source string. <br /></td></tr>
 <tr class="memitem:abbfbd2efb89e901de0277b9336cb179d" id="r_abbfbd2efb89e901de0277b9336cb179d"><td class="memItemLeft" align="right" valign="top"><a id="abbfbd2efb89e901de0277b9336cb179d" name="abbfbd2efb89e901de0277b9336cb179d"></a>
 string&#160;</td><td class="memItemRight" valign="bottom"><b>get_c_code</b> ()</td></tr>
+<tr class="memdesc:abbfbd2efb89e901de0277b9336cb179d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the currently injected OpenCL C helper/math library source. <br /></td></tr>
 <tr class="memitem:a499a2672748770ef9d3c6e89c4178733" id="r_a499a2672748770ef9d3c6e89c4178733"><td class="memItemLeft" align="right" valign="top"><a id="a499a2672748770ef9d3c6e89c4178733" name="a499a2672748770ef9d3c6e89c4178733"></a>
 string&#160;</td><td class="memItemRight" valign="bottom"><b>get_compiled_code</b> ()</td></tr>
+<tr class="memdesc:a499a2672748770ef9d3c6e89c4178733"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the full concatenated OpenCL C source passed to the compiler. <br /></td></tr>
 <tr class="memitem:adbf007ad52e68bb6c7dfaf7a25c6759f" id="r_adbf007ad52e68bb6c7dfaf7a25c6759f"><td class="memItemLeft" align="right" valign="top"><a id="adbf007ad52e68bb6c7dfaf7a25c6759f" name="adbf007ad52e68bb6c7dfaf7a25c6759f"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>set_kernel_code</b> (const string &amp;kernel_code)</td></tr>
+<tr class="memdesc:adbf007ad52e68bb6c7dfaf7a25c6759f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the raw OpenCL C kernel source string. <br /></td></tr>
 <tr class="memitem:ade21e009327f35ce1f2c471bbc485a07" id="r_ade21e009327f35ce1f2c471bbc485a07"><td class="memItemLeft" align="right" valign="top"><a id="ade21e009327f35ce1f2c471bbc485a07" name="ade21e009327f35ce1f2c471bbc485a07"></a>
 string&#160;</td><td class="memItemRight" valign="bottom"><b>get_kernel_code</b> ()</td></tr>
+<tr class="memdesc:ade21e009327f35ce1f2c471bbc485a07"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the currently loaded raw OpenCL C kernel source. <br /></td></tr>
 <tr class="memitem:a5e47ee510674ed9b572e456059f2c883" id="r_a5e47ee510674ed9b572e456059f2c883"><td class="memItemLeft" align="right" valign="top"><a id="a5e47ee510674ed9b572e456059f2c883" name="a5e47ee510674ed9b572e456059f2c883"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>set_kernel_file</b> (const string &amp;kernel_file)</td></tr>
 <tr class="memitem:a76ac5fa072823b3b4ecdfa218970d7ae" id="r_a76ac5fa072823b3b4ecdfa218970d7ae"><td class="memItemLeft" align="right" valign="top"><a id="a76ac5fa072823b3b4ecdfa218970d7ae" name="a76ac5fa072823b3b4ecdfa218970d7ae"></a>
@@ -167,10 +189,13 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>set_kernel_name</b> (
 string&#160;</td><td class="memItemRight" valign="bottom"><b>get_kernel_name</b> ()</td></tr>
 <tr class="memitem:adaf9b1192c034900f5125e30dbf90e3d" id="r_adaf9b1192c034900f5125e30dbf90e3d"><td class="memItemLeft" align="right" valign="top"><a id="adaf9b1192c034900f5125e30dbf90e3d" name="adaf9b1192c034900f5125e30dbf90e3d"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>set_math_library_path</b> (const std::string &amp;path)</td></tr>
+<tr class="memdesc:adaf9b1192c034900f5125e30dbf90e3d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the path to the <span class="tt">.cl</span> math library injected ahead of the kernel. <br /></td></tr>
 <tr class="memitem:a080a106dc98ee4040e545730ac15883e" id="r_a080a106dc98ee4040e545730ac15883e"><td class="memItemLeft" align="right" valign="top"><a id="a080a106dc98ee4040e545730ac15883e" name="a080a106dc98ee4040e545730ac15883e"></a>
 std::string&#160;</td><td class="memItemRight" valign="bottom"><b>get_math_library_path</b> () const</td></tr>
+<tr class="memdesc:a080a106dc98ee4040e545730ac15883e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the path of the active <span class="tt">.cl</span> math library. <br /></td></tr>
 <tr class="memitem:a2e114c0173402fb10506b907f7680e0d" id="r_a2e114c0173402fb10506b907f7680e0d"><td class="memItemLeft" align="right" valign="top"><a id="a2e114c0173402fb10506b907f7680e0d" name="a2e114c0173402fb10506b907f7680e0d"></a>
 std::string&#160;</td><td class="memItemRight" valign="bottom"><b>get_binary_cache_path</b> () const</td></tr>
+<tr class="memdesc:a2e114c0173402fb10506b907f7680e0d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the <span class="tt">.cl_cache/.../*.bin</span> path for the current device, precision, and RNG mode. <br /></td></tr>
 <tr class="memitem:a584108d4f3cb6a186a0b514b67261760" id="r_a584108d4f3cb6a186a0b514b67261760"><td class="memItemLeft" align="right" valign="top"><a id="a584108d4f3cb6a186a0b514b67261760" name="a584108d4f3cb6a186a0b514b67261760"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>set_compiler_path</b> (const std::string &amp;path)</td></tr>
 <tr class="memitem:adc03f7f778d743d46204a1ad7b0d8b88" id="r_adc03f7f778d743d46204a1ad7b0d8b88"><td class="memItemLeft" align="right" valign="top"><a id="adc03f7f778d743d46204a1ad7b0d8b88" name="adc03f7f778d743d46204a1ad7b0d8b88"></a>
@@ -181,29 +206,40 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>set_compiler_binary</
 std::string&#160;</td><td class="memItemRight" valign="bottom"><b>get_compiler_binary</b> () const</td></tr>
 <tr class="memitem:a07e0408159bd2bb73a582573cf7a095c" id="r_a07e0408159bd2bb73a582573cf7a095c"><td class="memItemLeft" align="right" valign="top"><a id="a07e0408159bd2bb73a582573cf7a095c" name="a07e0408159bd2bb73a582573cf7a095c"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>set_build_options</b> (const std::string &amp;opts)</td></tr>
+<tr class="memdesc:a07e0408159bd2bb73a582573cf7a095c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets extra OpenCL compiler flags (e.g., <span class="tt">"-D USE_FAST_RNG"</span>). <br /></td></tr>
 <tr class="memitem:abfd27fde4913369c43b7529ac3370447" id="r_abfd27fde4913369c43b7529ac3370447"><td class="memItemLeft" align="right" valign="top"><a id="abfd27fde4913369c43b7529ac3370447" name="abfd27fde4913369c43b7529ac3370447"></a>
 std::string&#160;</td><td class="memItemRight" valign="bottom"><b>get_build_options</b> () const</td></tr>
 <tr class="memitem:a04e2975cceb4c3bc3dc1b3a19f6ab2ce" id="r_a04e2975cceb4c3bc3dc1b3a19f6ab2ce"><td class="memItemLeft" align="right" valign="top"><a id="a04e2975cceb4c3bc3dc1b3a19f6ab2ce" name="a04e2975cceb4c3bc3dc1b3a19f6ab2ce"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>set_kernel_source</b> (const std::string &amp;source_code)</td></tr>
+<tr class="memdesc:a04e2975cceb4c3bc3dc1b3a19f6ab2ce"><td class="mdescLeft">&#160;</td><td class="mdescRight">Injects OpenCL C kernel source directly from an in-memory string (<span class="tt">kernel_name = "STDIN"</span>). <br /></td></tr>
 <tr class="memitem:a72c64606af4a222463503902aa02a665" id="r_a72c64606af4a222463503902aa02a665"><td class="memItemLeft" align="right" valign="top"><a id="a72c64606af4a222463503902aa02a665" name="a72c64606af4a222463503902aa02a665"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>load_kernel</b> (string path, string file, bool force_load=false)</td></tr>
+<tr class="memdesc:a72c64606af4a222463503902aa02a665"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loads an OpenCL C <span class="tt">.cl</span> kernel file from <span class="tt">path/file</span> into memory. <br /></td></tr>
 <tr class="memitem:a528356c1a3af2bd389b1b5d53f5df47f" id="r_a528356c1a3af2bd389b1b5d53f5df47f"><td class="memItemLeft" align="right" valign="top"><a id="a528356c1a3af2bd389b1b5d53f5df47f" name="a528356c1a3af2bd389b1b5d53f5df47f"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>compile_kernel</b> (std::string opt=&quot;&quot;, bool force_recompile=false)</td></tr>
+<tr class="memdesc:a528356c1a3af2bd389b1b5d53f5df47f"><td class="mdescLeft">&#160;</td><td class="mdescRight">JIT-compiles the loaded kernel in-process via <span class="tt">cl::Program::build</span> with automatic PoCL fallback. <br /></td></tr>
 <tr class="memitem:a016f937642a63429ced42e1c58d76393" id="r_a016f937642a63429ced42e1c58d76393"><td class="memItemLeft" align="right" valign="top"><a id="a016f937642a63429ced42e1c58d76393" name="a016f937642a63429ced42e1c58d76393"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>initialize_binary_cache_path</b> ()</td></tr>
+<tr class="memdesc:a016f937642a63429ced42e1c58d76393"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes the platform-, device-, precision-, and RNG-specific <span class="tt">.cl_cache/</span> binary path. <br /></td></tr>
 <tr class="memitem:abb4db7fed3b3e486f2e5ad88683fb27e" id="r_abb4db7fed3b3e486f2e5ad88683fb27e"><td class="memItemLeft" align="right" valign="top"><a id="abb4db7fed3b3e486f2e5ad88683fb27e" name="abb4db7fed3b3e486f2e5ad88683fb27e"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>load_compiled_binary</b> (const std::string &amp;binary_path)</td></tr>
+<tr class="memdesc:abb4db7fed3b3e486f2e5ad88683fb27e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loads a precompiled device binary (<span class="tt">.bin</span>) into <span class="tt">cl_program</span> without invoking the JIT compiler. <br /></td></tr>
 <tr class="memitem:ad54dc21aa31a02031764f810764e8af1" id="r_ad54dc21aa31a02031764f810764e8af1"><td class="memItemLeft" align="right" valign="top"><a id="ad54dc21aa31a02031764f810764e8af1" name="ad54dc21aa31a02031764f810764e8af1"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>export_compiled_binary</b> (const std::string &amp;binary_path)</td></tr>
+<tr class="memdesc:ad54dc21aa31a02031764f810764e8af1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Exports the compiled device machine code / SPIR-V binary from <span class="tt">cl_program</span> to <span class="tt">binary_path</span>. <br /></td></tr>
 <tr class="memitem:a967e23a31ca4a487a16e6dd3ea457b07" id="r_a967e23a31ca4a487a16e6dd3ea457b07"><td class="memItemLeft" align="right" valign="top"><a id="a967e23a31ca4a487a16e6dd3ea457b07" name="a967e23a31ca4a487a16e6dd3ea457b07"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>load_or_build_kernel</b> ()</td></tr>
+<tr class="memdesc:a967e23a31ca4a487a16e6dd3ea457b07"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loads a cached <span class="tt">.bin</span> if up to date, or invokes the external <span class="tt">ocl_compiler</span> CLI and loads the result. <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
 <tr class="memitem:a7eabc96b18ac94998846061b818377ec" id="r_a7eabc96b18ac94998846061b818377ec"><td class="memItemLeft" align="right" valign="top"><a id="a7eabc96b18ac94998846061b818377ec" name="a7eabc96b18ac94998846061b818377ec"></a>
 <a class="el" href="structDevice__Info.html">Device_Info</a>&#160;</td><td class="memItemRight" valign="bottom"><b>info</b></td></tr>
 </table>
-<hr/>The documentation for this class was generated from the following file:<ul>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Manages an active OpenCL device, command queue, and compiled program. </p>
+<p>Passed as pointer <span class="tt">device</span> (dereferenced as <span class="tt">*device</span>) into every Rcpp interface function. </p>
+</div><hr/>The documentation for this class was generated from the following file:<ul>
 <li>src/backend/lib/OpenCL-Wrapper/src/<a class="el" href="opencl_8hpp_source.html">opencl.hpp</a></li>
 </ul>
 </div><!-- contents -->

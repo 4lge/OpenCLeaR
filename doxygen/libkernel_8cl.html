@@ -141,20 +141,6 @@ Macros</h2></td></tr>
 <tr class="memitem:a14ecbd14d8b2c90e2b57348e4862644f" id="r_a14ecbd14d8b2c90e2b57348e4862644f"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a14ecbd14d8b2c90e2b57348e4862644f">rlnorm</a>(meanlog,  sdlog)</td></tr>
 <tr class="memitem:abdef07646d036deb08f52af90ad6e053" id="r_abdef07646d036deb08f52af90ad6e053"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abdef07646d036deb08f52af90ad6e053">rcauchy</a>(location,  scale)</td></tr>
 <tr class="memitem:aed718af7b44c17c7b0d1fc75b2cc156f" id="r_aed718af7b44c17c7b0d1fc75b2cc156f"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aed718af7b44c17c7b0d1fc75b2cc156f">rlogis</a>(location,  scale)</td></tr>
-<tr class="memitem:a2396b87e2be0a5260ea0f868afb2f3f2" id="r_a2396b87e2be0a5260ea0f868afb2f3f2"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2396b87e2be0a5260ea0f868afb2f3f2">MARK_SIGMA_DIRTY</a>(A,  dim)</td></tr>
-<tr class="memitem:a644118fd22aa7bc8c8dfff73d1ff0b02" id="r_a644118fd22aa7bc8c8dfff73d1ff0b02"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a644118fd22aa7bc8c8dfff73d1ff0b02">DEFINE_CORE_CHOLESKY_COMPACT</a>(ADDR_SPACE)</td></tr>
-<tr class="memdesc:a644118fd22aa7bc8c8dfff73d1ff0b02"><td class="mdescLeft">&#160;</td><td class="mdescRight">In-place lower-triangular Cholesky decomposition (<span class="tt">__private</span> address space).  <br /></td></tr>
-<tr class="memitem:a19d2ddac7da4aff56d6d443b05269438" id="r_a19d2ddac7da4aff56d6d443b05269438"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a19d2ddac7da4aff56d6d443b05269438">DEFINE_RMVNORM_INTERNAL</a>(MU_AS,  SIGMA_AS,  OUT_AS)</td></tr>
-<tr class="memdesc:a19d2ddac7da4aff56d6d443b05269438"><td class="mdescLeft">&#160;</td><td class="mdescRight">Generates a multivariate normal random vector (all buffers in <span class="tt">__private</span> memory).  <br /></td></tr>
-<tr class="memitem:a02b7f68ec463687793bbd05bc38cde5c" id="r_a02b7f68ec463687793bbd05bc38cde5c"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a02b7f68ec463687793bbd05bc38cde5c">rmvnorm</a>(mu,  Sigma_L,  dim,  out_vector)</td></tr>
-<tr class="memitem:a9ee5afde22cc48f7a064b2bbb0f59fad" id="r_a9ee5afde22cc48f7a064b2bbb0f59fad"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9ee5afde22cc48f7a064b2bbb0f59fad">DEFINE_DMVNORM</a>(X_AS,  MU_AS,  SIGMA_AS,  WS_AS)</td></tr>
-<tr class="memdesc:a9ee5afde22cc48f7a064b2bbb0f59fad"><td class="mdescLeft">&#160;</td><td class="mdescRight">Evaluates the probability density function (or log-density) of MVN(mu, Sigma).  <br /></td></tr>
-<tr class="memitem:a2133505dd81bfddcd996ae34e2d602cc" id="r_a2133505dd81bfddcd996ae34e2d602cc"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2133505dd81bfddcd996ae34e2d602cc">DEFINE_PMVNORM_INTERNAL</a>(BOUND_AS,  MU_AS,  SIGMA_AS,  WS_AS)</td></tr>
-<tr class="memdesc:a2133505dd81bfddcd996ae34e2d602cc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Estimates the Multivariate Normal rectangle probability P(lower &lt;= X &lt;= upper) via Monte Carlo.  <br /></td></tr>
-<tr class="memitem:a3762ffbf5cf2ed351beb3e1bde735380" id="r_a3762ffbf5cf2ed351beb3e1bde735380"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3762ffbf5cf2ed351beb3e1bde735380">pmvnorm</a>(lower,  upper,  mu,  Sigma_L,  dim,  n_samples,  workspace)</td></tr>
-<tr class="memitem:a68e21b4e33e046f33aa078a97d0194d4" id="r_a68e21b4e33e046f33aa078a97d0194d4"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a68e21b4e33e046f33aa078a97d0194d4">DEFINE_QMVNORM_INTERNAL</a>(MU_AS,  SIGMA_AS,  WS_AS)</td></tr>
-<tr class="memdesc:a68e21b4e33e046f33aa078a97d0194d4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes equicoordinate quantiles of the Multivariate Normal distribution (compatible with <span class="tt">mvtnorm::qmvnorm</span>).  <br /></td></tr>
-<tr class="memitem:ac16b11243257a6893abff4b63d51e221" id="r_ac16b11243257a6893abff4b63d51e221"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac16b11243257a6893abff4b63d51e221">qmvnorm</a>(p,  mu,  Sigma_L,  dim,  tail_mode,  n_samples,  ws_l,  ws_u,  ws_p)</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
@@ -329,11 +315,11 @@ static real&#160;</td><td class="memItemRight" valign="bottom"><b>tan</b> (int x
 <tr class="memitem:a7d3286ae0e186e71a1d60e9c356e54ab" id="r_a7d3286ae0e186e71a1d60e9c356e54ab"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7d3286ae0e186e71a1d60e9c356e54ab">restore_original_coefficients</a> (const real *c_norm, int degree, real x_min, real x_scale, real *a_orig, real *binom_space)</td></tr>
 <tr class="memdesc:a7d3286ae0e186e71a1d60e9c356e54ab"><td class="mdescLeft">&#160;</td><td class="mdescRight">Transforms normalized polynomial coefficients back to the original unscaled x-domain.  <br /></td></tr>
 <tr class="memitem:a8a3c2231dd4f8f2ba02442cbe93ef2a9" id="r_a8a3c2231dd4f8f2ba02442cbe93ef2a9"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8a3c2231dd4f8f2ba02442cbe93ef2a9">core_cholesky</a> (const real *Sigma, int m, real *L)</td></tr>
-<tr class="memdesc:a8a3c2231dd4f8f2ba02442cbe93ef2a9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes the lower-triangular Cholesky decomposition \( \Sigma \) = L * L^T.  <br /></td></tr>
-<tr class="memitem:ac269f80c31ab22434f5b8296559bcedc" id="r_ac269f80c31ab22434f5b8296559bcedc"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac269f80c31ab22434f5b8296559bcedc">wls_gls_fit</a> (const real *A_in, const real *b_in, int m, int n, const real *Sigma, const real *weights, real *x_out, real *workspace_A_tilde, real *workspace_b_tilde, real *workspace_L, real *workspace_col, real *workspace_R, real *workspace_qty)</td></tr>
-<tr class="memdesc:ac269f80c31ab22434f5b8296559bcedc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fits Ordinary (OLS), Weighted (WLS), or Generalized Least Squares (GLS) models.  <br /></td></tr>
-<tr class="memitem:a9e38bfaeaee764ffebb62e76bfe59520" id="r_a9e38bfaeaee764ffebb62e76bfe59520"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9e38bfaeaee764ffebb62e76bfe59520">ls_poly_fit</a> (const real *x_data, const real *y_data, int m, int degree, real *a_out, real *total_workspace)</td></tr>
-<tr class="memdesc:a9e38bfaeaee764ffebb62e76bfe59520"><td class="mdescLeft">&#160;</td><td class="mdescRight">High-level zero-allocation polynomial least-squares regression solver.  <br /></td></tr>
+<tr class="memdesc:a8a3c2231dd4f8f2ba02442cbe93ef2a9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes the lower-triangular Cholesky decomposition \( \Sigma = L * L^T \).  <br /></td></tr>
+<tr class="memitem:ac269f80c31ab22434f5b8296559bcedc" id="r_ac269f80c31ab22434f5b8296559bcedc"><td class="memItemLeft" align="right" valign="top"><a id="ac269f80c31ab22434f5b8296559bcedc" name="ac269f80c31ab22434f5b8296559bcedc"></a>
+static int&#160;</td><td class="memItemRight" valign="bottom"><b>wls_gls_fit</b> (const real *A_in, const real *b_in, int m, int n, const real *Sigma, const real *weights, real *x_out, real *workspace_A_tilde, real *workspace_b_tilde, real *workspace_L, real *workspace_col, real *workspace_R, real *workspace_qty)</td></tr>
+<tr class="memitem:a9e38bfaeaee764ffebb62e76bfe59520" id="r_a9e38bfaeaee764ffebb62e76bfe59520"><td class="memItemLeft" align="right" valign="top"><a id="a9e38bfaeaee764ffebb62e76bfe59520" name="a9e38bfaeaee764ffebb62e76bfe59520"></a>
+static int&#160;</td><td class="memItemRight" valign="bottom"><b>ls_poly_fit</b> (const real *x_data, const real *y_data, int m, int degree, real *a_out, real *total_workspace)</td></tr>
 <tr class="memitem:a1e6a85039c1b642eaabcc6128724ca6c" id="r_a1e6a85039c1b642eaabcc6128724ca6c"><td class="memItemLeft" align="right" valign="top"><a id="a1e6a85039c1b642eaabcc6128724ca6c" name="a1e6a85039c1b642eaabcc6128724ca6c"></a>
 static int&#160;</td><td class="memItemRight" valign="bottom"><b>core_cholesky_compact</b> (real *A, int dim)</td></tr>
 <tr class="memitem:a14dfe33a6c16d1a555ba39fc36164f4a" id="r_a14dfe33a6c16d1a555ba39fc36164f4a"><td class="memItemLeft" align="right" valign="top"><a id="a14dfe33a6c16d1a555ba39fc36164f4a" name="a14dfe33a6c16d1a555ba39fc36164f4a"></a>
@@ -345,293 +331,6 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
 <div class="textblock"><p>Core OpenCL C mathematical, statistical, and linear algebra library for OpenCLeaR. </p>
 <p>Provides R-equivalent probability distribution functions (PDF, CDF, quantile, RNG), pseudo-random number generators (Mersenne Twister MT19937 and Xorshift128), and single-thread linear algebra solvers (Cholesky, Householder QR, WLS/GLS, MVN) using the hardware-adaptive <span class="tt">real</span> floating-point type (<span class="tt">float</span> or <span class="tt">double</span>). </p>
 </div><a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
-<a id="a644118fd22aa7bc8c8dfff73d1ff0b02" name="a644118fd22aa7bc8c8dfff73d1ff0b02"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a644118fd22aa7bc8c8dfff73d1ff0b02">&#9670;&#160;</a></span>DEFINE_CORE_CHOLESKY_COMPACT</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define DEFINE_CORE_CHOLESKY_COMPACT</td>
-          <td>(</td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>ADDR_SPACE</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-<b>Value:</b><div class="fragment"><div class="line">__attribute__((overloadable)) \</div>
-<div class="line"><span class="keyword">static</span> <span class="keyword">inline</span> <span class="keywordtype">int</span> core_cholesky_compact(ADDR_SPACE real *A, <span class="keywordtype">int</span> dim) { \</div>
-<div class="line">    if (A[dim * dim] &gt; (real)0.0f) <span class="keywordflow">return</span> 0; \</div>
-<div class="line">    for (<span class="keywordtype">int</span> i = 0; i &lt; dim; i++) { \</div>
-<div class="line">        for (<span class="keywordtype">int</span> j = 0; j &lt; i; j++) { \</div>
-<div class="line">            real sum = A[j * dim + i]; \</div>
-<div class="line">            for (<span class="keywordtype">int</span> k = 0; k &lt; j; k++) sum -= A[i * dim + k] * A[j * dim + k]; \</div>
-<div class="line">            real diag_sq = A[j * dim + j]; \</div>
-<div class="line">            for (<span class="keywordtype">int</span> k = 0; k &lt; j; k++) { \</div>
-<div class="line">                real l_jk = A[j * dim + k]; \</div>
-<div class="line">                diag_sq -= l_jk * l_jk; \</div>
-<div class="line">            } \</div>
-<div class="line">            if (diag_sq &lt;= (real)GPGPU_EPSILON) <span class="keywordflow">return</span> -1; \</div>
-<div class="line">            A[i * dim + j] = sum / sqrt(diag_sq); \</div>
-<div class="line">        } \</div>
-<div class="line">        real diag_sq_i = A[i * dim + i]; \</div>
-<div class="line">        for (<span class="keywordtype">int</span> k = 0; k &lt; i; k++) { \</div>
-<div class="line">            real l_ik = A[i * dim + k]; \</div>
-<div class="line">            diag_sq_i -= l_ik * l_ik; \</div>
-<div class="line">        } \</div>
-<div class="line">        if (diag_sq_i &lt;= (real)GPGPU_EPSILON) <span class="keywordflow">return</span> -1; \</div>
-<div class="line">    } \</div>
-<div class="line">    A[dim * dim] = (real)1.0f; \</div>
-<div class="line">    <span class="keywordflow">return</span> 0; \</div>
-<div class="line">}</div>
-</div><!-- fragment -->
-<p>In-place lower-triangular Cholesky decomposition (<span class="tt">__private</span> address space). </p>
-<p>Overwrites the lower triangle of the symmetric positive-definite <span class="tt">dim x dim</span> matrix <span class="tt">A</span> with its Cholesky factor L such that A = L * L^T, while preserving the upper triangle. dense implementation of core_cholesky.</p>
-<p>Recalculates L in the lower triangle only if the flag at A[dim*dim] &lt;= 0. Sets flag to 1.0 on success.</p>
-<p>Define implementation once as a generic macro. This is due to the necessity to call this OpenCL function with __global (via the kernel) and in other places with __private (within larger OpenCL functions) arguments!</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">A</td><td>Pointer to a thread-private <span class="tt">dim x dim</span> matrix (row-major). </td></tr>
-    <tr><td class="paramname">dim</td><td>Dimension of the matrix (dim &gt; 0). </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>0 on success, or -1 if A is not positive-definite or arguments are invalid. </dd></dl>
-<dl class="section user"><dt>References:</dt><dd><ul>
-<li>Golub, G. H., &amp; Van Loan, C. F. (2013). Matrix Computations (4th ed.), Section 4.2.3. </li>
-</ul>
-</dd></dl>
-
-</div>
-</div>
-<a id="a9ee5afde22cc48f7a064b2bbb0f59fad" name="a9ee5afde22cc48f7a064b2bbb0f59fad"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9ee5afde22cc48f7a064b2bbb0f59fad">&#9670;&#160;</a></span>DEFINE_DMVNORM</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define DEFINE_DMVNORM</td>
-          <td>(</td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>X_AS</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>MU_AS</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>SIGMA_AS</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>WS_AS</em></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-<b>Value:</b><div class="fragment"><div class="line">__attribute__((overloadable)) \</div>
-<div class="line"><span class="keyword">static</span> <span class="keyword">inline</span> real dmvnorm(X_AS <span class="keyword">const</span> real *x, MU_AS <span class="keyword">const</span> real *mu, SIGMA_AS real *Sigma_L, \</div>
-<div class="line">                           <span class="keywordtype">int</span> dim, <span class="keywordtype">int</span> log_pdf, WS_AS real *workspace) { \</div>
-<div class="line">    if (core_cholesky_compact(Sigma_L, dim) != 0) return (real)NAN; \</div>
-<div class="line">    real log_det_sigma = (real)0.0f; \</div>
-<div class="line">    for (<span class="keywordtype">int</span> i = 0; i &lt; dim; ++i) { \</div>
-<div class="line">        real diag_sq = Sigma_L[i * dim + i]; \</div>
-<div class="line">        for (<span class="keywordtype">int</span> k = 0; k &lt; i; ++k) { \</div>
-<div class="line">            real l_ik = Sigma_L[i * dim + k]; \</div>
-<div class="line">            diag_sq -= l_ik * l_ik; \</div>
-<div class="line">        } \</div>
-<div class="line">        if (diag_sq &lt;= (real)GPGPU_EPSILON) <span class="keywordflow">return</span> log_pdf ? (real)-INFINITY : (real)0.0f; \</div>
-<div class="line">        real l_ii = sqrt(diag_sq); \</div>
-<div class="line">        log_det_sigma += log(diag_sq); \</div>
-<div class="line">        real sum = x[i] - mu[i]; \</div>
-<div class="line">        for (<span class="keywordtype">int</span> j = 0; j &lt; i; ++j) { \</div>
-<div class="line">            sum -= Sigma_L[i * dim + j] * workspace[j]; \</div>
-<div class="line">        } \</div>
-<div class="line">        workspace[i] = sum / l_ii; \</div>
-<div class="line">    } \</div>
-<div class="line">    real mahalanobis = (real)0.0f; \</div>
-<div class="line">    for (<span class="keywordtype">int</span> i = 0; i &lt; dim; ++i) { \</div>
-<div class="line">        mahalanobis += workspace[i] * workspace[i]; \</div>
-<div class="line">    } \</div>
-<div class="line">    real res = (real)-0.5f * ((real)dim * log((real)2.0f * (real)M_PI) + log_det_sigma + mahalanobis); \</div>
-<div class="line">    <span class="keywordflow">return</span> log_pdf ? res : exp(res); \</div>
-<div class="line">}</div>
-</div><!-- fragment -->
-<p>Evaluates the probability density function (or log-density) of MVN(mu, Sigma). </p>
-<p>Lazily factorizes <span class="tt">Sigma_L</span> if dirty, solves L * y = (x - \( \mu \)) via forward substitution in <span class="tt">workspace</span>, and computes -0.5 * (d * log(2 \( \pi \)) + log| \( \Sigma \)| + y^T y).</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">x</td><td>Evaluation point vector of length <span class="tt">dim</span>. </td></tr>
-    <tr><td class="paramname">mu</td><td>Mean vector of length <span class="tt">dim</span>. </td></tr>
-    <tr><td class="paramname">Sigma_L</td><td>Compact covariance/Cholesky buffer of length <span class="tt">dim * dim + 1</span>. </td></tr>
-    <tr><td class="paramname">dim</td><td>Vector dimension (positive integer). </td></tr>
-    <tr><td class="paramname">log_pdf</td><td>If non-zero, returns log-density; otherwise returns density. </td></tr>
-    <tr><td class="paramname">workspace</td><td>Scratch buffer of length <span class="tt">dim</span> for forward substitution. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>Density or log-density value, or NAN if <span class="tt">Sigma_L</span> is not positive-definite. </dd></dl>
-
-</div>
-</div>
-<a id="a2133505dd81bfddcd996ae34e2d602cc" name="a2133505dd81bfddcd996ae34e2d602cc"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2133505dd81bfddcd996ae34e2d602cc">&#9670;&#160;</a></span>DEFINE_PMVNORM_INTERNAL</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define DEFINE_PMVNORM_INTERNAL</td>
-          <td>(</td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>BOUND_AS</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>MU_AS</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>SIGMA_AS</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>WS_AS</em></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Estimates the Multivariate Normal rectangle probability P(lower &lt;= X &lt;= upper) via Monte Carlo. </p>
-<p>Uses column-by-column calculation without a fixed dimension buffer (arbitrary dim) and cancels rejected samples immediately via early exit.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">lower</td><td>Lower integration limits [dim] (may contain -INFINITY) </td></tr>
-    <tr><td class="paramname">upper</td><td>Upper integration limits [dim] (may contain +INFINITY) </td></tr>
-    <tr><td class="paramname">mu</td><td>mean vector [dim] </td></tr>
-    <tr><td class="paramname">Sigma_L</td><td>Compact Covariance/Cholesky Matrix [dim * dim + 1] </td></tr>
-    <tr><td class="paramname">dim</td><td>dimension </td></tr>
-    <tr><td class="paramname">n_samples</td><td>Number of Monte Carlo samples within this thread </td></tr>
-    <tr><td class="paramname">workspace</td><td>Temporary buffer of length [dim] (in __private or __global storage) </td></tr>
-    <tr><td class="paramname">RNG_PROTOTYPE</td><td>Generator state arguments injected by macro. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>Estimated probability in, or NAN on invalid parameters. </dd></dl>
-
-</div>
-</div>
-<a id="a68e21b4e33e046f33aa078a97d0194d4" name="a68e21b4e33e046f33aa078a97d0194d4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a68e21b4e33e046f33aa078a97d0194d4">&#9670;&#160;</a></span>DEFINE_QMVNORM_INTERNAL</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define DEFINE_QMVNORM_INTERNAL</td>
-          <td>(</td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>MU_AS</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>SIGMA_AS</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>WS_AS</em></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Computes equicoordinate quantiles of the Multivariate Normal distribution (compatible with <span class="tt">mvtnorm::qmvnorm</span>). </p>
-<p>Brackets the quantile search range using univariate normal bounds and runs 18 bisection iterations calling <span class="tt">pmvnorm_internal</span> on the GPU.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">p</td><td>Target probability level in. </td></tr>
-    <tr><td class="paramname">mu</td><td>Mean vector of length <span class="tt">dim</span>. </td></tr>
-    <tr><td class="paramname">Sigma_L</td><td>Compact covariance/Cholesky buffer of length <span class="tt">dim * dim + 1</span>. </td></tr>
-    <tr><td class="paramname">dim</td><td>Vector dimension (positive integer). </td></tr>
-    <tr><td class="paramname">tail_mode</td><td>0 = <span class="tt">lower.tail</span> P(X &lt;= q), 1 = <span class="tt">upper.tail</span> P(X &gt;= q), 2 = <span class="tt">both.tails</span> P(-q &lt;= X &lt;= q). </td></tr>
-    <tr><td class="paramname">n_samples</td><td>Number of Monte Carlo samples per bisection step. </td></tr>
-    <tr><td class="paramname">ws_lower</td><td>Scratch buffer of length <span class="tt">dim</span> for lower bounds. </td></tr>
-    <tr><td class="paramname">ws_upper</td><td>Scratch buffer of length <span class="tt">dim</span> for upper bounds. </td></tr>
-    <tr><td class="paramname">ws_pmv</td><td>Scratch buffer of length <span class="tt">dim</span> passed to <span class="tt">pmvnorm_internal</span>. </td></tr>
-    <tr><td class="paramname">RNG_PROTOTYPE</td><td>Generator state arguments injected by macro. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>Estimated equicoordinate quantile q. </dd></dl>
-
-</div>
-</div>
-<a id="a19d2ddac7da4aff56d6d443b05269438" name="a19d2ddac7da4aff56d6d443b05269438"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a19d2ddac7da4aff56d6d443b05269438">&#9670;&#160;</a></span>DEFINE_RMVNORM_INTERNAL</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define DEFINE_RMVNORM_INTERNAL</td>
-          <td>(</td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>MU_AS</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>SIGMA_AS</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>OUT_AS</em></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-<b>Value:</b><div class="fragment"><div class="line">__attribute__((overloadable)) \</div>
-<div class="line"><span class="keyword">static</span> <span class="keyword">inline</span> <span class="keywordtype">int</span> rmvnorm_internal(MU_AS <span class="keyword">const</span> real *mu, SIGMA_AS real *Sigma_L, <span class="keywordtype">int</span> dim, \</div>
-<div class="line">                                   OUT_AS real *out_vector, RNG_PROTOTYPE) { \</div>
-<div class="line">    if (core_cholesky_compact(Sigma_L, dim) != 0) return -1; \</div>
-<div class="line">    for (<span class="keywordtype">int</span> i = 0; i &lt; dim; i++) out_vector[i] = mu[i]; \</div>
-<div class="line">    for (<span class="keywordtype">int</span> j = 0; j &lt; dim; j++) { \</div>
-<div class="line">        real z_j = <a class="code hl_function" href="#a6aa9835ce2c8b585aa373bf73f36b2a5">rnorm_internal</a>((real)0.0f, (real)1.0f, RNG_01_ARGS); \</div>
-<div class="line">        real diag_sq = Sigma_L[j * dim + j]; \</div>
-<div class="line">        for (<span class="keywordtype">int</span> k = 0; k &lt; j; k++) { \</div>
-<div class="line">            real l_jk = Sigma_L[j * dim + k]; \</div>
-<div class="line">            diag_sq -= l_jk * l_jk; \</div>
-<div class="line">        } \</div>
-<div class="line">        real l_jj = sqrt(fmax(diag_sq, (real)0.0f)); \</div>
-<div class="line">        out_vector[j] += l_jj * z_j; \</div>
-<div class="line">        for (<span class="keywordtype">int</span> i = j + 1; i &lt; dim; i++) { \</div>
-<div class="line">            out_vector[i] += Sigma_L[i * dim + j] * z_j; \</div>
-<div class="line">        } \</div>
-<div class="line">    } \</div>
-<div class="line">    <span class="keywordflow">return</span> 0; \</div>
-<div class="line">}</div>
-<div class="ttc" id="alibkernel_8cl_html_a6aa9835ce2c8b585aa373bf73f36b2a5"><div class="ttname"><a href="#a6aa9835ce2c8b585aa373bf73f36b2a5">rnorm_internal</a></div><div class="ttdeci">static real rnorm_internal(real mu, real sigma, void *rng_state)</div><div class="ttdoc">Generates a normally distributed pseudo-random variate via the Box-Muller transform.</div><div class="ttdef"><b>Definition</b> libkernel.cl:465</div></div>
-</div><!-- fragment -->
-<p>Generates a multivariate normal random vector (all buffers in <span class="tt">__private</span> memory). </p>
-<p>Computes X = \( \mu \) + L * Z where \( \Sigma \) = L * L^T and Z ~ N(0, I_d) is generated on the fly using Box-Muller pairs without storing Z in a temporary vector.</p>
-<p>Automatically creates cholesky factor of Sigma if necessary, that's why it's called Sigma_L and is one element larger than dim^2 wich serves as dirty flag</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">mu</td><td>Mean vector of length <span class="tt">dim</span> (<span class="tt">__private</span>). </td></tr>
-    <tr><td class="paramname">Sigma_L</td><td>Covariance matrix <span class="tt">dim x dim</span> (<span class="tt">__private</span>); lower triangle is overwritten with Cholesky factor L on first call (pass <span class="tt">is_cholesky = 1</span> thereafter). </td></tr>
-    <tr><td class="paramname">dim</td><td>Vector dimension (dim &gt; 0). </td></tr>
-    <tr><td class="paramname">out_vector</td><td>Output buffer of length <span class="tt">dim</span> (<span class="tt">__private</span>). </td></tr>
-    <tr><td class="paramname">RNG_PROTOTYPE</td><td>Generator state arguments injected by macro. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>0 on success, or -1 on invalid arguments or non-positive-definite covariance. </dd></dl>
-
-</div>
-</div>
 <a id="a6b866cde0f03028b2a4736365ece876d" name="a6b866cde0f03028b2a4736365ece876d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a6b866cde0f03028b2a4736365ece876d">&#9670;&#160;</a></span>INIT_MT</h2>
 
@@ -673,132 +372,6 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
 </div><!-- fragment -->
 </div>
 </div>
-<a id="a2396b87e2be0a5260ea0f868afb2f3f2" name="a2396b87e2be0a5260ea0f868afb2f3f2"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2396b87e2be0a5260ea0f868afb2f3f2">&#9670;&#160;</a></span>MARK_SIGMA_DIRTY</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define MARK_SIGMA_DIRTY</td>
-          <td>(</td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>A</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>dim</em></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-<b>Value:</b><div class="fragment"><div class="line">((A)[(dim) * (dim)] = (real)-1.0f)</div>
-</div><!-- fragment -->
-</div>
-</div>
-<a id="a3762ffbf5cf2ed351beb3e1bde735380" name="a3762ffbf5cf2ed351beb3e1bde735380"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3762ffbf5cf2ed351beb3e1bde735380">&#9670;&#160;</a></span>pmvnorm</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define pmvnorm</td>
-          <td>(</td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>lower</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>upper</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>mu</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>Sigma_L</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>dim</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>n_samples</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>workspace</em></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-<b>Value:</b><div class="fragment"><div class="line">    pmvnorm_internal((lower), (upper), (mu), (Sigma_L), (dim), (n_samples), (workspace), RNG_ARGS)</div>
-</div><!-- fragment -->
-</div>
-</div>
-<a id="ac16b11243257a6893abff4b63d51e221" name="ac16b11243257a6893abff4b63d51e221"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac16b11243257a6893abff4b63d51e221">&#9670;&#160;</a></span>qmvnorm</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define qmvnorm</td>
-          <td>(</td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>p</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>mu</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>Sigma_L</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>dim</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>tail_mode</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>n_samples</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>ws_l</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>ws_u</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>ws_p</em></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-<b>Value:</b><div class="fragment"><div class="line">    qmvnorm_internal((p), (mu), (Sigma_L), (dim), (tail_mode), (n_samples), (ws_l), (ws_u), (ws_p), RNG_ARGS)</div>
-</div><!-- fragment -->
-</div>
-</div>
 <a id="ada7eeb8335abddacbd73a0719e0d9d11" name="ada7eeb8335abddacbd73a0719e0d9d11"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ada7eeb8335abddacbd73a0719e0d9d11">&#9670;&#160;</a></span>rbeta</h2>
 
@@ -818,7 +391,7 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_function" href="#a00f7169179ec6b149eb175ecc63b3b68">rbeta_internal</a>((shape1), (shape2), RNG_ARGS)</div>
-<div class="ttc" id="alibkernel_8cl_html_a00f7169179ec6b149eb175ecc63b3b68"><div class="ttname"><a href="#a00f7169179ec6b149eb175ecc63b3b68">rbeta_internal</a></div><div class="ttdeci">static real rbeta_internal(real shape1, real shape2, void *rng_state)</div><div class="ttdoc">Generates a Beta-distributed pseudo-random variate via ratio of Gamma variates.</div><div class="ttdef"><b>Definition</b> libkernel.cl:1730</div></div>
+<div class="ttc" id="alibkernel_8cl_html_a00f7169179ec6b149eb175ecc63b3b68"><div class="ttname"><a href="#a00f7169179ec6b149eb175ecc63b3b68">rbeta_internal</a></div><div class="ttdeci">static real rbeta_internal(real shape1, real shape2, void *rng_state)</div><div class="ttdoc">Generates a Beta-distributed pseudo-random variate via ratio of Gamma variates.</div><div class="ttdef"><b>Definition</b> libkernel.cl:1731</div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -841,7 +414,7 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_function" href="#a96e35603d5077faf2c91f58fa5a6dc23">rbinom_internal</a>((size), (prob), RNG_ARGS)</div>
-<div class="ttc" id="alibkernel_8cl_html_a96e35603d5077faf2c91f58fa5a6dc23"><div class="ttname"><a href="#a96e35603d5077faf2c91f58fa5a6dc23">rbinom_internal</a></div><div class="ttdeci">static int rbinom_internal(int n, real p, void *rng_state)</div><div class="ttdoc">Generates a Binomial pseudo-random integer via direct Bernoulli trial simulation.</div><div class="ttdef"><b>Definition</b> libkernel.cl:741</div></div>
+<div class="ttc" id="alibkernel_8cl_html_a96e35603d5077faf2c91f58fa5a6dc23"><div class="ttname"><a href="#a96e35603d5077faf2c91f58fa5a6dc23">rbinom_internal</a></div><div class="ttdeci">static int rbinom_internal(int n, real p, void *rng_state)</div><div class="ttdoc">Generates a Binomial pseudo-random integer via direct Bernoulli trial simulation.</div><div class="ttdef"><b>Definition</b> libkernel.cl:742</div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -864,7 +437,7 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_function" href="#aab1d27f830ee4976a37b13312d1c0bee">rcauchy_internal</a>((location), (scale), RNG_ARGS)</div>
-<div class="ttc" id="alibkernel_8cl_html_aab1d27f830ee4976a37b13312d1c0bee"><div class="ttname"><a href="#aab1d27f830ee4976a37b13312d1c0bee">rcauchy_internal</a></div><div class="ttdeci">static real rcauchy_internal(real location, real scale, void *rng_state)</div><div class="ttdoc">Generates a Cauchy-distributed pseudo-random variate via inverse transform sampling.</div><div class="ttdef"><b>Definition</b> libkernel.cl:2085</div></div>
+<div class="ttc" id="alibkernel_8cl_html_aab1d27f830ee4976a37b13312d1c0bee"><div class="ttname"><a href="#aab1d27f830ee4976a37b13312d1c0bee">rcauchy_internal</a></div><div class="ttdeci">static real rcauchy_internal(real location, real scale, void *rng_state)</div><div class="ttdoc">Generates a Cauchy-distributed pseudo-random variate via inverse transform sampling.</div><div class="ttdef"><b>Definition</b> libkernel.cl:2086</div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -883,8 +456,8 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_function" href="#a8f75d4cd03b220ad2e3997c60774a317">rchisq_internal</a>((<a class="code hl_function" href="#ab79d53d14821f294e3a823f04709fb0e">df</a>), RNG_ARGS)</div>
-<div class="ttc" id="alibkernel_8cl_html_a8f75d4cd03b220ad2e3997c60774a317"><div class="ttname"><a href="#a8f75d4cd03b220ad2e3997c60774a317">rchisq_internal</a></div><div class="ttdeci">static real rchisq_internal(int df, void *rng_state)</div><div class="ttdoc">Generates a Chi-Squared pseudo-random variate via Gamma sampling.</div><div class="ttdef"><b>Definition</b> libkernel.cl:1432</div></div>
-<div class="ttc" id="alibkernel_8cl_html_ab79d53d14821f294e3a823f04709fb0e"><div class="ttname"><a href="#ab79d53d14821f294e3a823f04709fb0e">df</a></div><div class="ttdeci">static real df(real x, int df1, int df2)</div><div class="ttdoc">Probability density function (PDF) of the F-distribution.</div><div class="ttdef"><b>Definition</b> libkernel.cl:1851</div></div>
+<div class="ttc" id="alibkernel_8cl_html_a8f75d4cd03b220ad2e3997c60774a317"><div class="ttname"><a href="#a8f75d4cd03b220ad2e3997c60774a317">rchisq_internal</a></div><div class="ttdeci">static real rchisq_internal(int df, void *rng_state)</div><div class="ttdoc">Generates a Chi-Squared pseudo-random variate via Gamma sampling.</div><div class="ttdef"><b>Definition</b> libkernel.cl:1433</div></div>
+<div class="ttc" id="alibkernel_8cl_html_ab79d53d14821f294e3a823f04709fb0e"><div class="ttname"><a href="#ab79d53d14821f294e3a823f04709fb0e">df</a></div><div class="ttdeci">static real df(real x, int df1, int df2)</div><div class="ttdoc">Probability density function (PDF) of the F-distribution.</div><div class="ttdef"><b>Definition</b> libkernel.cl:1852</div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -903,7 +476,7 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_function" href="#acb1f49440cc8cf870bac83d8242743ff">rexp_internal</a>((rate), RNG_ARGS)</div>
-<div class="ttc" id="alibkernel_8cl_html_acb1f49440cc8cf870bac83d8242743ff"><div class="ttname"><a href="#acb1f49440cc8cf870bac83d8242743ff">rexp_internal</a></div><div class="ttdeci">static real rexp_internal(real rate, void *rng_state)</div><div class="ttdoc">Generates an Exponentially distributed pseudo-random variate via inverse transform sampling.</div><div class="ttdef"><b>Definition</b> libkernel.cl:810</div></div>
+<div class="ttc" id="alibkernel_8cl_html_acb1f49440cc8cf870bac83d8242743ff"><div class="ttname"><a href="#acb1f49440cc8cf870bac83d8242743ff">rexp_internal</a></div><div class="ttdeci">static real rexp_internal(real rate, void *rng_state)</div><div class="ttdoc">Generates an Exponentially distributed pseudo-random variate via inverse transform sampling.</div><div class="ttdef"><b>Definition</b> libkernel.cl:811</div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -926,7 +499,7 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_function" href="#a89414c34462bb0930085fe3865267093">rf_internal</a>((df1), (df2), RNG_ARGS)</div>
-<div class="ttc" id="alibkernel_8cl_html_a89414c34462bb0930085fe3865267093"><div class="ttname"><a href="#a89414c34462bb0930085fe3865267093">rf_internal</a></div><div class="ttdeci">static real rf_internal(int df1, int df2, void *rng_state)</div><div class="ttdoc">Generates an F-distributed pseudo-random variate via ratio of scaled Chi-Squared variates.</div><div class="ttdef"><b>Definition</b> libkernel.cl:1929</div></div>
+<div class="ttc" id="alibkernel_8cl_html_a89414c34462bb0930085fe3865267093"><div class="ttname"><a href="#a89414c34462bb0930085fe3865267093">rf_internal</a></div><div class="ttdeci">static real rf_internal(int df1, int df2, void *rng_state)</div><div class="ttdoc">Generates an F-distributed pseudo-random variate via ratio of scaled Chi-Squared variates.</div><div class="ttdef"><b>Definition</b> libkernel.cl:1930</div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -949,7 +522,7 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_function" href="#ac8504735b6bafd8f9927f69b9a12954a">rgamma_internal</a>((shape), (rate), RNG_ARGS)</div>
-<div class="ttc" id="alibkernel_8cl_html_ac8504735b6bafd8f9927f69b9a12954a"><div class="ttname"><a href="#ac8504735b6bafd8f9927f69b9a12954a">rgamma_internal</a></div><div class="ttdeci">static real rgamma_internal(real shape, real rate, void *rng_state)</div><div class="ttdoc">Generates a Gamma-distributed pseudo-random variate via the Marsaglia-Tsang method.</div><div class="ttdef"><b>Definition</b> libkernel.cl:1244</div></div>
+<div class="ttc" id="alibkernel_8cl_html_ac8504735b6bafd8f9927f69b9a12954a"><div class="ttname"><a href="#ac8504735b6bafd8f9927f69b9a12954a">rgamma_internal</a></div><div class="ttdeci">static real rgamma_internal(real shape, real rate, void *rng_state)</div><div class="ttdoc">Generates a Gamma-distributed pseudo-random variate via the Marsaglia-Tsang method.</div><div class="ttdef"><b>Definition</b> libkernel.cl:1245</div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -968,7 +541,7 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_function" href="#aa8862c2cc941a0e9ed79fd69942eb2ea">rgeom_internal</a>((prob), RNG_ARGS)</div>
-<div class="ttc" id="alibkernel_8cl_html_aa8862c2cc941a0e9ed79fd69942eb2ea"><div class="ttname"><a href="#aa8862c2cc941a0e9ed79fd69942eb2ea">rgeom_internal</a></div><div class="ttdeci">static int rgeom_internal(real prob, void *rng_state)</div><div class="ttdoc">Generates a Geometrically distributed pseudo-random integer via inverse transform.</div><div class="ttdef"><b>Definition</b> libkernel.cl:905</div></div>
+<div class="ttc" id="alibkernel_8cl_html_aa8862c2cc941a0e9ed79fd69942eb2ea"><div class="ttname"><a href="#aa8862c2cc941a0e9ed79fd69942eb2ea">rgeom_internal</a></div><div class="ttdeci">static int rgeom_internal(real prob, void *rng_state)</div><div class="ttdoc">Generates a Geometrically distributed pseudo-random integer via inverse transform.</div><div class="ttdef"><b>Definition</b> libkernel.cl:906</div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -996,7 +569,7 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_function" href="#af14a4bfdc1202291db407e071af13e1c">rhyper_internal</a>((m), (n), (k), RNG_ARGS)</div>
-<div class="ttc" id="alibkernel_8cl_html_af14a4bfdc1202291db407e071af13e1c"><div class="ttname"><a href="#af14a4bfdc1202291db407e071af13e1c">rhyper_internal</a></div><div class="ttdeci">static int rhyper_internal(int m, int n, int k, void *rng_state)</div><div class="ttdoc">Generates a Hypergeometric pseudo-random integer via direct urn sampling.</div><div class="ttdef"><b>Definition</b> libkernel.cl:1114</div></div>
+<div class="ttc" id="alibkernel_8cl_html_af14a4bfdc1202291db407e071af13e1c"><div class="ttname"><a href="#af14a4bfdc1202291db407e071af13e1c">rhyper_internal</a></div><div class="ttdeci">static int rhyper_internal(int m, int n, int k, void *rng_state)</div><div class="ttdoc">Generates a Hypergeometric pseudo-random integer via direct urn sampling.</div><div class="ttdef"><b>Definition</b> libkernel.cl:1115</div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -1019,7 +592,7 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_function" href="#a44b0381cdf609f4fb28ecf0b3bc6a283">rinvgamma_internal</a>((shape), (rate), RNG_ARGS)</div>
-<div class="ttc" id="alibkernel_8cl_html_a44b0381cdf609f4fb28ecf0b3bc6a283"><div class="ttname"><a href="#a44b0381cdf609f4fb28ecf0b3bc6a283">rinvgamma_internal</a></div><div class="ttdeci">static real rinvgamma_internal(const real shape, const real rate, void *rng_state)</div><div class="ttdoc">Generates an Inverse-Gamma pseudo-random variate via reciprocal Gamma sampling.</div><div class="ttdef"><b>Definition</b> libkernel.cl:1507</div></div>
+<div class="ttc" id="alibkernel_8cl_html_a44b0381cdf609f4fb28ecf0b3bc6a283"><div class="ttname"><a href="#a44b0381cdf609f4fb28ecf0b3bc6a283">rinvgamma_internal</a></div><div class="ttdeci">static real rinvgamma_internal(const real shape, const real rate, void *rng_state)</div><div class="ttdoc">Generates an Inverse-Gamma pseudo-random variate via reciprocal Gamma sampling.</div><div class="ttdef"><b>Definition</b> libkernel.cl:1508</div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -1042,7 +615,7 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_function" href="#a8b170bca3f7d1216ffb50fa914dc91f4">rlnorm_internal</a>((meanlog), (sdlog), RNG_ARGS)</div>
-<div class="ttc" id="alibkernel_8cl_html_a8b170bca3f7d1216ffb50fa914dc91f4"><div class="ttname"><a href="#a8b170bca3f7d1216ffb50fa914dc91f4">rlnorm_internal</a></div><div class="ttdeci">static real rlnorm_internal(real meanlog, real sdlog, void *rng_state)</div><div class="ttdoc">Generates a Log-Normal pseudo-random variate via exponentiated Normal draw.</div><div class="ttdef"><b>Definition</b> libkernel.cl:2005</div></div>
+<div class="ttc" id="alibkernel_8cl_html_a8b170bca3f7d1216ffb50fa914dc91f4"><div class="ttname"><a href="#a8b170bca3f7d1216ffb50fa914dc91f4">rlnorm_internal</a></div><div class="ttdeci">static real rlnorm_internal(real meanlog, real sdlog, void *rng_state)</div><div class="ttdoc">Generates a Log-Normal pseudo-random variate via exponentiated Normal draw.</div><div class="ttdef"><b>Definition</b> libkernel.cl:2006</div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -1065,39 +638,7 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_function" href="#aa9408ace0678db9ec48bef580e08734a">rlogis_internal</a>((location), (scale), RNG_ARGS)</div>
-<div class="ttc" id="alibkernel_8cl_html_aa9408ace0678db9ec48bef580e08734a"><div class="ttname"><a href="#aa9408ace0678db9ec48bef580e08734a">rlogis_internal</a></div><div class="ttdeci">static real rlogis_internal(real location, real scale, void *rng_state)</div><div class="ttdoc">Generates a Logistically distributed pseudo-random variate via inverse transform.</div><div class="ttdef"><b>Definition</b> libkernel.cl:2164</div></div>
-</div><!-- fragment -->
-</div>
-</div>
-<a id="a02b7f68ec463687793bbd05bc38cde5c" name="a02b7f68ec463687793bbd05bc38cde5c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a02b7f68ec463687793bbd05bc38cde5c">&#9670;&#160;</a></span>rmvnorm</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define rmvnorm</td>
-          <td>(</td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>mu</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>Sigma_L</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>dim</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>out_vector</em></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-<b>Value:</b><div class="fragment"><div class="line">    rmvnorm_internal((mu), (Sigma_L), (dim), (out_vector), RNG_ARGS)</div>
+<div class="ttc" id="alibkernel_8cl_html_aa9408ace0678db9ec48bef580e08734a"><div class="ttname"><a href="#aa9408ace0678db9ec48bef580e08734a">rlogis_internal</a></div><div class="ttdeci">static real rlogis_internal(real location, real scale, void *rng_state)</div><div class="ttdoc">Generates a Logistically distributed pseudo-random variate via inverse transform.</div><div class="ttdef"><b>Definition</b> libkernel.cl:2165</div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -1120,7 +661,7 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_function" href="#a60be3cdb82c330bdb5bfd68f2e3a6848">rnbinom_internal</a>((size), (prob), RNG_ARGS)</div>
-<div class="ttc" id="alibkernel_8cl_html_a60be3cdb82c330bdb5bfd68f2e3a6848"><div class="ttname"><a href="#a60be3cdb82c330bdb5bfd68f2e3a6848">rnbinom_internal</a></div><div class="ttdeci">static int rnbinom_internal(int size, real prob, void *rng_state)</div><div class="ttdoc">Generates a Negative Binomial pseudo-random integer via sequential CDF inversion.</div><div class="ttdef"><b>Definition</b> libkernel.cl:1005</div></div>
+<div class="ttc" id="alibkernel_8cl_html_a60be3cdb82c330bdb5bfd68f2e3a6848"><div class="ttname"><a href="#a60be3cdb82c330bdb5bfd68f2e3a6848">rnbinom_internal</a></div><div class="ttdeci">static int rnbinom_internal(int size, real prob, void *rng_state)</div><div class="ttdoc">Generates a Negative Binomial pseudo-random integer via sequential CDF inversion.</div><div class="ttdef"><b>Definition</b> libkernel.cl:1006</div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -1143,6 +684,7 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_function" href="#a6aa9835ce2c8b585aa373bf73f36b2a5">rnorm_internal</a>((mu), (sigma), RNG_ARGS)</div>
+<div class="ttc" id="alibkernel_8cl_html_a6aa9835ce2c8b585aa373bf73f36b2a5"><div class="ttname"><a href="#a6aa9835ce2c8b585aa373bf73f36b2a5">rnorm_internal</a></div><div class="ttdeci">static real rnorm_internal(real mu, real sigma, void *rng_state)</div><div class="ttdoc">Generates a normally distributed pseudo-random variate via the Box-Muller transform.</div><div class="ttdef"><b>Definition</b> libkernel.cl:466</div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -1161,7 +703,7 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_function" href="#a782aa5e68bb05435aa1c1fc200878109">rpois_internal</a>((lambda), RNG_ARGS)</div>
-<div class="ttc" id="alibkernel_8cl_html_a782aa5e68bb05435aa1c1fc200878109"><div class="ttname"><a href="#a782aa5e68bb05435aa1c1fc200878109">rpois_internal</a></div><div class="ttdeci">static int rpois_internal(real lambda, void *rng_state)</div><div class="ttdoc">Generates a Poisson-distributed pseudo-random integer using Knuth&#39;s algorithm.</div><div class="ttdef"><b>Definition</b> libkernel.cl:632</div></div>
+<div class="ttc" id="alibkernel_8cl_html_a782aa5e68bb05435aa1c1fc200878109"><div class="ttname"><a href="#a782aa5e68bb05435aa1c1fc200878109">rpois_internal</a></div><div class="ttdeci">static int rpois_internal(real lambda, void *rng_state)</div><div class="ttdoc">Generates a Poisson-distributed pseudo-random integer using Knuth&#39;s algorithm.</div><div class="ttdef"><b>Definition</b> libkernel.cl:633</div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -1180,7 +722,7 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_function" href="#aa3c620d28b218214fb6e293e7f24a0cd">rt_internal</a>((<a class="code hl_function" href="#ab79d53d14821f294e3a823f04709fb0e">df</a>), RNG_ARGS)</div>
-<div class="ttc" id="alibkernel_8cl_html_aa3c620d28b218214fb6e293e7f24a0cd"><div class="ttname"><a href="#aa3c620d28b218214fb6e293e7f24a0cd">rt_internal</a></div><div class="ttdeci">static real rt_internal(int df, void *rng_state)</div><div class="ttdoc">Generates a Student&#39;s t-distributed pseudo-random variate via normal-chi-squared ratio....</div><div class="ttdef"><b>Definition</b> libkernel.cl:1822</div></div>
+<div class="ttc" id="alibkernel_8cl_html_aa3c620d28b218214fb6e293e7f24a0cd"><div class="ttname"><a href="#aa3c620d28b218214fb6e293e7f24a0cd">rt_internal</a></div><div class="ttdeci">static real rt_internal(int df, void *rng_state)</div><div class="ttdoc">Generates a Student&#39;s t-distributed pseudo-random variate via normal-chi-squared ratio....</div><div class="ttdef"><b>Definition</b> libkernel.cl:1823</div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -1203,7 +745,7 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_function" href="#aa54fb133531827dac2142d97514ccff7">runif_internal</a>((min), (max), RNG_ARGS)</div>
-<div class="ttc" id="alibkernel_8cl_html_aa54fb133531827dac2142d97514ccff7"><div class="ttname"><a href="#aa54fb133531827dac2142d97514ccff7">runif_internal</a></div><div class="ttdeci">static real runif_internal(real min, real max, void *rng_state)</div><div class="ttdoc">Generates a uniformly distributed pseudo-random variate on [min, max).</div><div class="ttdef"><b>Definition</b> libkernel.cl:533</div></div>
+<div class="ttc" id="alibkernel_8cl_html_aa54fb133531827dac2142d97514ccff7"><div class="ttname"><a href="#aa54fb133531827dac2142d97514ccff7">runif_internal</a></div><div class="ttdeci">static real runif_internal(real min, real max, void *rng_state)</div><div class="ttdoc">Generates a uniformly distributed pseudo-random variate on [min, max).</div><div class="ttdef"><b>Definition</b> libkernel.cl:534</div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -1226,7 +768,7 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_function" href="#a68e0f69c93a25cecd3afa655eed08ae7">rweibull_internal</a>((shape), (scale), RNG_ARGS)</div>
-<div class="ttc" id="alibkernel_8cl_html_a68e0f69c93a25cecd3afa655eed08ae7"><div class="ttname"><a href="#a68e0f69c93a25cecd3afa655eed08ae7">rweibull_internal</a></div><div class="ttdeci">static real rweibull_internal(real shape, real scale, void *rng_state)</div><div class="ttdoc">Generates a Weibull-distributed pseudo-random variate via inverse transform sampling.</div><div class="ttdef"><b>Definition</b> libkernel.cl:1366</div></div>
+<div class="ttc" id="alibkernel_8cl_html_a68e0f69c93a25cecd3afa655eed08ae7"><div class="ttname"><a href="#a68e0f69c93a25cecd3afa655eed08ae7">rweibull_internal</a></div><div class="ttdeci">static real rweibull_internal(real shape, real scale, void *rng_state)</div><div class="ttdoc">Generates a Weibull-distributed pseudo-random variate via inverse transform sampling.</div><div class="ttdef"><b>Definition</b> libkernel.cl:1367</div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -1263,7 +805,7 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
 </table>
 </div><div class="memdoc">
 
-<p>Computes the lower-triangular Cholesky decomposition \( \Sigma \) = L * L^T. </p>
+<p>Computes the lower-triangular Cholesky decomposition \( \Sigma = L * L^T \). </p>
 <p>Uses the Cholesky-Banachiewicz row-by-row algorithm on a symmetric positive-definite m x m matrix. Zeroes the upper triangle of L explicitly.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
@@ -1537,7 +1079,7 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
 </div><div class="memdoc">
 
 <p>Probability mass function (PMF) of the Binomial distribution. </p>
-<p>Evaluates \( \binom{n}{k} \) p^k (1-p)^{n-k} in log-space using <span class="tt">lgamma</span> to prevent integer and floating-point overflow for large n.</p>
+<p>Evaluates \( \choose{n}{k} \) p^k (1-p)^{n-k} in log-space using <span class="tt">lgamma</span> to prevent integer and floating-point overflow for large n.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">x</td><td>Non-negative integer number of successes k. </td></tr>
@@ -2324,70 +1866,6 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
 <li>Higham, N. J. (2002). Accuracy and Stability of Numerical Algorithms (2nd ed.). SIAM, Chapter 22 (Vandermonde Systems and Conditioning via Domain Shifting/Scaling). </li>
 </ul>
 </dd></dl>
-
-</div>
-</div>
-<a id="a9e38bfaeaee764ffebb62e76bfe59520" name="a9e38bfaeaee764ffebb62e76bfe59520"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9e38bfaeaee764ffebb62e76bfe59520">&#9670;&#160;</a></span>ls_poly_fit()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">int ls_poly_fit </td>
-          <td>(</td>
-          <td class="paramtype">const real *</td>          <td class="paramname"><span class="paramname"><em>x_data</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const real *</td>          <td class="paramname"><span class="paramname"><em>y_data</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>m</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>degree</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">real *</td>          <td class="paramname"><span class="paramname"><em>a_out</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">real *</td>          <td class="paramname"><span class="paramname"><em>total_workspace</em></span>&#160;)</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>High-level zero-allocation polynomial least-squares regression solver. </p>
-<p>Partitions a single contiguous <span class="tt">total_workspace</span> buffer into sub-workspaces, constructs a domain-normalized Vandermonde design matrix, solves the least-squares problem via Householder QR, and transforms coefficients back to the original unscaled x-domain.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">x_data</td><td>Pointer to the m-element predictor vector. </td></tr>
-    <tr><td class="paramname">y_data</td><td>Pointer to the m-element response vector. </td></tr>
-    <tr><td class="paramname">m</td><td>Number of data points (must satisfy m &gt;= degree + 1). </td></tr>
-    <tr><td class="paramname">degree</td><td>Polynomial degree d (degree &gt;= 0). </td></tr>
-    <tr><td class="paramname">a_out</td><td>Output buffer (length degree + 1) receiving polynomial coefficients [a_0, ..., a_d]. </td></tr>
-    <tr><td class="paramname">total_workspace</td><td>Contiguous scratch buffer of size at least: <span class="tt">2 * m * (degree + 1) + m + (degree + 1) + (degree + 1)^2</span> elements. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>0 on success, or -1 on invalid dimensions, rank deficiency, or scaling failure. </dd></dl>
 
 </div>
 </div>
@@ -4355,7 +3833,7 @@ of Distributions". Revue de l'Institut International de Statistique, 5(4), 307-3
 </div><div class="memdoc">
 
 <p>Transforms normalized polynomial coefficients back to the original unscaled x-domain. </p>
-<p>Expands \sum_{j=0}^{d} c_j ((x - x_min) / x_scale)^j using Pascal's triangle binomial coefficients to recover \sum_{k=0}^{d} a_k x^k without dynamic memory allocation.</p>
+<p>Expands \(\sum_{j=0}^{d} c_j ((x - x_{min}) / x_{scale})^j\) using Pascal's triangle binomial coefficients to recover \(\sum_{k=0}^{d} a_k x^k\) without dynamic memory allocation.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">c_norm</td><td>Pointer to the (degree + 1) coefficients fitted on the normalized domain. </td></tr>
@@ -5029,117 +4507,6 @@ of Distributions". Revue de l'Institut International de Statistique, 5(4), 307-3
 <dl class="section return"><dt>Returns</dt><dd>Pseudo-random draw from Weibull(k, \( \lambda \)). </dd></dl>
 <dl class="section user"><dt>References:</dt><dd><ul>
 <li>Devroye, L. (1986). Non-Uniform Random Variate Generation. Springer-Verlag, Chapter 9, Section 1 (Inversion Method for Weibull Variates). </li>
-</ul>
-</dd></dl>
-
-</div>
-</div>
-<a id="ac269f80c31ab22434f5b8296559bcedc" name="ac269f80c31ab22434f5b8296559bcedc"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac269f80c31ab22434f5b8296559bcedc">&#9670;&#160;</a></span>wls_gls_fit()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">int wls_gls_fit </td>
-          <td>(</td>
-          <td class="paramtype">const real *</td>          <td class="paramname"><span class="paramname"><em>A_in</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const real *</td>          <td class="paramname"><span class="paramname"><em>b_in</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>m</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>n</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const real *</td>          <td class="paramname"><span class="paramname"><em>Sigma</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const real *</td>          <td class="paramname"><span class="paramname"><em>weights</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">real *</td>          <td class="paramname"><span class="paramname"><em>x_out</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">real *</td>          <td class="paramname"><span class="paramname"><em>workspace_A_tilde</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">real *</td>          <td class="paramname"><span class="paramname"><em>workspace_b_tilde</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">real *</td>          <td class="paramname"><span class="paramname"><em>workspace_L</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">real *</td>          <td class="paramname"><span class="paramname"><em>workspace_col</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">real *</td>          <td class="paramname"><span class="paramname"><em>workspace_R</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">real *</td>          <td class="paramname"><span class="paramname"><em>workspace_qty</em></span>&#160;)</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Fits Ordinary (OLS), Weighted (WLS), or Generalized Least Squares (GLS) models. </p>
-<p>Whitens the design matrix A and response vector b using either the Cholesky factor L of the error covariance matrix \( \Sigma \) (solving L * \( \tilde{A} \) = A and L * \( \tilde{b} \) = b via forward substitution) or diagonal observation weights w_i, then invokes <span class="tt"><a class="el" href="#af216432f0ace15f2d70683764fe4f4d5" title="Solves the linear least-squares problem min ||A * x - b||_2 via Householder QR decomposition.">core_qr_ls_solve</a></span>. Operates completely without dynamic memory allocation using caller-supplied workspaces.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">A_in</td><td>Pointer to the m x n design matrix (row-major). </td></tr>
-    <tr><td class="paramname">b_in</td><td>Pointer to the m-element response vector. </td></tr>
-    <tr><td class="paramname">m</td><td>Number of observations (m &gt;= n). </td></tr>
-    <tr><td class="paramname">n</td><td>Number of regression parameters. </td></tr>
-    <tr><td class="paramname">Sigma</td><td>Optional m x m covariance matrix for GLS (pass NULL if unused). </td></tr>
-    <tr><td class="paramname">weights</td><td>Optional m-element observation weight vector for WLS (pass NULL for OLS). </td></tr>
-    <tr><td class="paramname">x_out</td><td>Output buffer (length n) receiving the fitted parameter vector. </td></tr>
-    <tr><td class="paramname">workspace_A_tilde</td><td>Workspace buffer (length m * n) for whitened design matrix. </td></tr>
-    <tr><td class="paramname">workspace_b_tilde</td><td>Workspace buffer (length m) for whitened response vector. </td></tr>
-    <tr><td class="paramname">workspace_L</td><td>Workspace buffer (length m * m) for Cholesky factor (only needed if Sigma != NULL). </td></tr>
-    <tr><td class="paramname">workspace_col</td><td>Workspace buffer (length m) for column extraction (only needed if Sigma != NULL). </td></tr>
-    <tr><td class="paramname">workspace_R</td><td>Workspace buffer (length m * n) for QR upper triangular matrix R. </td></tr>
-    <tr><td class="paramname">workspace_qty</td><td>Workspace buffer (length m) for QR rotated response Q^T \( \tilde{b} \). </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>0 on success, or -1 on invalid inputs, non-positive-definite Sigma, or rank deficiency. </dd></dl>
-<dl class="section user"><dt>References:</dt><dd><ul>
-<li>Aitken, A. C. (1936). "On Least Squares and Linear Combination of Observations". Proceedings of the Royal Society of Edinburgh, 55, 42-48.</li>
-<li>Golub, G. H., &amp; Van Loan, C. F. (2013). Matrix Computations (4th ed.), Section 6.1. </li>
 </ul>
 </dd></dl>
 
