@@ -7,6 +7,19 @@ navbar:
     left:  [intro, reference, articles, opencl]
     right: [search, github]
   components:
+    articles:
+      text: Articles
+      menu:
+        - text: Introduction to OpenCLeaR
+          href: articles/OpenCLeaR_Introduction_Vignette.html
+        - text: MCMC Sampling on GPU
+          href: articles/OpenCLeaR_MCMC_Vignette.html
+        - text: Geostatistics & Kriging
+          href: articles/OpenCLeaR_Geostatistics_Vignette.html
+        - text: 3D Atmospheric Diffusion
+          href: articles/OpenCLeaR_Diffusion_Vignette.html
+        - text: Architecture Whitepaper
+          href: articles/OpenCLeaR_Whitepaper_Vignette.html
     opencl:
       text: OpenCL C API
       href: doxygen/index.html

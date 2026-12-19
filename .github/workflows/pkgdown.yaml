@@ -36,18 +36,9 @@ jobs:
           extra-packages: |
             any::pkgdown
             any::Rcpp
-            any::rmarkdown
-            any::knitr
-            any::ggplot2
-            any::gridExtra
-            any::roxygen2
 
-      - name: Generate NAMESPACE, Rd Files & Install Package
+      - name: Install Package
         run: |
-          touch NAMESPACE.in
-          make NAMESPACE
-          make RdFiles
-          make src/RcppExports.cpp
           make dist-clean
           R CMD INSTALL --no-multiarch --with-keep.source .
 
@@ -60,4 +51,3 @@ jobs:
         with:
           branch: gh-pages
           folder: docs
-

@@ -99,8 +99,10 @@ doxygen:
 
 # Builds the complete website (R reference + vignettes + OpenCL documentation)
 site:
-	@echo "Building pkgdown website..."
-	Rscript -e "pkgdown::build_site(new_process = FALSE)"
+	@echo "Building pkgdown website (using prebuilt vignettes)..."
+	Rscript -e "pkgdown::init_site(); pkgdown::build_home(); pkgdown::build_reference()"
+	mkdir -p docs/articles
+	cp inst/doc/*.html docs/articles/
 	$(MAKE) doxygen
 
 site-clean:
