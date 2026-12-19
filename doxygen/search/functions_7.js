@@ -1,0 +1,22 @@
+var searchData=
+[
+  ['rand_5f01_0',['rand_01',['../libkernel_8cl.html#ac90f75ae37799cdf4fffa70406820373',1,'libkernel.cl']]],
+  ['rbeta_5finternal_1',['rbeta_internal',['../libkernel_8cl.html#a00f7169179ec6b149eb175ecc63b3b68',1,'libkernel.cl']]],
+  ['rbinom_5finternal_2',['rbinom_internal',['../libkernel_8cl.html#a96e35603d5077faf2c91f58fa5a6dc23',1,'libkernel.cl']]],
+  ['rcauchy_5finternal_3',['rcauchy_internal',['../libkernel_8cl.html#aab1d27f830ee4976a37b13312d1c0bee',1,'libkernel.cl']]],
+  ['rchisq_5finternal_4',['rchisq_internal',['../libkernel_8cl.html#a8f75d4cd03b220ad2e3997c60774a317',1,'libkernel.cl']]],
+  ['restore_5foriginal_5fcoefficients_5',['restore_original_coefficients',['../libkernel_8cl.html#a7d3286ae0e186e71a1d60e9c356e54ab',1,'libkernel.cl']]],
+  ['rexp_5finternal_6',['rexp_internal',['../libkernel_8cl.html#acb1f49440cc8cf870bac83d8242743ff',1,'libkernel.cl']]],
+  ['rf_5finternal_7',['rf_internal',['../libkernel_8cl.html#a89414c34462bb0930085fe3865267093',1,'libkernel.cl']]],
+  ['rgamma_5finternal_8',['rgamma_internal',['../libkernel_8cl.html#ac8504735b6bafd8f9927f69b9a12954a',1,'libkernel.cl']]],
+  ['rgeom_5finternal_9',['rgeom_internal',['../libkernel_8cl.html#aa8862c2cc941a0e9ed79fd69942eb2ea',1,'libkernel.cl']]],
+  ['rhyper_5finternal_10',['rhyper_internal',['../libkernel_8cl.html#af14a4bfdc1202291db407e071af13e1c',1,'libkernel.cl']]],
+  ['rlnorm_5finternal_11',['rlnorm_internal',['../libkernel_8cl.html#a8b170bca3f7d1216ffb50fa914dc91f4',1,'libkernel.cl']]],
+  ['rlogis_5finternal_12',['rlogis_internal',['../libkernel_8cl.html#aa9408ace0678db9ec48bef580e08734a',1,'libkernel.cl']]],
+  ['rnbinom_5finternal_13',['rnbinom_internal',['../libkernel_8cl.html#a60be3cdb82c330bdb5bfd68f2e3a6848',1,'libkernel.cl']]],
+  ['rnorm_5finternal_14',['rnorm_internal',['../libkernel_8cl.html#a6aa9835ce2c8b585aa373bf73f36b2a5',1,'libkernel.cl']]],
+  ['rpois_5finternal_15',['rpois_internal',['../libkernel_8cl.html#a782aa5e68bb05435aa1c1fc200878109',1,'libkernel.cl']]],
+  ['rt_5finternal_16',['rt_internal',['../libkernel_8cl.html#aa3c620d28b218214fb6e293e7f24a0cd',1,'libkernel.cl']]],
+  ['runif_5finternal_17',['runif_internal',['../libkernel_8cl.html#aa54fb133531827dac2142d97514ccff7',1,'libkernel.cl']]],
+  ['rweibull_5finternal_18',['rweibull_internal',['../libkernel_8cl.html#a68e0f69c93a25cecd3afa655eed08ae7',1,'libkernel.cl']]]
+];
