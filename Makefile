@@ -36,7 +36,7 @@ dist-clean: clean
 	rm -f src/backend/CMakeCache.txt
 	rm -f src/backend/CMakeFiles/
 	rm -f vignettes/*.html vignettes/*.R
-	rm -rf inst/doc/doxygen
+	#rm -rf inst/doc/doxygen
 	rm -rf src/backend/lib \
   src/backend/OpenCL_CLHPP-prefix/ \
   src/backend/OpenCL_Headers-prefix/ \
