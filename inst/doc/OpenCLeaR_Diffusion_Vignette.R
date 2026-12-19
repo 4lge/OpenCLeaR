@@ -280,7 +280,7 @@ dem_mask_flat <- as.numeric(dem_mask)
 
 ## ----test_gpu_run-------------------------------------------------------------
 # Configure meteorological baseline parameters
-iterations <- 2000L
+iterations <- 20000L
 diff_coeff <- 1.5      
 wind_x     <- 4.0      # Dominant westerly breeze profile
 wind_y     <- 0.5      
@@ -461,4 +461,10 @@ if (exists("final_scene")) {
 } else {
   cat("⚠️ Active scene graph allocation missing in global R memory context.")
 }
+
+
+## ----file_cleanup-------------------------------------------------------------
+CleanCLCache()
+if(file.exists("./diffusion.cl")) file.remove("./diffusion.cl")
+if(file.exists("./diffusion.cpp")) file.remove("./diffusion.cpp")
 

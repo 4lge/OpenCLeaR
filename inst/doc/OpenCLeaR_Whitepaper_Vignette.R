@@ -18,12 +18,12 @@ station_z <- sin(station_x / 200) * cos(station_y / 200)
 
 # Register and compile the kernel file dynamically via oclFunction
 # (Actual compilation logic is masked cleanly behind the closure object)
-cat("⚡ Instantiating oclFunction JIT Pipeline over IDW Baseline...\n")
+cat("Instantiating oclFunction JIT Pipeline over IDW Baseline...\n")
 
 ### TODO: Fill in calls ...
 
 
 # Note: In an active session, this object bridges directly to your 
 # local 'idw_baseline.cl' source string.
-print("✅ Framework initialized. Ready for dense matrix calculations.")
+print("Framework initialized. Ready for dense matrix calculations.")
 

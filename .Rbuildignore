@@ -30,11 +30,14 @@
 #
 ^inst/bin/ocl_compiler.*$
 ^\.github/.*$
-^doc$
+^doc(/|$)
+^docs(/|$)
 ^Meta$
 ^vignettes/.*\.Rmd$
 ^vignettes/.*\.qmd$
+^vignettes/.*\.png$
 ^vignettes/\.cl_cache$
 ^cran-comments\.md$
 ^vignettes/.*$
-
+^Doxyfile$
+^_pkgdown\.yml$

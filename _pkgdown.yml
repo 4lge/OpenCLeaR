@@ -1,4 +1,4 @@
-url: ~
+url: https://4lge.github.io/OpenCLeaR/
 template:
   bootstrap: 5
 
@@ -10,3 +10,57 @@ navbar:
     opencl:
       text: OpenCL C API
       href: doxygen/index.html
+
+reference:
+  - title: Package Overview & Documentation
+    desc: General package documentation and OpenCL C kernel reference launcher.
+    contents:
+      - OpenCLeaR-package
+      - open_cl_docs
+
+  - title: Device & Context Management
+    desc: Discover, initialize, inspect, and select OpenCL GPU/CPU devices.
+    contents:
+      - InitCL
+      - EnsureOpenclInitialized
+      - IsOpenCLReady
+      - GetDeviceList
+      - GetActiveDeviceInfo
+      - ActivateDevice
+      - ActivateDeviceWithIndex
+      - ActivateDeviceWithIndex_Async
+      - ActivateDeviceWithIndex_Native
+      - ActivateDeviceWithMostFlops
+      - ActivateDeviceWithMostMemory
+      - starts_with("print.OpenCL")
+
+  - title: Kernel Compilation & Utilities
+    desc: Compile inline OpenCL kernels, manage kernel paths, and clear caches.
+    contents:
+      - inlineCL
+      - inlineCxxPlugin
+      - inlineCxxPluginFloat
+      - inlineCxxPluginDouble
+      - oclFunction
+      - GetKernelCode
+      - GetKernelsPath
+      - SetKernelsPath
+      - ImportNmathKernels
+      - writeKernelToFile
+      - ToggleOpenCLPrint
+      - zz_CleanCLCache
+
+  - title: Continuous Probability Distributions (GPU)
+    desc: OpenCL-accelerated density, CDF, quantile, and RNG functions for continuous distributions.
+    contents:
+      - matches("^[dpqr](norm|unif|exp|gamma|invgamma|weibull|chisq|t|f|beta|lnorm|cauchy|logis|mvnorm)OCL$")
+
+  - title: Discrete Probability Distributions (GPU)
+    desc: OpenCL-accelerated PMF, CDF, quantile, and RNG functions for discrete distributions.
+    contents:
+      - matches("^[dpqr](pois|binom|geom|nbinom|hyper)OCL$")
+
+  - title: Internal Functions
+    contents:
+      - .create_transient_device_cpp
+      - .set_transient_device_path_cpp

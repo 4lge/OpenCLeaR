@@ -1,4 +1,4 @@
-.PHONY: RdFiles source vignettes vignette-intro vignette-mcmc
+.PHONY: RdFiles source vignettes vignette-intro vignette-mcmc doxygen site reference site-clean vignettes-pdf
 
 VIGNETTE_RMDS  := $(wildcard vignettes/*.Rmd)
 VIGNETTE_HTMLS := $(patsubst vignettes/%.Rmd,inst/doc/%.html,$(VIGNETTE_RMDS))
@@ -12,9 +12,9 @@ clean:
 	rm -f src/backend/src/*.so src/backend/src/*.o src/backend/src/*~
 	rm -rf src/backend/lib 
 	rm -f inst/bin/ocl*
-	# Lokale Artefakte in vignettes/ löschen
+	# Delete local artifacts in vignettes/
 	rm -rf vignettes/.cl_cache
-	rm -f vignettes/*.html vignettes/*.R
+	rm -f README.html
 
 dist-clean: clean
 	rm -f vignettes/*log vignettes/*tex vignettes/*zip vignettes/*bak vignettes/*cl vignettes/*cpp 
@@ -35,6 +35,8 @@ dist-clean: clean
 	rm -rf inst/tinytest/.cl_cache
 	rm -f src/backend/CMakeCache.txt
 	rm -f src/backend/CMakeFiles/
+	rm -f vignettes/*.html vignettes/*.R
+	rm -rf inst/doc/doxygen
 	rm -rf src/backend/lib \
   src/backend/OpenCL_CLHPP-prefix/ \
   src/backend/OpenCL_Headers-prefix/ \
@@ -58,21 +60,21 @@ RdFiles: src/RcppExports.cpp dist-clean
 	LD_LIBRARY_PATH="$(PWD)/src:$(PWD)/inst/lib:$(PWD)/src/backend/build:$(LD_LIBRARY_PATH)" Rscript -e "roxygen2::roxygenise(package.dir = '.', roclets='rd')"
 
 
-# Baut alle Vignetten (nutzt die Pattern-Rule unten)
+# Builds all vignettes (uses the pattern rule below)
 vignettes: $(VIGNETTE_HTMLS)
 
-# Bequeme Kurznamen für einzelne Rechner
+# Convenient short names for individual computers
 vignette-intro: inst/doc/OpenCLeaR_Introduction_Vignette.html
 vignette-mcmc: inst/doc/OpenCLeaR_MCMC_Vignette.html
 vignette-geostat: inst/doc/OpenCLeaR_Geostatistics_Vignette.html
 vignette-diffusion: inst/doc/OpenCLeaR_Diffusion_Vignette.html
 vignette-white: inst/doc/OpenCLeaR_Whitepaper_Vignette.html
 
-# Pattern-Rule: baut genau EINE Vignette aus vignettes/<Name>.Rmd
+# Pattern rule: builds exactly ONE vignette from vignettes/<name>.Rmd
 inst/doc/%.html: vignettes/%.Rmd
 	mkdir -p inst/doc
 	@echo "Processing vignette: $*..."
-	Rscript -e "rmarkdown::render('$<', output_dir='inst/doc')"
+	Rscript -e "rmarkdown::render('$<', output_format='html_document', output_dir='inst/doc')"
 	Rscript -e "knitr::purl('$<', output=file.path('inst/doc', '$*.R'))"
 	@title=$$(grep -m 1 "^title:" "$<" | sed -E 's/^title:[[:space:]]*["'\'']?(.*)["'\'']?/\1/' || echo "$*"); \
 	[ -z "$$title" ] && title="$*"; \
@@ -80,9 +82,38 @@ inst/doc/%.html: vignettes/%.Rmd
 	echo "%\\VignetteEngine{knitr::rmarkdown}" >> inst/doc/$*.html.asis; \
 	echo "%\\VignetteEncoding{UTF-8}" >> inst/doc/$*.html.asis
 
+vignettes-pdf:
+	mkdir -p /tmp/openclear-pdfs
+	for f in vignettes/*.Rmd; do \
+		Rscript -e "rmarkdown::render('$$f', output_format='pdf_document', output_dir='/tmp/openclear-pdfs')"; \
+	done
+
+# Target for Doxygen documentation:
+# Only builds the Doxygen documentation (for R package & docs/)
+doxygen:
+	@echo "Generating OpenCL C documentation via Doxygen..."
+	mkdir -p inst/doc/doxygen docs/doxygen
+	doxygen Doxyfile
+	rm -rf docs/doxygen/*
+	cp -r inst/doc/doxygen/html/* docs/doxygen/
+
+# Builds the complete website (R reference + vignettes + OpenCL documentation)
+site:
+	@echo "Building pkgdown website..."
+	Rscript -e "pkgdown::build_site(new_process = FALSE)"
+	$(MAKE) doxygen
+
+site-clean:
+	@echo "Cleaning pkgdown website..."
+	Rscript -e "pkgdown::clean_site(force = TRUE)"
+
+# rebuild reference page
+reference:
+	Rscript -e "pkgdown::build_reference(new_process = FALSE)"
+
 # Builds the source package (.tar.gz) directly via devtools in the parent directory (..)
 # vignettes=TRUE ensures that devtools builds the vignettes cleanly and generates the index.
-source: 
+source: vignettes doxygen
 	if [ -f /opt/intel/oneapi/setvars.sh ]; then \
 		. /opt/intel/oneapi/setvars.sh; \
 	fi; \

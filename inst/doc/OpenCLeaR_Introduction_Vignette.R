@@ -33,7 +33,6 @@ writeLines(vector_kernel_src, "./sigmoid_add_kernel.cl")
 
 
 ## ----create_vector_rcpp_1, eval = FALSE---------------------------------------
-# vector_interface_src <- '
 # NumericVector r_a(a);
 # NumericVector r_b(b);
 
@@ -616,8 +615,8 @@ total_final_diff <- max(max_diff_W, max_diff_b)
 
 cat("\n📊 Closed Multi-Epoch Performance Analysis:\n")
 cat("⏱️ CPU Loop Processing Time :", round(time_cpu, 4), "seconds\n")
-cat("⏱️ GPU Pure Streaming Time  :", round(time_gpu, 4), "seconds\n")
-cat("🚀 Absolute Streaming Speedup:", round(time_cpu / time_gpu, 2), "x faster on GPU!\n\n")
+cat("⏱️ GPU Pure OpenCL Time  :", round(time_gpu, 4), "seconds\n")
+cat("🚀 Absolute OpenCL Speedup:", round(time_cpu / time_gpu, 2), "x faster on GPU!\n\n")
 
 cat("📊 Bitwise Verification Maximum Error:", total_final_diff, "\n")
 if(total_final_diff < 1e-6) {
@@ -647,8 +646,8 @@ total_final_diff <- max(max_diff_W, max_diff_b)
 
 cat("\n📊 Closed Multi-Epoch Performance Analysis:\n")
 cat("⏱️ CPU Loop Processing Time :", round(time_cpu, 4), "seconds\n")
-cat("⏱️ GPU Pure Streaming Time  :", round(time_gpu, 4), "seconds\n")
-cat("🚀 Absolute Streaming Speedup:", round(time_cpu / time_gpu, 2), "x faster on GPU!\n\n")
+cat("⏱️ GPU Pure OpenCL Time  :", round(time_gpu, 4), "seconds\n")
+cat("🚀 Absolute OpenCL Speedup:", round(time_cpu / time_gpu, 2), "x faster on GPU!\n\n")
 
 cat("📊 Bitwise Verification Maximum Error:", total_final_diff, "\n")
 if(total_final_diff < 1e-6) {
@@ -692,8 +691,8 @@ total_final_diff <- max(max_diff_W, max_diff_b)
 
 cat("\n📊 Closed Multi-Epoch Performance Analysis:\n")
 cat("⏱️ CPU Loop Processing Time :", round(time_cpu, 4), "seconds\n")
-cat("⏱️ GPU Pure Streaming Time  :", round(time_gpu, 4), "seconds\n")
-cat("🚀 Absolute Streaming Speedup:", round(time_cpu / time_gpu, 2), "x faster on GPU!\n\n")
+cat("⏱️ GPU Pure OpenCL Time  :", round(time_gpu, 4), "seconds\n")
+cat("🚀 Absolute OpenCL Speedup:", round(time_cpu / time_gpu, 2), "x faster on GPU!\n\n")
 
 cat("📊 Bitwise Verification Maximum Error:", total_final_diff, "\n")
 if(total_final_diff < 1e-6) {
