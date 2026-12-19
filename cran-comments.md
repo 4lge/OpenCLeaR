@@ -59,8 +59,10 @@ R-release, or R-devel):
 * `Possibly misspelled words in DESCRIPTION`: False positives for
   technical terms such as `OpenCL`.
 * `checking installed package size ... INFO`: The package includes
-  compiled static/shared backend libraries and standalone compiler tools
-  required for OpenCL hardware management.
+  compiled static/shared backend libraries, the standalone JIT compiler
+  (`ocl_compiler`), pre-built HTML/PDF vignettes (including interactive 3D
+  WebGL visualizations), and offline HTML reference documentation (`inst/doc/doxygen`)
+  for the bundled OpenCL C kernel library (`libkernel.cl`).
 * `checking pragmas in C/C++ headers`: Pragmas are inherited from
   upstream Khronos OpenCL/HPP headers to suppress cross-platform
   compiler diagnostics.
@@ -80,7 +82,10 @@ automatically adapts to the floating-point capabilities (`fp64`/`fp32`) of
 the active OpenCL device via runtime compilation and C++ templating around
 an abstract `real` type. The package also provides a library of OpenCL-C
 kernel functions mimicking base R functions (e.g., `runif`, `dnorm`,
-`qbinom`), which are verified by the included `tinytest` suite.
+`qbinom`) and zero-allocation linear algebra solvers (`wls_gls_fit`,
+`core_qr_ls_solve`), which are verified by the included `tinytest` suite
+and documented in the bundled OpenCL C API reference (`open_cl_docs()` /
+https://4lge.github.io/OpenCLeaR/).
 
 To comply with CRAN policies for headless build servers, active hardware
 tests and vignette re-generation are gracefully skipped during

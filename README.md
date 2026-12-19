@@ -1,7 +1,7 @@
 
 # 📦 OpenCLeaR: OpenCL Easy Access from R
 
-[![Documentation](https://shields.io)](https://4lge.github.io/OpenCLeaR/)
+[![Documentation](https://shields.io/badge/Documentation-pkgdown%20%2B%20Doxygen-blue)](https://4lge.github.io/OpenCLeaR/)
 
 An **R package** designed to simplify writing high-performance
 parallel algorithms in OpenCL directly from an active R interpreter
