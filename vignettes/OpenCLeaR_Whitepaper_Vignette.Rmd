@@ -19,7 +19,6 @@ vignette: >
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE)
 library(OpenCLeaR)
-has_opencl <- tryCatch(nrow(GetDeviceList()) > 0, error = function(e) FALSE)
 ```
 
 ## Abstract
@@ -460,7 +459,7 @@ the cached IIFE wrapper around `oclFunction()`, interpolates a `200 x
 200` target grid from `500` scattered stations, and cleans up
 temporary cache artifacts afterward:
 
-```{r execute_idw, eval=has_opencl}
+```{r execute_idw}
 ActivateDevice(0)
 
 idw_baseline_gpu <- (function() {
@@ -514,7 +513,7 @@ an extended cross-language comparison covering pure R, C/Fortran,
 spatial interpolation tasks, see the accompanying benchmark study at
 <https://www.stat.aau.at/alge/blogR/posts/r-code-benchmark/ >.
 
-```{r benchmark_idw, eval=has_opencl}
+```{r benchmark_idw}
 t_r <- system.time({
   dx <- outer(targets$x0, obs_x, "-")
   dy <- outer(targets$y0, obs_y, "-")

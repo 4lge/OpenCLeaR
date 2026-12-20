@@ -11,7 +11,7 @@
 
 <meta name="author" content="OpenCLeaR Developer" />
 
-<meta name="date" content="2026-12-19" />
+<meta name="date" content="2026-12-20" />
 
 <title>OpenCLeaR: Architectural Internals and Runtime JIT Compilation</title>
 
@@ -355,7 +355,7 @@ Runtime JIT Compilation</h1>
 <h3 class="subtitle">Breaking the Static Compilation Barrier in Parallel
 R Packages</h3>
 <h4 class="author">OpenCLeaR Developer</h4>
-<h4 class="date">2026-12-19</h4>
+<h4 class="date">2026-12-20</h4>
 
 </div>
 
@@ -620,174 +620,255 @@ execution stack that bridges three distinct environments:</p>
 <p>R Session (Interpreter) -&gt; Methods Signature Checking -&gt; Rcpp
 Native Host Gateway -&gt; Automated Memory Marshalling -&gt; OpenCL
 Driver JIT Engine -&gt; Physical Device (e.g. GPU Cores)</p>
-<p>TODO: Mention the inline::plugin mechanism implmented for package
-<code>inline</code> to be used here.</p>
-<p>TODO: Mention the need for delayed compilation via
-<code>inline</code> package at run time (JIT principle) to be able to
-use C** templates in combination with OpenCL-Wrappers
-<code>Memory</code> class.</p>
+<p>To instantiate C++ template classes such as
+<code>Memory&lt;real&gt;</code> and <code>Kernel</code> directly against
+the runtime-selected precision (<code>double</code> vs.
+<code>float</code>), the C++ host wrapper cannot be pre-compiled ahead
+of time during <code>R CMD INSTALL</code>. Instead,
+<code>OpenCLeaR</code> leverages the <code>inline</code> package
+(<code>inline::cxxfunction</code>) together with custom package plugins
+(<code>inlineCxxPluginDouble</code> and
+<code>inlineCxxPluginFloat</code>). At compile time, these plugins
+inject the Khronos OpenCL headers, link against the pre-built
+<code>OpenCLeaR</code> backend library, define
+<code>typedef double real;</code> or <code>typedef float real;</code>,
+and automatically wrap the user’s Rcpp snippet into an exported C++
+entry point receiving the active <code>Device*</code> pointer alongside
+the declared <code>methods::signature</code> arguments.</p>
+<p>Because compilation via <code>inline::cxxfunction</code> happens
+dynamically once a target device is activated, the exact same Rcpp
+interface file instantiates <code>Memory&lt;double&gt;</code> buffers on
+FP64-capable GPUs/CPUs and <code>Memory&lt;float&gt;</code> buffers on
+FP32-only integrated graphics without any code changes.</p>
 <div id="signature-verification-and-compilation-hoisting" class="section level3">
 <h3>2.1. Signature Verification and Compilation Hoisting</h3>
-<p>When oclFunction is instantiated, it registers the target variable
-names and datatypes via an R methods::signature block. Rather than
-recompiling the source code on every subsequent function
-invocation—which would introduce a devastating JIT latency penalty—the
-framework utilizes an Immediately Invoked Function Expression (IIFE)
-closure pattern.</p>
-<p>The underlying C++ binary pointer resides persistently within the
-lexical scope of the R function environment. If the function is called a
-second time within the same R session, the compilation phase is hoisted
-and skipped entirely, routing execution straight into the pre-compiled
-hardware registers.</p>
-<p>TODO: Explain how wrapping the oclfunction in a IIEF R function
-enables caching.</p>
-<p>TODO: Mention caching of OpenCL binaries created by the included
-<code>ocl_compiler</code>.</p>
+<p>When <code>oclFunction()</code> is called, it validates the argument
+names and R types via <code>methods::signature</code>, compiles the Rcpp
+host gateway via <code>inline::cxxfunction</code>, and builds the OpenCL
+device program through the bundled standalone compiler executable
+(<code>ocl_compiler</code> / <code>ocl_compiler.exe</code>). Rather than
+repeating this compilation on every function call—which would introduce
+substantial JIT latency—<code>OpenCLeaR</code> recommends wrapping
+<code>oclFunction()</code> inside an Immediately Invoked Function
+Expression (IIFE) closure pattern:</p>
+<ul>
+<li><strong>Session-Level Function Hoisting (IIFE):</strong> The
+compiled <code>CFunc</code> object returned by
+<code>oclFunction()</code> is stored in a private variable (e.g.,
+<code>.idw_ocl_internal</code>) inside the enclosing environment of the
+IIFE. On the first invocation, <code>.idw_ocl_internal</code> is
+<code>NULL</code> and triggers compilation; on every subsequent call
+within the same R session, compilation is skipped and execution jumps
+directly to the compiled C++ entry point.</li>
+<li><strong>Persistent Disk Binary Cache
+(<code>.cl_cache</code>):</strong> On the device side,
+<code>ocl_compiler</code> compiles the concatenated OpenCL C code
+(capability header + <code>math_lib</code> + kernel) and exports the
+resulting hardware binary (PTX, SPIR-V, or vendor ELF) to
+<code>./.cl_cache/&lt;os_arch&gt;/&lt;platform&gt;/&lt;device&gt;/&lt;kernel&gt;_&lt;precision&gt;_&lt;rng&gt;.bin</code>.
+Subsequent runs or R sessions verify file modification timestamps
+(<code>st_mtime</code>) against the kernel and math library sources and
+reload the pre-compiled binary directly via
+<code>clCreateProgramWithBinary()</code>.</li>
+</ul>
 </div>
 <div id="header-export-and-runtime-availability" class="section level3">
 <h3>2.2. Header Export and Runtime Availability</h3>
 <p>To allow the OpenCL driver to compile complex mathematical functions
 natively on the chip (such as custom matrix decomposition routines or
-probability density curves), the package exports its internal core
-library (libkernel.cl) directly to the inst/include/ directory during
-installation.</p>
+probability density curves), the package exports its C++ wrapper headers
+(<code>opencl.hpp</code>, <code>utilities.hpp</code>,
+<code>device.hpp</code>) to <code>inst/include/</code> and its OpenCL C
+math library (<code>libkernel.cl</code>) to <code>inst/kernel/</code>
+during installation.</p>
 <p>At runtime, the oclFunction fabric strings these source components
 together on the host file system. This ensures that the JIT compiler has
 immediate access to the full mathematical portfolio of the package
 without requiring a local development toolchain on the client
 machine.</p>
 </div>
-<div id="todo-describe-the-included-inline-library-of-r-like-functions" class="section level3">
-<h3>2.3. TODO: Describe the included inline library of R-like
-functions</h3>
+<div id="built-in-opencl-c-library-libkernel.cl-and-cross-package-chaining" class="section level3">
+<h3>2.3. Built-in OpenCL C Library (<code>libkernel.cl</code>) and
+Cross-Package Chaining</h3>
+<p>Because OpenCL C lacks a standard statistical math library or dynamic
+linker, <code>OpenCLeaR</code> ships a self-contained header-style
+library of <code>static inline</code> functions in
+<code>inst/kernel/libkernel.cl</code> (documented in detail via
+<code>open_cl_docs()</code>):</p>
 <ul>
-<li>Mersenne Twister</li>
-<li>[dpqr]{unif|norm|binom|chisq|…} functions useable in OpenCL C
-kernels.</li>
-<li>discuss FP32/FP64 challenges</li>
-<li>discuss alternatives: R’s mathlib via package
-<code>opencltools</code>, initial steps already done:
-<code>ImportNmathKernels()</code>, problem: relies heavily on fp64
-(double)</li>
-<li>basic linalg routines (already done:
-<code>wls_gls_fit()</code>)</li>
-<li>eigenvalues/eigenvectors (TODO)</li>
+<li><strong>Parallel Pseudo-Random Number Generators:</strong>
+Thread-local RNG streams abstracted behind <code>INIT_RNG(seed)</code>
+and <code>RNG_ARGS</code>, supporting both a high-period Mersenne
+Twister (<code>MT19937</code>, default) and a compact 16-byte
+<code>Xorshift128</code> generator
+(<code>RNGkind = &quot;Xorshift128&quot;</code>) for register-constrained
+architectures such as Apple Silicon GPUs.</li>
+<li><strong>R-Compatible <code>[dpqr]</code> Distribution
+Functions:</strong> Density, CDF, quantile, and random variate
+generators across 18 distributions (<code>unif</code>,
+<code>norm</code>, <code>mvnorm</code>, <code>lnorm</code>,
+<code>gamma</code>, <code>invgamma</code>, <code>beta</code>,
+<code>chisq</code>, <code>t</code>, <code>f</code>,
+<code>weibull</code>, <code>cauchy</code>, <code>logis</code>,
+<code>binom</code>, <code>nbinom</code>, <code>pois</code>,
+<code>geom</code>, <code>hyper</code>) mirroring R’s parameterizations
+and edge cases.</li>
+<li><strong>FP32/FP64 Portability vs. Standalone
+<code>Rmath</code>:</strong> An earlier prototype
+(<code>ImportNmathKernels()</code>, inspired by
+<code>opencltools</code>) attempted to transpile R’s C
+<code>nmath</code> sources directly to OpenCL C. However, R’s
+<code>nmath</code> relies heavily on 64-bit <code>double</code>
+constants, static lookup tables, and recursive/deep call chains that
+fail or stall on FP32-only GPUs and Metal/SPIR-V backends. Writing
+native <code>static inline</code> routines around the abstract
+<code>real</code> type and explicit <code>(real)1.0f</code> literals
+ensures warning-free compilation and numerical parity across both FP64
+and FP32 hardware, verified continuously by the package’s
+<code>tinytest</code> suite against base R.</li>
+<li><strong>Linear Algebra Solvers &amp; Multi-Library
+Chaining:</strong> Includes zero-allocation QR decomposition
+(<code>core_qr_ls_solve()</code>) and Cholesky-based Generalized Least
+Squares (<code>wls_gls_fit()</code>) for on-chip regression and Kriging
+(with symmetric eigensolvers planned for future releases). Users and
+downstream R packages can extend and chain multiple libraries in order
+via <code>math_lib</code>, e.g.,
+<code>math_lib = c(&quot;libkernel.cl&quot;, &quot;./mylib.cl&quot;, &quot;otherpkg::extra.cl&quot;)</code>.</li>
 </ul>
-<p>TODO:Mention the testsuite to justify use of our own library
-functions…</p>
 <hr />
 </div>
 </div>
-<div id="host-device-memory-marshalling-via-memory-templates" class="section level2">
-<h2>3. Host-Device Memory Marshalling via Memory<T> templates</h2>
-<p>Transferring dense statistical matrices between the volatile host RAM
-and the high-speed global graphics memory (VRAM) is historically
-error-prone and fraught with alignment penalties. OpenCLeaR abstracts
-this process entirely through an automated C++ template layer named
-Memory<T>.</p>
-<p>TODO: Mention the abstract <code>real</code> data type which is used
-to adapt to <code>float</code> or <code>double</code> automatically.</p>
+<div id="host-device-memory-marshalling-via-memoryt-templates" class="section level2">
+<h2>3. Host-Device Memory Marshalling via <code>Memory&lt;T&gt;</code>
+Templates</h2>
+<p>Moving large numeric matrices between host RAM and device VRAM
+requires careful alignment and buffer management. <code>OpenCLeaR</code>
+encapsulates this logic inside the C++ <code>Memory&lt;T&gt;</code>
+template class.</p>
+<p>Parameterizing buffers as <code>Memory&lt;real&gt;</code> aligns the
+host-device memory layout with the precision mode chosen at runtime: *
+On FP64-capable hardware, <code>real</code> resolves to 64-bit
+<code>double</code>. * On FP32-only devices (or when
+<code>force_float = TRUE</code>), <code>real</code> resolves to 32-bit
+<code>float</code>, cutting PCIe bandwidth and VRAM usage in half.</p>
 <div id="zero-copy-fused-buffer-optimization" class="section level3">
 <h3>3.1. Zero-Copy Fused Buffer Optimization</h3>
-<p>On hardware architectures that feature unified host-device memory
-layouts (such as modern CPUs or integrated graphics processors sharing
-system RAM), allocating separate buffers introduces needless copy
-duplication overhead.</p>
-<p>The Memory<T> subsystem automatically evaluates the hardware topology
-profile of the active device. If a shared-memory layout is detected, it
-flags the memory assignment using the CL_MEM_USE_HOST_PTR attribute.
-This fuses the R numerical vector pointer directly with the hardware
-thread context, achieving a true Zero-Copy pipeline that eliminates I/O
-latency entirely. FIXME: double check?</p>
+<p>On CPUs and integrated GPUs that share physical system RAM
+(<code>device.info.uses_ram == true</code>), separate host and device
+allocations waste memory bandwidth. When
+<code>allow_zero_copy = TRUE</code> and the host pointer satisfies
+4096-byte page alignment with 64-byte capacity multiples,
+<code>Memory&lt;T&gt;</code> allocates the OpenCL buffer with
+<code>CL_MEM_USE_HOST_PTR</code>. In that regime,
+<code>write_to_device()</code> and <code>read_from_device()</code> act
+as zero-cost no-ops because host and device access the identical
+physical RAM addresses.</p>
 </div>
 <div id="private-register-array-caps-for-linear-algebra" class="section level3">
 <h3>3.2. Private Register Array Caps for Linear Algebra</h3>
-<p>When moving from elementary calculations to intense, pixel-level
-matrix solvers (such as solving localized Kriging systems via
-Generalized Least Squares), the thread arrays must allocate fast storage
-on the chip.</p>
-<p>Because GPGPU register configurations must be strictly determined at
-compile time, OpenCLeaR marries dynamic spatial distance thresholds
-(e.g., searching within a localized geographic radius) with a static
-register array allocation cap (e.g. #define MAX_NEIGHBORS). This dual
-setup prevents Register Spilling into slow VRAM blocks and allows the
-hardware to execute heavy matrix operations natively within the local
-processor cores.</p>
+<p>Pixel-level solvers such as local Ordinary Kriging require small
+per-thread matrices stored in fast on-chip registers rather than global
+VRAM. Because OpenCL C requires static array bounds at compile time,
+<code>OpenCLeaR</code> pairs a dynamic search radius with a fixed upper
+neighbor cap (such as <code>#define MAX_NEIGHBORS 100</code>), avoiding
+register spilling onto slow global memory.</p>
 <hr />
 </div>
-</div>
-<div id="opencl-kernel-libraries" class="section level2">
-<h2>4. OpenCL kernel libraries</h2>
-<p>TODO: introduce the default library providing R like ditriubution
-functions: + dunif/punif/qunif/runif, … <em>norm, </em>mvnorm, … + gls
-solvers + machanism to use kernel libraries across different (OpenCLeaR
-dependent) libaries</p>
 </div>
 <div id="minimal-validation-baseline-dynamic-idw" class="section level2">
-<h2>5. Minimal Validation Baseline: Dynamic IDW</h2>
-<p>To demonstrate the structural purity of the concept, we establish a
-minimal validation baseline using the Inverse Distance Weighting (IDW)
-kernel introduced above.</p>
+<h2>4. Minimal Validation Baseline: Dynamic IDW</h2>
+<p>We validate the complete runtime compilation pipeline using the
+Inverse Distance Weighting (IDW) kernel (<code>idw_kernel.cl</code>) and
+Rcpp wrapper (<code>idw_rcpp.cpp</code>) bundled in
+<code>inst/kernel/</code> and <code>inst/interface/</code>.</p>
 <div id="executing-the-example" class="section level3">
-<h3>5.1. Executing the Example</h3>
-<p>Through the abstraction layers provided by OpenCLeaR, launching this
-asynchronous GPGPU engine inside an R session is reduced to an
-intuitive, high-level interface call:</p>
-<pre class="r"><code># Minimal structural verification configuration
-grid_dimension &lt;- 50L
-total_pixels   &lt;- grid_dimension * grid_dimension
+<h3>4.1. Executing the Example</h3>
+<p>The R chunk below activates the first available OpenCL device, builds
+the cached IIFE wrapper around <code>oclFunction()</code>, interpolates
+a <code>200 x 200</code> target grid from <code>500</code> scattered
+stations, and cleans up temporary cache artifacts afterward:</p>
+<pre class="r"><code>ActivateDevice(0)</code></pre>
+<pre><code>## [1] TRUE</code></pre>
+<pre class="r"><code>idw_baseline_gpu &lt;- (function() {
+  .idw_ptr &lt;- NULL
+  function(x0, y0, x, y, z, p = 2.0, ...) {
+    if (is.null(.idw_ptr)) {
+      .idw_ptr &lt;&lt;- OpenCLeaR::oclFunction(
+        signature = methods::signature(
+          r_x0 = &quot;numeric&quot;, r_y0 = &quot;numeric&quot;,
+          r_x = &quot;numeric&quot;, r_y = &quot;numeric&quot;, r_z = &quot;numeric&quot;,
+          p = &quot;numeric&quot;
+        ),
+        kernel_file = &quot;idw_kernel.cl&quot;,
+        interface_file = &quot;idw_rcpp.cpp&quot;,
+        ...
+      )
+    }
+    .idw_ptr(x0, y0, x, y, z, p)
+  }
+})()
 
 set.seed(777)
-n_stations     &lt;- 100L
+grid_n &lt;- 200L
+n_obs &lt;- 500L
+obs_x &lt;- runif(n_obs, 0, 1000)
+obs_y &lt;- runif(n_obs, 0, 1000)
+obs_z &lt;- sin(obs_x / 200) * cos(obs_y / 200)
 
-# Simulate synthetic telemetry metrics
-station_x &lt;- runif(n_stations, min = 0, max = 1000)
-station_y &lt;- runif(n_stations, min = 0, max = 1000)
-station_z &lt;- sin(station_x / 200) * cos(station_y / 200)
+ax &lt;- seq(0, 1000, length.out = grid_n)
+targets &lt;- expand.grid(x0 = ax, y0 = ax)
 
-# Register and compile the kernel file dynamically via oclFunction
-# (Actual compilation logic is masked cleanly behind the closure object)
-cat(&quot;Instantiating oclFunction JIT Pipeline over IDW Baseline...\n&quot;)</code></pre>
-<pre><code>## Instantiating oclFunction JIT Pipeline over IDW Baseline...</code></pre>
-<pre class="r"><code>### TODO: Fill in calls ...
-
-
-# Note: In an active session, this object bridges directly to your 
-# local &#39;idw_baseline.cl&#39; source string.
-print(&quot;Framework initialized. Ready for dense matrix calculations.&quot;)</code></pre>
-<pre><code>## [1] &quot;Framework initialized. Ready for dense matrix calculations.&quot;</code></pre>
+# Warm-up compilation pass
+invisible(idw_baseline_gpu(targets$x0[1:10], targets$y0[1:10], obs_x, obs_y, obs_z, p = 2.0))</code></pre>
+<pre><code>##  [OpenCLeaR Runtime] hardware change, RNGkind change or float/double mode change detected! recompile ...
+## 🔄 [CRITICAL-DEBUG] /home/alge/R/x86_64-pc-linux-gnu-library/4.6/OpenCLeaR/bin/ocl_compiler -k /home/alge/R/x86_64-pc-linux-gnu-library/4.6/OpenCLeaR/kernel -i /home/alge/R/x86_64-pc-linux-gnu-library/4.6/OpenCLeaR/kernel/idw_kernel.cl -c ./.cl_cache -p 0 -d 0 -l /home/alge/R/x86_64-pc-linux-gnu-library/4.6/OpenCLeaR/kernel/libkernel.cl</code></pre>
+<pre class="r"><code># Timed full-grid GPU evaluation (40,000 targets x 500 stations = 20,000,000 pairs)
+t_gpu &lt;- system.time({
+  z_gpu &lt;- idw_baseline_gpu(targets$x0, targets$y0, obs_x, obs_y, obs_z, p = 2.0)
+})[[&quot;elapsed&quot;]]
+cat(sprintf(&quot;OpenCLeaR IDW elapsed time: %.4f s\n&quot;, t_gpu))</code></pre>
+<pre><code>## OpenCLeaR IDW elapsed time: 0.0230 s</code></pre>
 <hr />
 </div>
 </div>
-<div id="todo-benchmark-section" class="section level2">
-<h2>6. TODO: Benchmark Section</h2>
-<p>benchmark</p>
-<ul>
-<li>R</li>
-<li>C/Fortran</li>
-<li>Rcpp (RcppParallel)</li>
-<li>pure CUDA</li>
-<li>low level OpenCL</li>
-<li>OpenCLeaR</li>
-</ul>
-<p>TBD, see <a href="https://www.stat.aau.at/alge/blogR/posts/r-code-benchmark/" class="uri">https://www.stat.aau.at/alge/blogR/posts/r-code-benchmark/</a></p>
+<div id="benchmark-comparison-across-backends" class="section level2">
+<h2>5. Benchmark Comparison Across Backends</h2>
+<p>To quantify the impact of runtime GPGPU offloading, we compare
+<code>OpenCLeaR</code> on the exact same IDW workload against a
+vectorized base R reference implementation (<code>outer()</code> matrix
+distance evaluation). For an extended cross-language comparison covering
+pure R, C/Fortran, <code>Rcpp</code> / <code>RcppParallel</code>, native
+CUDA, and raw OpenCL on identical spatial interpolation tasks, see the
+accompanying benchmark study at &lt;<a href="https://www.stat.aau.at/alge/blogR/posts/r-code-benchmark/" class="uri">https://www.stat.aau.at/alge/blogR/posts/r-code-benchmark/</a>
+&gt;.</p>
+<pre class="r"><code>t_r &lt;- system.time({
+  dx &lt;- outer(targets$x0, obs_x, &quot;-&quot;)
+  dy &lt;- outer(targets$y0, obs_y, &quot;-&quot;)
+  w &lt;- 1.0 / (dx^2 + dy^2)
+  w[is.infinite(w)] &lt;- 1e16
+  z_r &lt;- as.vector((w %*% obs_z) / rowSums(w))
+})[[&quot;elapsed&quot;]]
+
+cat(sprintf(&quot;Base R vectorized time: %.4f s | Speedup: %.2fx | Max abs diff: %.2e\n&quot;,
+            t_r, t_r / t_gpu, max(abs(z_gpu - z_r))))</code></pre>
+<pre><code>## Base R vectorized time: 0.8590 s | Speedup: 37.35x | Max abs diff: 2.78e-15</code></pre>
+<pre class="r"><code>CleanCLCache()</code></pre>
 <hr />
 </div>
 <div id="conclusion-future-outlook" class="section level2">
-<h2>7. Conclusion &amp; Future Outlook</h2>
-<p>The architectural paradigm deployed by OpenCLeaR proves that runtime
-JIT compilation is highly viable for statistical computing inside R
-packages. By abstracting the OpenCL host-device driver pipeline behind
-clean lexical closures and automated memory buffers, the framework
-achieves massive GPGPU acceleration factors while retaining a
-lightweight, user-friendly R syntax interface.</p>
-<p>Future extensions of the framework will transition from 1D and 2D
-matrix grids into complex 3D Voxel execution spaces. By integrating
-multi-dimensional stencil masks directly into the hardware threads,
-OpenCLeaR will provide the core infrastructure necessary to model fluid
-dynamics, solid diffusion profiles, and advanced air pollutant dispersal
-over complex digital elevation models (DEM) entirely in parallel space.
-FIXME: 2D already done</p>
+<h2>6. Conclusion &amp; Future Outlook</h2>
+<p>Runtime JIT compilation removes the static AOT bottleneck in
+statistical R packages without exposing end users to low-level OpenCL C
+boilerplate. Combining <code>inline</code> host compilation, persistent
+<code>.cl_cache</code> device binaries, and the <code>real</code>
+precision abstraction delivers portable performance across discrete
+GPUs, integrated graphics, and multi-core CPUs.</p>
+<p>While earlier milestones focused on 1D element-wise pipelines, the
+framework now spans 1D combinatorial variography, 2D Ordinary Kriging,
+and 3D voxel advection-diffusion solvers over digital elevation models.
+Future work will focus on multi-device scheduling across heterogeneous
+OpenCL contexts and expanding <code>libkernel.cl</code> with on-device
+eigenvalue solvers.</p>
 </div>
 
 

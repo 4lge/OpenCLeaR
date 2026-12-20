@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['mt_5frand_0',['mt_rand',['../libkernel_8cl.html#a3d055228da8788fdba29c8c2844ce376',1,'libkernel.cl']]]
+  ['finish_5fqueue_0',['finish_queue',['../classDevice.html#af7c21b6ff2d700d2ba15c5e8e874a7e0',1,'Device::finish_queue()'],['../classMemory.html#ad8d6bcf8f640a78523107283a4a03c2d',1,'Memory::finish_queue()']]]
 ];

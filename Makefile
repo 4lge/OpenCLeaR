@@ -82,6 +82,18 @@ inst/doc/%.html: vignettes/%.Rmd
 	echo "%\\VignetteEngine{knitr::rmarkdown}" >> inst/doc/$*.html.asis; \
 	echo "%\\VignetteEncoding{UTF-8}" >> inst/doc/$*.html.asis
 
+# Convenient short names for individual pdf vignettes
+vignette-intro-pdf: inst/doc/OpenCLeaR_Introduction_Vignette.pdf
+vignette-mcmc-pdf: inst/doc/OpenCLeaR_MCMC_Vignette.pdf
+vignette-geostat-pdf: inst/doc/OpenCLeaR_Geostatistics_Vignette.pdf
+vignette-diffusion-pdf: inst/doc/OpenCLeaR_Diffusion_Vignette.pdf
+vignette-white-pdf: inst/doc/OpenCLeaR_Whitepaper_Vignette.pdf
+
+inst/doc/%.pdf: vignettes/%.Rmd
+	mkdir -p inst/doc
+	@echo "Processing pdf vignette: $*..."
+	Rscript -e "rmarkdown::render('$<', output_format='pdf_document', output_dir='inst/doc')"
+
 vignettes-pdf:
 	mkdir -p /tmp/openclear-pdfs
 	for f in vignettes/*.Rmd; do \
