@@ -11,6 +11,7 @@
  *   `wls_gls_fit`, `ls_poly_fit`, `rmvnorm`).
  * - **C++ Host Wrapper:** See the **Classes** tab (`Device`, `Memory`, `Kernel`)
  *   for the host-side OpenCL execution layer.
+  * @note User-facing macro: call rnorm() instead (automatically injects `RNG_ARGS`).
  */
 
 /**
@@ -476,6 +477,7 @@ static inline real rnorm_internal(__private real mu, __private real sigma,
     return mu + sigma * sqrt((real)-2.0f * log(u1)) *
            sin((real)2.0f * (real)M_PI * u2); 
 }
+/** @brief User-facing RNG macro for rnorm() (recommended). @details Wraps rnorm_internal() and automatically injects `RNG_ARGS`. @see rnorm_internal() */
 #define rnorm(mu, sigma) rnorm_internal((mu), (sigma), RNG_ARGS)
 
 
@@ -490,6 +492,7 @@ static inline real rnorm_internal(__private real mu, __private real sigma,
  * @param min Lower bound a.
  * @param max Upper bound b (must satisfy min < max).
  * @return 1 / (b - a) if a <= x <= b, otherwise 0.0.
+  * @note User-facing macro: call runif() instead (automatically injects `RNG_ARGS`).
  */
 static inline real dunif(real x, real min, real max) {
   if (x < min || x > max || min >= max) return (real)0.0f;
@@ -536,6 +539,7 @@ static inline real runif_internal(real min, real max, RNG_PROTOTYPE) {
   // rand_01 liefert eine Zahl in [0,1)
   return min + rand_01(RNG_01_ARGS) * (max - min);
 }
+/** @brief User-facing RNG macro for runif() (recommended). @details Wraps runif_internal() and automatically injects `RNG_ARGS`. @see runif_internal() */
 #define runif(min, max) runif_internal((min), (max), RNG_ARGS)
 
 
@@ -552,6 +556,7 @@ static inline real runif_internal(real min, real max, RNG_PROTOTYPE) {
  * @param x      Non-negative integer quantile k.
  * @param lambda Mean and variance parameter (@f$ \lambda @f$, non-negative).
  * @return Probability mass P(X = x), or 0.0 for non-integer or negative x.
+  * @note User-facing macro: call rexp() instead (automatically injects `RNG_ARGS`).
  */
 static inline real dpois(real x, real lambda) {
   if (lambda < (real)0.0f || x < (real)0.0f) return (real)0.0f;
@@ -647,6 +652,7 @@ static inline int rpois_internal(real lambda, RNG_PROTOTYPE) {
 }
 
 // The macro hides the MT variables again
+/** @brief User-facing RNG macro for rpois() (recommended). @details Wraps rpois_internal() and automatically injects `RNG_ARGS`. @see rpois_internal() */
 #define rpois(lambda) rpois_internal((lambda), RNG_ARGS)
 
 // =========================================================================
@@ -753,6 +759,7 @@ static inline int rbinom_internal(int n, real p, RNG_PROTOTYPE) {
   return successes;
 }
 
+/** @brief User-facing RNG macro for rbinom() (recommended). @details Wraps rbinom_internal() and automatically injects `RNG_ARGS`. @see rbinom_internal() */
 #define rbinom(size, prob) rbinom_internal((size), (prob), RNG_ARGS)
 
 // =========================================================================
@@ -815,6 +822,7 @@ static inline real rexp_internal(real rate, RNG_PROTOTYPE) {
   return -log((real)1.0f - u) / rate;
 }
 
+/** @brief User-facing RNG macro for rexp() (recommended). @details Wraps rexp_internal() and automatically injects `RNG_ARGS`. @see rexp_internal() */
 #define rexp(rate) rexp_internal((rate), RNG_ARGS)
 
 // =========================================================================
@@ -830,6 +838,7 @@ static inline real rexp_internal(real rate, RNG_PROTOTYPE) {
  * @param x    Non-negative integer number of failures k.
  * @param prob Probability of success on each trial in (0, 1].
  * @return Probability mass P(X = x), or 0.0 for invalid or non-integer arguments.
+  * @note User-facing macro: call rgamma() instead (automatically injects `RNG_ARGS`).
  */
 static inline real dgeom(real x, real prob) {
   if (prob <= (real)0.0f || prob > (real)1.0f || x < (real)0.0f) return (real)0.0f;
@@ -913,6 +922,7 @@ static inline int rgeom_internal(real prob, RNG_PROTOTYPE) {
 }
 
 // 🎯 The macro hides the MT variables for the kernel call
+/** @brief User-facing RNG macro for rgeom() (recommended). @details Wraps rgeom_internal() and automatically injects `RNG_ARGS`. @see rgeom_internal() */
 #define rgeom(prob) rgeom_internal((prob), RNG_ARGS)
 
 
@@ -1017,6 +1027,7 @@ static inline int rnbinom_internal(int size, real prob, RNG_PROTOTYPE) {
   return k;
 }
 
+/** @brief User-facing RNG macro for rnbinom() (recommended). @details Wraps rnbinom_internal() and automatically injects `RNG_ARGS`. @see rnbinom_internal() */
 #define rnbinom(size, prob) rnbinom_internal((size), (prob), RNG_ARGS)
 
 // =========================================================================
@@ -1127,6 +1138,7 @@ static inline int rhyper_internal(int m, int n, int k, RNG_PROTOTYPE) {
   return successes;
 }
 
+/** @brief User-facing RNG macro for rhyper() (recommended). @details Wraps rhyper_internal() and automatically injects `RNG_ARGS`. @see rhyper_internal() */
 #define rhyper(m, n, k) rhyper_internal((m), (n), (k), RNG_ARGS)
 
 // =========================================================================
@@ -1291,6 +1303,7 @@ static inline real rgamma_internal(real shape, real rate, RNG_PROTOTYPE) {
   }
 }
 
+/** @brief User-facing RNG macro for rgamma() (recommended). @details Wraps rgamma_internal() and automatically injects `RNG_ARGS`. @see rgamma_internal() */
 #define rgamma(shape, rate) rgamma_internal((shape), (rate), RNG_ARGS)
 
 // =========================================================================
@@ -1306,6 +1319,7 @@ static inline real rgamma_internal(real shape, real rate, RNG_PROTOTYPE) {
  * @param shape Shape parameter k (strictly positive).
  * @param scale Scale parameter @f$ \lambda @f$ (strictly positive).
  * @return Density value f(x; k, @f$ \lambda @f$).
+  * @note User-facing macro: call rweibull() instead (automatically injects `RNG_ARGS`).
  */
 static inline real dweibull(real x, real shape, real scale) {
   if (shape <= (real)0.0f || scale <= (real)0.0f || x < (real)0.0f) return (real)0.0f;
@@ -1372,6 +1386,7 @@ static inline real rweibull_internal(real shape, real scale, RNG_PROTOTYPE) {
 }
 
 // The macro hides the MT variables for the kernel call
+/** @brief User-facing RNG macro for rweibull() (recommended). @details Wraps rweibull_internal() and automatically injects `RNG_ARGS`. @see rweibull_internal() */
 #define rweibull(shape, scale) rweibull_internal((shape), (scale), RNG_ARGS)
 
 // =========================================================================
@@ -1386,6 +1401,7 @@ static inline real rweibull_internal(real shape, real scale, RNG_PROTOTYPE) {
  * @param x  Quantile at which to evaluate the density (non-negative).
  * @param df Degrees of freedom @f$ \nu @f$ (positive integer).
  * @return Density value f(x; @f$ \nu @f$).
+  * @note User-facing macro: call rchisq() instead (automatically injects `RNG_ARGS`).
  */
 static inline real dchisq(real x, int df) {
   if (df <= 0) return (real)0.0f;
@@ -1435,6 +1451,7 @@ static inline real rchisq_internal(int df, RNG_PROTOTYPE) {
   return rgamma_internal(df * (real)0.5f, (real)0.5f, RNG_01_ARGS);
 }
 
+/** @brief User-facing RNG macro for rchisq() (recommended). @details Wraps rchisq_internal() and automatically injects `RNG_ARGS`. @see rchisq_internal() */
 #define rchisq(df) rchisq_internal((df), RNG_ARGS)
 
 
@@ -1453,6 +1470,7 @@ static inline real rchisq_internal(int df, RNG_PROTOTYPE) {
  * @param shape Shape parameter @f$ \alpha @f$ (strictly positive).
  * @param rate  Rate/scale parameter @f$ \beta @f$ (strictly positive, where X = 1/Y, Y ~ Gamma(@f$ \alpha @f$, @f$ \beta @f$)).
  * @return Density value f(x; @f$ \alpha @f$, @f$ \beta @f$).
+  * @note User-facing macro: call rinvgamma() instead (automatically injects `RNG_ARGS`).
  */
 
 static inline real dinvgamma(const real x, const real shape, const real rate) {
@@ -1511,6 +1529,7 @@ static inline real rinvgamma_internal(const real shape, const real rate, RNG_PRO
   if (g <= (real)0.0f) return (real)1e10f; // Schutzwall vor Division durch 0
   return (real)1.0f / g;
 }
+/** @brief User-facing RNG macro for rinvgamma() (recommended). @details Wraps rinvgamma_internal() and automatically injects `RNG_ARGS`. @see rinvgamma_internal() */
 #define rinvgamma(shape, rate) rinvgamma_internal((shape), (rate), RNG_ARGS)
 
 // ==============================================================================
@@ -1533,6 +1552,7 @@ static inline real rinvgamma_internal(const real shape, const real rate, RNG_PRO
  *     using continued fractions". Applied Optics, 15(3), 668-671.
  *   - Press, W. H., Teukolsky, S. A., Vetterling, W. T., & Flannery, B. P. (2007).
  *     Numerical Recipes: The Art of Scientific Computing (3rd ed.), Section 6.4 ("betacf").
+  * @note User-facing macro: call rbeta() instead (automatically injects `RNG_ARGS`).
  */
 static inline real core_incomplete_beta(real x, real a, real b) {
   if (x <= (real)0.0f) return (real)0.0f;
@@ -1735,6 +1755,7 @@ static inline real rbeta_internal(real shape1, real shape2, RNG_PROTOTYPE) {
   if (y1 + y2 == (real)0.0f) return (real)0.0f;
   return y1 / (y1 + y2);
 }
+/** @brief User-facing RNG macro for rbeta() (recommended). @details Wraps rbeta_internal() and automatically injects `RNG_ARGS`. @see rbeta_internal() */
 #define rbeta(shape1, shape2) rbeta_internal((shape1), (shape2), RNG_ARGS)
 
 // =========================================================================
@@ -1750,6 +1771,7 @@ static inline real rbeta_internal(real shape1, real shape2, RNG_PROTOTYPE) {
  * @param x  Quantile at which to evaluate the density.
  * @param df Degrees of freedom @f$ \nu @f$ > 0.
  * @return Density value f(x; @f$ \nu @f$).
+  * @note User-facing macro: call rt() instead (automatically injects `RNG_ARGS`).
  */
 static inline real dt(real x, int df) {
   if (df <= 0) return (real)0.0f;
@@ -1831,6 +1853,7 @@ static inline real rt_internal(int df, RNG_PROTOTYPE) {
   
   return z / sqrt(v / (real)df);
 }
+/** @brief User-facing RNG macro for rt() (recommended). @details Wraps rt_internal() and automatically injects `RNG_ARGS`. @see rt_internal() */
 #define rt(df) rt_internal((df), RNG_ARGS)
 
 
@@ -1848,6 +1871,7 @@ static inline real rt_internal(int df, RNG_PROTOTYPE) {
  * @param df1 Numerator degrees of freedom d_1 (positive integer).
  * @param df2 Denominator degrees of freedom d_2 (positive integer).
  * @return Density value f(x; d_1, d_2).
+  * @note User-facing macro: call rf() instead (automatically injects `RNG_ARGS`).
  */
 static inline real df(real x, int df1, int df2) {
   if (df1 <= 0 || df2 <= 0 || x < (real)0.0f) return (real)0.0f;
@@ -1936,6 +1960,7 @@ static inline real rf_internal(int df1, int df2, RNG_PROTOTYPE) {
   if (v2 == (real)0.0f) return (real)INFINITY;
   return (v1 / (real)df1) / (v2 / (real)df2);
 }
+/** @brief User-facing RNG macro for rf() (recommended). @details Wraps rf_internal() and automatically injects `RNG_ARGS`. @see rf_internal() */
 #define rf(df1, df2) rf_internal((df1), (df2), RNG_ARGS)
 
 
@@ -1952,6 +1977,7 @@ static inline real rf_internal(int df1, int df2, RNG_PROTOTYPE) {
  * @param meanlog Mean of the distribution on the log scale (@f$ \mu @f$).
  * @param sdlog   Standard deviation on the log scale (@f$ \sigma @f$, positive).
  * @return Density value f(x; @f$ \mu @f$, @f$ \sigma @f$).
+  * @note User-facing macro: call rlnorm() instead (automatically injects `RNG_ARGS`).
  */
 static inline real dlnorm(real x, real meanlog, real sdlog) {
   if (sdlog <= (real)0.0f || x <= (real)0.0f) return (real)0.0f;
@@ -2016,6 +2042,7 @@ static inline real rlnorm_internal(real meanlog, real sdlog, RNG_PROTOTYPE) {
   return exp(y);
 }
 
+/** @brief User-facing RNG macro for rlnorm() (recommended). @details Wraps rlnorm_internal() and automatically injects `RNG_ARGS`. @see rlnorm_internal() */
 #define rlnorm(meanlog, sdlog) rlnorm_internal((meanlog), (sdlog), RNG_ARGS)
 
 // =========================================================================
@@ -2031,6 +2058,7 @@ static inline real rlnorm_internal(real meanlog, real sdlog, RNG_PROTOTYPE) {
  * @param location Location parameter x_0.
  * @param scale    Scale parameter @f$ \gamma @f$ (strictly positive).
  * @return Density value f(x; x_0, @f$ \gamma @f$).
+  * @note User-facing macro: call rcauchy() instead (automatically injects `RNG_ARGS`).
  */
 static inline real dcauchy(real x, real location, real scale) {
   if (scale <= (real)0.0f) return (real)0.0f;
@@ -2090,6 +2118,7 @@ static inline real rcauchy_internal(real location, real scale, RNG_PROTOTYPE) {
   return location + scale * tan((real)M_PI * (u - (real)0.5f));
 }
 
+/** @brief User-facing RNG macro for rcauchy() (recommended). @details Wraps rcauchy_internal() and automatically injects `RNG_ARGS`. @see rcauchy_internal() */
 #define rcauchy(location, scale) rcauchy_internal((location), (scale), RNG_ARGS)
 
 // =========================================================================
@@ -2106,6 +2135,7 @@ static inline real rcauchy_internal(real location, real scale, RNG_PROTOTYPE) {
  * @param location Location parameter @f$ \mu @f$.
  * @param scale    Scale parameter s (strictly positive).
  * @return Density value f(x; @f$ \mu @f$, s).
+  * @note User-facing macro: call rlogis() instead (automatically injects `RNG_ARGS`).
  */
 static inline real dlogis(real x, real location, real scale) {
   if (scale <= (real)0.0f) return (real)0.0f;
@@ -2171,6 +2201,7 @@ static inline real rlogis_internal(real location, real scale, RNG_PROTOTYPE) {
 }
 
 // The macro hides the MT variables for the kernel call
+/** @brief User-facing RNG macro for rlogis() (recommended). @details Wraps rlogis_internal() and automatically injects `RNG_ARGS`. @see rlogis_internal() */
 #define rlogis(location, scale) rlogis_internal((location), (scale), RNG_ARGS)
 
 // =========================================================================
