@@ -41,3 +41,4 @@
 ^vignettes/.*$
 ^Doxyfile$
 ^_pkgdown\.yml$
+^.*\.diff$
