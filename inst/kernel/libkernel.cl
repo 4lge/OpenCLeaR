@@ -463,6 +463,8 @@ static inline real qnorm(real p, real mu, real sigma) {
  * @par References:
  *   - Box, G. E. P., & Muller, M. E. (1958). "A Note on the Generation of Random Normal
  *     Deviates". The Annals of Mathematical Statistics, 29(2), 610-611.
+  * @note User-facing macro: call rnorm() instead (automatically injects `RNG_ARGS`).
+ * @see rnorm()
  */
 static inline real rnorm_internal(__private real mu, __private real sigma,
                                   RNG_PROTOTYPE) {
@@ -533,6 +535,8 @@ static inline real qunif(real p, real min, real max) {
  * @param max           Upper bound b (must satisfy min < max).
  * @param RNG_PROTOTYPE Generator state arguments injected by macro.
  * @return Pseudo-random draw from U(a, b), or NAN if min >= max.
+  * @note User-facing macro: call runif() instead (automatically injects `RNG_ARGS`).
+ * @see runif()
  */
 static inline real runif_internal(real min, real max, RNG_PROTOTYPE) {
   if (min >= max) return (real)NAN;
@@ -634,6 +638,8 @@ static inline int qpois(real p, real lambda) {
  * @par References:
  *   - Knuth, D. E. (1997). The Art of Computer Programming, Volume 2: Seminumerical
  *     Algorithms (3rd ed.). Addison-Wesley, Section 3.4.1, Algorithm Q.
+  * @note User-facing macro: call rpois() instead (automatically injects `RNG_ARGS`).
+ * @see rpois()
  */
 static inline int rpois_internal(real lambda, RNG_PROTOTYPE) {
   if (lambda < (real)0.0f) return (real)NAN;
@@ -744,6 +750,8 @@ static inline int qbinom(real prob, int n, real p) {
  * @par References:
  *   - Devroye, L. (1986). Non-Uniform Random Variate Generation. Springer-Verlag,
  *     Chapter 10, Section 4 (Waiting Time / Bernoulli Sum Method).
+  * @note User-facing macro: call rbinom() instead (automatically injects `RNG_ARGS`).
+ * @see rbinom()
  */
 static inline int rbinom_internal(int n, real p, RNG_PROTOTYPE) {
   if (p < (real)0.0f || p > (real)1.0f || n < 0) return (real)NAN;
@@ -814,6 +822,8 @@ static inline real qexp(real p, real rate) {
  * @par References:
  *   - Devroye, L. (1986). Non-Uniform Random Variate Generation. Springer-Verlag,
  *     Chapter 2, Section 2 (Inversion Method).
+  * @note User-facing macro: call rexp() instead (automatically injects `RNG_ARGS`).
+ * @see rexp()
  */
 static inline real rexp_internal(real rate, RNG_PROTOTYPE) {
   if (rate <= (real)0.0f) return (real)NAN;
@@ -911,6 +921,8 @@ static inline int qgeom(real p, real prob) {
  * @par References:
  *   - Devroye, L. (1986). Non-Uniform Random Variate Generation. Springer-Verlag,
  *     Chapter 10, Section 2.1 (Geometric Variates by Truncation of Exponential).
+  * @note User-facing macro: call rgeom() instead (automatically injects `RNG_ARGS`).
+ * @see rgeom()
  */
 static inline int rgeom_internal(real prob, RNG_PROTOTYPE) {
   if (prob <= (real)0.0f || prob > (real)1.0f) return (real)NAN;
@@ -1012,6 +1024,8 @@ static inline int qnbinom(real p, int size, real prob) {
  * @par References:
  *   - Devroye, L. (1986). Non-Uniform Random Variate Generation. Springer-Verlag,
  *     Chapter 3, Section 2 (Sequential Inversion for Discrete Distributions).
+  * @note User-facing macro: call rnbinom() instead (automatically injects `RNG_ARGS`).
+ * @see rnbinom()
  */
 static inline int rnbinom_internal(int size, real prob, RNG_PROTOTYPE) {
   if (prob <= (real)0.0f || prob > (real)1.0f || size <= 0) return (real)NAN;
@@ -1122,6 +1136,8 @@ static inline int qhyper(real p, int m, int n, int k) {
  * @par References:
  *   - Devroye, L. (1986). Non-Uniform Random Variate Generation. Springer-Verlag,
  *     Chapter 10, Section 6.1 (Direct Urn Simulation for Hypergeometric Variates).
+  * @note User-facing macro: call rhyper() instead (automatically injects `RNG_ARGS`).
+ * @see rhyper()
  */
 static inline int rhyper_internal(int m, int n, int k, RNG_PROTOTYPE) {
   int successes = 0;
@@ -1253,6 +1269,8 @@ static inline real qgamma(real p, real shape, real rate) {
  *    ACM Transactions on Mathematical Software (TOMS), 26(3), 363-372.
  * -  Ahrens, J. H., & Dieter, U. (1974). "Computer methods for sampling from gamma, beta,
  *    Poisson and binomial distributions". Computing, 12(3), 223-246.
+  * @note User-facing macro: call rgamma() instead (automatically injects `RNG_ARGS`).
+ * @see rgamma()
  */
 static inline real rgamma_internal(real shape, real rate, RNG_PROTOTYPE) {
   if (shape <= (real)0.0f || rate <= (real)0.0f) return (real)NAN;
@@ -1377,6 +1395,8 @@ static inline real qweibull(real p, real shape, real scale) {
  * @par References:
  *   - Devroye, L. (1986). Non-Uniform Random Variate Generation. Springer-Verlag,
  *     Chapter 9, Section 1 (Inversion Method for Weibull Variates).
+  * @note User-facing macro: call rweibull() instead (automatically injects `RNG_ARGS`).
+ * @see rweibull()
  */
 static inline real rweibull_internal(real shape, real scale, RNG_PROTOTYPE) {
   if (shape <= (real)0.0f || scale <= (real)0.0f) return (real)NAN;
@@ -1445,6 +1465,8 @@ static inline real qchisq(real p, int df) {
  * @param df            Degrees of freedom @f$ \nu @f$ (positive integer).
  * @param RNG_PROTOTYPE Generator state arguments injected by macro.
  * @return Pseudo-random draw from @f$ \chi^2 @f$(@f$ \nu @f$).
+  * @note User-facing macro: call rchisq() instead (automatically injects `RNG_ARGS`).
+ * @see rchisq()
  */
 static inline real rchisq_internal(int df, RNG_PROTOTYPE) {
   if (df <= 0) return (real)NAN;
@@ -1522,6 +1544,8 @@ static inline real qinvgamma(const real p, const real shape, const real rate) {
  * @param rate          Rate/scale parameter @f$ \beta @f$ (strictly positive).
  * @param RNG_PROTOTYPE Generator state arguments injected by macro.
  * @return Pseudo-random draw from InvGamma(@f$ \alpha @f$, @f$ \beta @f$).
+  * @note User-facing macro: call rinvgamma() instead (automatically injects `RNG_ARGS`).
+ * @see rinvgamma()
  */
 static inline real rinvgamma_internal(const real shape, const real rate, RNG_PROTOTYPE) {
   // Hier rgamma_internal direkt aufrufen und die MT-Zeiger bitscharf weiterreichen!
@@ -1747,6 +1771,8 @@ static inline real qbeta(real p, real shape1, real shape2) {
  * @par References:
  *   - Devroye, L. (1986). Non-Uniform Random Variate Generation. Springer-Verlag,
  *     Chapter 9, Section 4 (Johnk's / Gamma Ratio Theorem).
+  * @note User-facing macro: call rbeta() instead (automatically injects `RNG_ARGS`).
+ * @see rbeta()
  */
 static inline real rbeta_internal(real shape1, real shape2, RNG_PROTOTYPE) {
   if (shape1 <= (real)0.0f || shape2 <= (real)0.0f) return (real)NAN;
@@ -1841,6 +1867,8 @@ static inline real qt(real p, int df) {
  * @param df            Degrees of freedom @f$ \nu @f$ > 0.
  * @param RNG_PROTOTYPE Generator state arguments injected by macro.
  * @return Pseudo-random draw from t(@f$ \nu @f$).
+  * @note User-facing macro: call rt() instead (automatically injects `RNG_ARGS`).
+ * @see rt()
  */
 static inline real rt_internal(int df, RNG_PROTOTYPE) {
   if (df <= 0) return (real)NAN;
@@ -1950,6 +1978,8 @@ static inline real qf(real p, int df1, int df2) {
  * @param df2           Denominator degrees of freedom d_2 (positive integer).
  * @param RNG_PROTOTYPE Generator state arguments injected by macro.
  * @return Pseudo-random draw from F(d_1, d_2).
+  * @note User-facing macro: call rf() instead (automatically injects `RNG_ARGS`).
+ * @see rf()
  */
 static inline real rf_internal(int df1, int df2, RNG_PROTOTYPE) {
   if (df1 <= 0 || df2 <= 0) return (real)NAN;
@@ -2028,6 +2058,8 @@ static inline real qlnorm(real p, real meanlog, real sdlog) {
  * @param sdlog         Standard deviation on the log scale (@f$ \sigma @f$, positive).
  * @param RNG_PROTOTYPE Generator state arguments injected by macro.
  * @return Pseudo-random draw from LogNormal(@f$ \mu @f$, @f$ \sigma @f$^2).
+  * @note User-facing macro: call rlnorm() instead (automatically injects `RNG_ARGS`).
+ * @see rlnorm()
  */
 static inline real rlnorm_internal(real meanlog, real sdlog, RNG_PROTOTYPE) {
   if (sdlog <= (real)0.0f) return (real)NAN;
@@ -2110,6 +2142,8 @@ static inline real qcauchy(real p, real location, real scale) {
  * @par References:
  *   - Devroye, L. (1986). Non-Uniform Random Variate Generation. Springer-Verlag,
  *     Chapter 9, Section 2 (Inversion Method for Cauchy Variates).
+  * @note User-facing macro: call rcauchy() instead (automatically injects `RNG_ARGS`).
+ * @see rcauchy()
  */
 static inline real rcauchy_internal(real location, real scale, RNG_PROTOTYPE) {
   if (scale <= (real)0.0f) return (real)NAN;
@@ -2191,6 +2225,8 @@ static inline real qlogis(real p, real location, real scale) {
  * @par References:
  *   - Devroye, L. (1986). Non-Uniform Random Variate Generation. Springer-Verlag,
  *     Chapter 9, Section 2 (Inversion Method for Logistic Variates).
+  * @note User-facing macro: call rlogis() instead (automatically injects `RNG_ARGS`).
+ * @see rlogis()
  */
 static inline real rlogis_internal(real location, real scale, RNG_PROTOTYPE) {
   if (scale <= (real)0.0f) return (real)NAN;
