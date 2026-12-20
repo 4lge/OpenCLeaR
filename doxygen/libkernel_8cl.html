@@ -409,7 +409,7 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_function" href="#a00f7169179ec6b149eb175ecc63b3b68">rbeta_internal</a>((shape1), (shape2), RNG_ARGS)</div>
-<div class="ttc" id="alibkernel_8cl_html_a00f7169179ec6b149eb175ecc63b3b68"><div class="ttname"><a href="#a00f7169179ec6b149eb175ecc63b3b68">rbeta_internal</a></div><div class="ttdeci">static real rbeta_internal(real shape1, real shape2, void *rng_state)</div><div class="ttdoc">Generates a Beta-distributed pseudo-random variate via ratio of Gamma variates.</div><div class="ttdef"><b>Definition</b> libkernel.cl:1751</div></div>
+<div class="ttc" id="alibkernel_8cl_html_a00f7169179ec6b149eb175ecc63b3b68"><div class="ttname"><a href="#a00f7169179ec6b149eb175ecc63b3b68">rbeta_internal</a></div><div class="ttdeci">static real rbeta_internal(real shape1, real shape2, void *rng_state)</div><div class="ttdoc">Generates a Beta-distributed pseudo-random variate via ratio of Gamma variates.</div><div class="ttdef"><b>Definition</b> libkernel.cl:1777</div></div>
 </div><!-- fragment -->
 <p>User-facing RNG macro for <a class="el" href="#ada7eeb8335abddacbd73a0719e0d9d11" title="User-facing RNG macro for rbeta() (recommended).">rbeta()</a> (recommended). </p>
 <p>Wraps <a class="el" href="#a00f7169179ec6b149eb175ecc63b3b68" title="Generates a Beta-distributed pseudo-random variate via ratio of Gamma variates.">rbeta_internal()</a> and automatically injects <span class="tt">RNG_ARGS</span>. </p><dl class="section see"><dt>See also</dt><dd><a class="el" href="#a00f7169179ec6b149eb175ecc63b3b68" title="Generates a Beta-distributed pseudo-random variate via ratio of Gamma variates.">rbeta_internal()</a> </dd></dl>
@@ -435,7 +435,7 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_function" href="#a96e35603d5077faf2c91f58fa5a6dc23">rbinom_internal</a>((size), (prob), RNG_ARGS)</div>
-<div class="ttc" id="alibkernel_8cl_html_a96e35603d5077faf2c91f58fa5a6dc23"><div class="ttname"><a href="#a96e35603d5077faf2c91f58fa5a6dc23">rbinom_internal</a></div><div class="ttdeci">static int rbinom_internal(int n, real p, void *rng_state)</div><div class="ttdoc">Generates a Binomial pseudo-random integer via direct Bernoulli trial simulation.</div><div class="ttdef"><b>Definition</b> libkernel.cl:748</div></div>
+<div class="ttc" id="alibkernel_8cl_html_a96e35603d5077faf2c91f58fa5a6dc23"><div class="ttname"><a href="#a96e35603d5077faf2c91f58fa5a6dc23">rbinom_internal</a></div><div class="ttdeci">static int rbinom_internal(int n, real p, void *rng_state)</div><div class="ttdoc">Generates a Binomial pseudo-random integer via direct Bernoulli trial simulation.</div><div class="ttdef"><b>Definition</b> libkernel.cl:756</div></div>
 </div><!-- fragment -->
 <p>User-facing RNG macro for <a class="el" href="#ace44e51ef37d364a198279971c978ca0" title="User-facing RNG macro for rbinom() (recommended).">rbinom()</a> (recommended). </p>
 <p>Wraps <a class="el" href="#a96e35603d5077faf2c91f58fa5a6dc23" title="Generates a Binomial pseudo-random integer via direct Bernoulli trial simulation.">rbinom_internal()</a> and automatically injects <span class="tt">RNG_ARGS</span>. </p><dl class="section see"><dt>See also</dt><dd><a class="el" href="#a96e35603d5077faf2c91f58fa5a6dc23" title="Generates a Binomial pseudo-random integer via direct Bernoulli trial simulation.">rbinom_internal()</a> </dd></dl>
@@ -461,7 +461,7 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_function" href="#aab1d27f830ee4976a37b13312d1c0bee">rcauchy_internal</a>((location), (scale), RNG_ARGS)</div>
-<div class="ttc" id="alibkernel_8cl_html_aab1d27f830ee4976a37b13312d1c0bee"><div class="ttname"><a href="#aab1d27f830ee4976a37b13312d1c0bee">rcauchy_internal</a></div><div class="ttdeci">static real rcauchy_internal(real location, real scale, void *rng_state)</div><div class="ttdoc">Generates a Cauchy-distributed pseudo-random variate via inverse transform sampling.</div><div class="ttdef"><b>Definition</b> libkernel.cl:2114</div></div>
+<div class="ttc" id="alibkernel_8cl_html_aab1d27f830ee4976a37b13312d1c0bee"><div class="ttname"><a href="#aab1d27f830ee4976a37b13312d1c0bee">rcauchy_internal</a></div><div class="ttdeci">static real rcauchy_internal(real location, real scale, void *rng_state)</div><div class="ttdoc">Generates a Cauchy-distributed pseudo-random variate via inverse transform sampling.</div><div class="ttdef"><b>Definition</b> libkernel.cl:2148</div></div>
 </div><!-- fragment -->
 <p>User-facing RNG macro for <a class="el" href="#abdef07646d036deb08f52af90ad6e053" title="User-facing RNG macro for rcauchy() (recommended).">rcauchy()</a> (recommended). </p>
 <p>Wraps <a class="el" href="#aab1d27f830ee4976a37b13312d1c0bee" title="Generates a Cauchy-distributed pseudo-random variate via inverse transform sampling.">rcauchy_internal()</a> and automatically injects <span class="tt">RNG_ARGS</span>. </p><dl class="section see"><dt>See also</dt><dd><a class="el" href="#aab1d27f830ee4976a37b13312d1c0bee" title="Generates a Cauchy-distributed pseudo-random variate via inverse transform sampling.">rcauchy_internal()</a> </dd></dl>
@@ -483,8 +483,8 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_function" href="#a8f75d4cd03b220ad2e3997c60774a317">rchisq_internal</a>((<a class="code hl_function" href="#ab79d53d14821f294e3a823f04709fb0e">df</a>), RNG_ARGS)</div>
-<div class="ttc" id="alibkernel_8cl_html_a8f75d4cd03b220ad2e3997c60774a317"><div class="ttname"><a href="#a8f75d4cd03b220ad2e3997c60774a317">rchisq_internal</a></div><div class="ttdeci">static real rchisq_internal(int df, void *rng_state)</div><div class="ttdoc">Generates a Chi-Squared pseudo-random variate via Gamma sampling.</div><div class="ttdef"><b>Definition</b> libkernel.cl:1449</div></div>
-<div class="ttc" id="alibkernel_8cl_html_ab79d53d14821f294e3a823f04709fb0e"><div class="ttname"><a href="#ab79d53d14821f294e3a823f04709fb0e">df</a></div><div class="ttdeci">static real df(real x, int df1, int df2)</div><div class="ttdoc">Probability density function (PDF) of the F-distribution.</div><div class="ttdef"><b>Definition</b> libkernel.cl:1876</div></div>
+<div class="ttc" id="alibkernel_8cl_html_a8f75d4cd03b220ad2e3997c60774a317"><div class="ttname"><a href="#a8f75d4cd03b220ad2e3997c60774a317">rchisq_internal</a></div><div class="ttdeci">static real rchisq_internal(int df, void *rng_state)</div><div class="ttdoc">Generates a Chi-Squared pseudo-random variate via Gamma sampling.</div><div class="ttdef"><b>Definition</b> libkernel.cl:1471</div></div>
+<div class="ttc" id="alibkernel_8cl_html_ab79d53d14821f294e3a823f04709fb0e"><div class="ttname"><a href="#ab79d53d14821f294e3a823f04709fb0e">df</a></div><div class="ttdeci">static real df(real x, int df1, int df2)</div><div class="ttdoc">Probability density function (PDF) of the F-distribution.</div><div class="ttdef"><b>Definition</b> libkernel.cl:1904</div></div>
 </div><!-- fragment -->
 <p>User-facing RNG macro for <a class="el" href="#a400a42dad5664127657dea7933ba525d" title="User-facing RNG macro for rchisq() (recommended).">rchisq()</a> (recommended). </p>
 <p>Wraps <a class="el" href="#a8f75d4cd03b220ad2e3997c60774a317" title="Generates a Chi-Squared pseudo-random variate via Gamma sampling.">rchisq_internal()</a> and automatically injects <span class="tt">RNG_ARGS</span>. </p><dl class="section see"><dt>See also</dt><dd><a class="el" href="#a8f75d4cd03b220ad2e3997c60774a317" title="Generates a Chi-Squared pseudo-random variate via Gamma sampling.">rchisq_internal()</a> </dd></dl>
@@ -506,7 +506,7 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_function" href="#acb1f49440cc8cf870bac83d8242743ff">rexp_internal</a>((rate), RNG_ARGS)</div>
-<div class="ttc" id="alibkernel_8cl_html_acb1f49440cc8cf870bac83d8242743ff"><div class="ttname"><a href="#acb1f49440cc8cf870bac83d8242743ff">rexp_internal</a></div><div class="ttdeci">static real rexp_internal(real rate, void *rng_state)</div><div class="ttdoc">Generates an Exponentially distributed pseudo-random variate via inverse transform sampling.</div><div class="ttdef"><b>Definition</b> libkernel.cl:818</div></div>
+<div class="ttc" id="alibkernel_8cl_html_acb1f49440cc8cf870bac83d8242743ff"><div class="ttname"><a href="#acb1f49440cc8cf870bac83d8242743ff">rexp_internal</a></div><div class="ttdeci">static real rexp_internal(real rate, void *rng_state)</div><div class="ttdoc">Generates an Exponentially distributed pseudo-random variate via inverse transform sampling.</div><div class="ttdef"><b>Definition</b> libkernel.cl:828</div></div>
 </div><!-- fragment -->
 <p>User-facing RNG macro for <a class="el" href="#a5282a5d42fb30c0695115d6399cf33b1" title="User-facing RNG macro for rexp() (recommended).">rexp()</a> (recommended). </p>
 <p>Wraps <a class="el" href="#acb1f49440cc8cf870bac83d8242743ff" title="Generates an Exponentially distributed pseudo-random variate via inverse transform sampling.">rexp_internal()</a> and automatically injects <span class="tt">RNG_ARGS</span>. </p><dl class="section see"><dt>See also</dt><dd><a class="el" href="#acb1f49440cc8cf870bac83d8242743ff" title="Generates an Exponentially distributed pseudo-random variate via inverse transform sampling.">rexp_internal()</a> </dd></dl>
@@ -532,7 +532,7 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_function" href="#a89414c34462bb0930085fe3865267093">rf_internal</a>((df1), (df2), RNG_ARGS)</div>
-<div class="ttc" id="alibkernel_8cl_html_a89414c34462bb0930085fe3865267093"><div class="ttname"><a href="#a89414c34462bb0930085fe3865267093">rf_internal</a></div><div class="ttdeci">static real rf_internal(int df1, int df2, void *rng_state)</div><div class="ttdoc">Generates an F-distributed pseudo-random variate via ratio of scaled Chi-Squared variates.</div><div class="ttdef"><b>Definition</b> libkernel.cl:1954</div></div>
+<div class="ttc" id="alibkernel_8cl_html_a89414c34462bb0930085fe3865267093"><div class="ttname"><a href="#a89414c34462bb0930085fe3865267093">rf_internal</a></div><div class="ttdeci">static real rf_internal(int df1, int df2, void *rng_state)</div><div class="ttdoc">Generates an F-distributed pseudo-random variate via ratio of scaled Chi-Squared variates.</div><div class="ttdef"><b>Definition</b> libkernel.cl:1984</div></div>
 </div><!-- fragment -->
 <p>User-facing RNG macro for <a class="el" href="#a3577ddc91da5dc2b13297ce73b5b2096" title="User-facing RNG macro for rf() (recommended).">rf()</a> (recommended). </p>
 <p>Wraps <a class="el" href="#a89414c34462bb0930085fe3865267093" title="Generates an F-distributed pseudo-random variate via ratio of scaled Chi-Squared variates.">rf_internal()</a> and automatically injects <span class="tt">RNG_ARGS</span>. </p><dl class="section see"><dt>See also</dt><dd><a class="el" href="#a89414c34462bb0930085fe3865267093" title="Generates an F-distributed pseudo-random variate via ratio of scaled Chi-Squared variates.">rf_internal()</a> </dd></dl>
@@ -558,7 +558,7 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_function" href="#ac8504735b6bafd8f9927f69b9a12954a">rgamma_internal</a>((shape), (rate), RNG_ARGS)</div>
-<div class="ttc" id="alibkernel_8cl_html_ac8504735b6bafd8f9927f69b9a12954a"><div class="ttname"><a href="#ac8504735b6bafd8f9927f69b9a12954a">rgamma_internal</a></div><div class="ttdeci">static real rgamma_internal(real shape, real rate, void *rng_state)</div><div class="ttdoc">Generates a Gamma-distributed pseudo-random variate via the Marsaglia-Tsang method.</div><div class="ttdef"><b>Definition</b> libkernel.cl:1257</div></div>
+<div class="ttc" id="alibkernel_8cl_html_ac8504735b6bafd8f9927f69b9a12954a"><div class="ttname"><a href="#ac8504735b6bafd8f9927f69b9a12954a">rgamma_internal</a></div><div class="ttdeci">static real rgamma_internal(real shape, real rate, void *rng_state)</div><div class="ttdoc">Generates a Gamma-distributed pseudo-random variate via the Marsaglia-Tsang method.</div><div class="ttdef"><b>Definition</b> libkernel.cl:1275</div></div>
 </div><!-- fragment -->
 <p>User-facing RNG macro for <a class="el" href="#a6301028dc529e16edd43c50b2ab767fb" title="User-facing RNG macro for rgamma() (recommended).">rgamma()</a> (recommended). </p>
 <p>Wraps <a class="el" href="#ac8504735b6bafd8f9927f69b9a12954a" title="Generates a Gamma-distributed pseudo-random variate via the Marsaglia-Tsang method.">rgamma_internal()</a> and automatically injects <span class="tt">RNG_ARGS</span>. </p><dl class="section see"><dt>See also</dt><dd><a class="el" href="#ac8504735b6bafd8f9927f69b9a12954a" title="Generates a Gamma-distributed pseudo-random variate via the Marsaglia-Tsang method.">rgamma_internal()</a> </dd></dl>
@@ -580,7 +580,7 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_function" href="#aa8862c2cc941a0e9ed79fd69942eb2ea">rgeom_internal</a>((prob), RNG_ARGS)</div>
-<div class="ttc" id="alibkernel_8cl_html_aa8862c2cc941a0e9ed79fd69942eb2ea"><div class="ttname"><a href="#aa8862c2cc941a0e9ed79fd69942eb2ea">rgeom_internal</a></div><div class="ttdeci">static int rgeom_internal(real prob, void *rng_state)</div><div class="ttdoc">Generates a Geometrically distributed pseudo-random integer via inverse transform.</div><div class="ttdef"><b>Definition</b> libkernel.cl:915</div></div>
+<div class="ttc" id="alibkernel_8cl_html_aa8862c2cc941a0e9ed79fd69942eb2ea"><div class="ttname"><a href="#aa8862c2cc941a0e9ed79fd69942eb2ea">rgeom_internal</a></div><div class="ttdeci">static int rgeom_internal(real prob, void *rng_state)</div><div class="ttdoc">Generates a Geometrically distributed pseudo-random integer via inverse transform.</div><div class="ttdef"><b>Definition</b> libkernel.cl:927</div></div>
 </div><!-- fragment -->
 <p>User-facing RNG macro for <a class="el" href="#a48c93b9e658ae1cb4e38841b4cb11d70" title="User-facing RNG macro for rgeom() (recommended).">rgeom()</a> (recommended). </p>
 <p>Wraps <a class="el" href="#aa8862c2cc941a0e9ed79fd69942eb2ea" title="Generates a Geometrically distributed pseudo-random integer via inverse transform.">rgeom_internal()</a> and automatically injects <span class="tt">RNG_ARGS</span>. </p><dl class="section see"><dt>See also</dt><dd><a class="el" href="#aa8862c2cc941a0e9ed79fd69942eb2ea" title="Generates a Geometrically distributed pseudo-random integer via inverse transform.">rgeom_internal()</a> </dd></dl>
@@ -611,7 +611,7 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_function" href="#af14a4bfdc1202291db407e071af13e1c">rhyper_internal</a>((m), (n), (k), RNG_ARGS)</div>
-<div class="ttc" id="alibkernel_8cl_html_af14a4bfdc1202291db407e071af13e1c"><div class="ttname"><a href="#af14a4bfdc1202291db407e071af13e1c">rhyper_internal</a></div><div class="ttdeci">static int rhyper_internal(int m, int n, int k, void *rng_state)</div><div class="ttdoc">Generates a Hypergeometric pseudo-random integer via direct urn sampling.</div><div class="ttdef"><b>Definition</b> libkernel.cl:1126</div></div>
+<div class="ttc" id="alibkernel_8cl_html_af14a4bfdc1202291db407e071af13e1c"><div class="ttname"><a href="#af14a4bfdc1202291db407e071af13e1c">rhyper_internal</a></div><div class="ttdeci">static int rhyper_internal(int m, int n, int k, void *rng_state)</div><div class="ttdoc">Generates a Hypergeometric pseudo-random integer via direct urn sampling.</div><div class="ttdef"><b>Definition</b> libkernel.cl:1142</div></div>
 </div><!-- fragment -->
 <p>User-facing RNG macro for <a class="el" href="#a29abb3b8c4da5ad0529a6e284fce57b8" title="User-facing RNG macro for rhyper() (recommended).">rhyper()</a> (recommended). </p>
 <p>Wraps <a class="el" href="#af14a4bfdc1202291db407e071af13e1c" title="Generates a Hypergeometric pseudo-random integer via direct urn sampling.">rhyper_internal()</a> and automatically injects <span class="tt">RNG_ARGS</span>. </p><dl class="section see"><dt>See also</dt><dd><a class="el" href="#af14a4bfdc1202291db407e071af13e1c" title="Generates a Hypergeometric pseudo-random integer via direct urn sampling.">rhyper_internal()</a> </dd></dl>
@@ -637,7 +637,7 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_function" href="#a44b0381cdf609f4fb28ecf0b3bc6a283">rinvgamma_internal</a>((shape), (rate), RNG_ARGS)</div>
-<div class="ttc" id="alibkernel_8cl_html_a44b0381cdf609f4fb28ecf0b3bc6a283"><div class="ttname"><a href="#a44b0381cdf609f4fb28ecf0b3bc6a283">rinvgamma_internal</a></div><div class="ttdeci">static real rinvgamma_internal(const real shape, const real rate, void *rng_state)</div><div class="ttdoc">Generates an Inverse-Gamma pseudo-random variate via reciprocal Gamma sampling.</div><div class="ttdef"><b>Definition</b> libkernel.cl:1526</div></div>
+<div class="ttc" id="alibkernel_8cl_html_a44b0381cdf609f4fb28ecf0b3bc6a283"><div class="ttname"><a href="#a44b0381cdf609f4fb28ecf0b3bc6a283">rinvgamma_internal</a></div><div class="ttdeci">static real rinvgamma_internal(const real shape, const real rate, void *rng_state)</div><div class="ttdoc">Generates an Inverse-Gamma pseudo-random variate via reciprocal Gamma sampling.</div><div class="ttdef"><b>Definition</b> libkernel.cl:1550</div></div>
 </div><!-- fragment -->
 <p>User-facing RNG macro for <a class="el" href="#a38e860c8402bc2567bd5d1c49207820b" title="User-facing RNG macro for rinvgamma() (recommended).">rinvgamma()</a> (recommended). </p>
 <p>Wraps <a class="el" href="#a44b0381cdf609f4fb28ecf0b3bc6a283" title="Generates an Inverse-Gamma pseudo-random variate via reciprocal Gamma sampling.">rinvgamma_internal()</a> and automatically injects <span class="tt">RNG_ARGS</span>. </p><dl class="section see"><dt>See also</dt><dd><a class="el" href="#a44b0381cdf609f4fb28ecf0b3bc6a283" title="Generates an Inverse-Gamma pseudo-random variate via reciprocal Gamma sampling.">rinvgamma_internal()</a> </dd></dl>
@@ -663,7 +663,7 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_function" href="#a8b170bca3f7d1216ffb50fa914dc91f4">rlnorm_internal</a>((meanlog), (sdlog), RNG_ARGS)</div>
-<div class="ttc" id="alibkernel_8cl_html_a8b170bca3f7d1216ffb50fa914dc91f4"><div class="ttname"><a href="#a8b170bca3f7d1216ffb50fa914dc91f4">rlnorm_internal</a></div><div class="ttdeci">static real rlnorm_internal(real meanlog, real sdlog, void *rng_state)</div><div class="ttdoc">Generates a Log-Normal pseudo-random variate via exponentiated Normal draw.</div><div class="ttdef"><b>Definition</b> libkernel.cl:2032</div></div>
+<div class="ttc" id="alibkernel_8cl_html_a8b170bca3f7d1216ffb50fa914dc91f4"><div class="ttname"><a href="#a8b170bca3f7d1216ffb50fa914dc91f4">rlnorm_internal</a></div><div class="ttdeci">static real rlnorm_internal(real meanlog, real sdlog, void *rng_state)</div><div class="ttdoc">Generates a Log-Normal pseudo-random variate via exponentiated Normal draw.</div><div class="ttdef"><b>Definition</b> libkernel.cl:2064</div></div>
 </div><!-- fragment -->
 <p>User-facing RNG macro for <a class="el" href="#a14ecbd14d8b2c90e2b57348e4862644f" title="User-facing RNG macro for rlnorm() (recommended).">rlnorm()</a> (recommended). </p>
 <p>Wraps <a class="el" href="#a8b170bca3f7d1216ffb50fa914dc91f4" title="Generates a Log-Normal pseudo-random variate via exponentiated Normal draw.">rlnorm_internal()</a> and automatically injects <span class="tt">RNG_ARGS</span>. </p><dl class="section see"><dt>See also</dt><dd><a class="el" href="#a8b170bca3f7d1216ffb50fa914dc91f4" title="Generates a Log-Normal pseudo-random variate via exponentiated Normal draw.">rlnorm_internal()</a> </dd></dl>
@@ -689,7 +689,7 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_function" href="#aa9408ace0678db9ec48bef580e08734a">rlogis_internal</a>((location), (scale), RNG_ARGS)</div>
-<div class="ttc" id="alibkernel_8cl_html_aa9408ace0678db9ec48bef580e08734a"><div class="ttname"><a href="#aa9408ace0678db9ec48bef580e08734a">rlogis_internal</a></div><div class="ttdeci">static real rlogis_internal(real location, real scale, void *rng_state)</div><div class="ttdoc">Generates a Logistically distributed pseudo-random variate via inverse transform.</div><div class="ttdef"><b>Definition</b> libkernel.cl:2195</div></div>
+<div class="ttc" id="alibkernel_8cl_html_aa9408ace0678db9ec48bef580e08734a"><div class="ttname"><a href="#aa9408ace0678db9ec48bef580e08734a">rlogis_internal</a></div><div class="ttdeci">static real rlogis_internal(real location, real scale, void *rng_state)</div><div class="ttdoc">Generates a Logistically distributed pseudo-random variate via inverse transform.</div><div class="ttdef"><b>Definition</b> libkernel.cl:2231</div></div>
 </div><!-- fragment -->
 <p>User-facing RNG macro for <a class="el" href="#aed718af7b44c17c7b0d1fc75b2cc156f" title="User-facing RNG macro for rlogis() (recommended).">rlogis()</a> (recommended). </p>
 <p>Wraps <a class="el" href="#aa9408ace0678db9ec48bef580e08734a" title="Generates a Logistically distributed pseudo-random variate via inverse transform.">rlogis_internal()</a> and automatically injects <span class="tt">RNG_ARGS</span>. </p><dl class="section see"><dt>See also</dt><dd><a class="el" href="#aa9408ace0678db9ec48bef580e08734a" title="Generates a Logistically distributed pseudo-random variate via inverse transform.">rlogis_internal()</a> </dd></dl>
@@ -715,7 +715,7 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_function" href="#a60be3cdb82c330bdb5bfd68f2e3a6848">rnbinom_internal</a>((size), (prob), RNG_ARGS)</div>
-<div class="ttc" id="alibkernel_8cl_html_a60be3cdb82c330bdb5bfd68f2e3a6848"><div class="ttname"><a href="#a60be3cdb82c330bdb5bfd68f2e3a6848">rnbinom_internal</a></div><div class="ttdeci">static int rnbinom_internal(int size, real prob, void *rng_state)</div><div class="ttdoc">Generates a Negative Binomial pseudo-random integer via sequential CDF inversion.</div><div class="ttdef"><b>Definition</b> libkernel.cl:1016</div></div>
+<div class="ttc" id="alibkernel_8cl_html_a60be3cdb82c330bdb5bfd68f2e3a6848"><div class="ttname"><a href="#a60be3cdb82c330bdb5bfd68f2e3a6848">rnbinom_internal</a></div><div class="ttdeci">static int rnbinom_internal(int size, real prob, void *rng_state)</div><div class="ttdoc">Generates a Negative Binomial pseudo-random integer via sequential CDF inversion.</div><div class="ttdef"><b>Definition</b> libkernel.cl:1030</div></div>
 </div><!-- fragment -->
 <p>User-facing RNG macro for <a class="el" href="#ab8590d6d98fdb9bf819a262d8f5881be" title="User-facing RNG macro for rnbinom() (recommended).">rnbinom()</a> (recommended). </p>
 <p>Wraps <a class="el" href="#a60be3cdb82c330bdb5bfd68f2e3a6848" title="Generates a Negative Binomial pseudo-random integer via sequential CDF inversion.">rnbinom_internal()</a> and automatically injects <span class="tt">RNG_ARGS</span>. </p><dl class="section see"><dt>See also</dt><dd><a class="el" href="#a60be3cdb82c330bdb5bfd68f2e3a6848" title="Generates a Negative Binomial pseudo-random integer via sequential CDF inversion.">rnbinom_internal()</a> </dd></dl>
@@ -741,7 +741,7 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_function" href="#a6aa9835ce2c8b585aa373bf73f36b2a5">rnorm_internal</a>((mu), (sigma), RNG_ARGS)</div>
-<div class="ttc" id="alibkernel_8cl_html_a6aa9835ce2c8b585aa373bf73f36b2a5"><div class="ttname"><a href="#a6aa9835ce2c8b585aa373bf73f36b2a5">rnorm_internal</a></div><div class="ttdeci">static real rnorm_internal(real mu, real sigma, void *rng_state)</div><div class="ttdoc">Generates a normally distributed pseudo-random variate via the Box-Muller transform.</div><div class="ttdef"><b>Definition</b> libkernel.cl:467</div></div>
+<div class="ttc" id="alibkernel_8cl_html_a6aa9835ce2c8b585aa373bf73f36b2a5"><div class="ttname"><a href="#a6aa9835ce2c8b585aa373bf73f36b2a5">rnorm_internal</a></div><div class="ttdeci">static real rnorm_internal(real mu, real sigma, void *rng_state)</div><div class="ttdoc">Generates a normally distributed pseudo-random variate via the Box-Muller transform.</div><div class="ttdef"><b>Definition</b> libkernel.cl:469</div></div>
 </div><!-- fragment -->
 <p>User-facing RNG macro for <a class="el" href="#a7fd61d6318c411029c1b16f687c18cf5" title="User-facing RNG macro for rnorm() (recommended).">rnorm()</a> (recommended). </p>
 <p>Wraps <a class="el" href="#a6aa9835ce2c8b585aa373bf73f36b2a5" title="Generates a normally distributed pseudo-random variate via the Box-Muller transform.">rnorm_internal()</a> and automatically injects <span class="tt">RNG_ARGS</span>. </p><dl class="section see"><dt>See also</dt><dd><a class="el" href="#a6aa9835ce2c8b585aa373bf73f36b2a5" title="Generates a normally distributed pseudo-random variate via the Box-Muller transform.">rnorm_internal()</a> </dd></dl>
@@ -763,7 +763,7 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_function" href="#a782aa5e68bb05435aa1c1fc200878109">rpois_internal</a>((lambda), RNG_ARGS)</div>
-<div class="ttc" id="alibkernel_8cl_html_a782aa5e68bb05435aa1c1fc200878109"><div class="ttname"><a href="#a782aa5e68bb05435aa1c1fc200878109">rpois_internal</a></div><div class="ttdeci">static int rpois_internal(real lambda, void *rng_state)</div><div class="ttdoc">Generates a Poisson-distributed pseudo-random integer using Knuth&#39;s algorithm.</div><div class="ttdef"><b>Definition</b> libkernel.cl:638</div></div>
+<div class="ttc" id="alibkernel_8cl_html_a782aa5e68bb05435aa1c1fc200878109"><div class="ttname"><a href="#a782aa5e68bb05435aa1c1fc200878109">rpois_internal</a></div><div class="ttdeci">static int rpois_internal(real lambda, void *rng_state)</div><div class="ttdoc">Generates a Poisson-distributed pseudo-random integer using Knuth&#39;s algorithm.</div><div class="ttdef"><b>Definition</b> libkernel.cl:644</div></div>
 </div><!-- fragment -->
 <p>User-facing RNG macro for <a class="el" href="#ad213b45ae919d6f63ee879e77b0c5312" title="User-facing RNG macro for rpois() (recommended).">rpois()</a> (recommended). </p>
 <p>Wraps <a class="el" href="#a782aa5e68bb05435aa1c1fc200878109" title="Generates a Poisson-distributed pseudo-random integer using Knuth&#39;s algorithm.">rpois_internal()</a> and automatically injects <span class="tt">RNG_ARGS</span>. </p><dl class="section see"><dt>See also</dt><dd><a class="el" href="#a782aa5e68bb05435aa1c1fc200878109" title="Generates a Poisson-distributed pseudo-random integer using Knuth&#39;s algorithm.">rpois_internal()</a> </dd></dl>
@@ -785,7 +785,7 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_function" href="#aa3c620d28b218214fb6e293e7f24a0cd">rt_internal</a>((<a class="code hl_function" href="#ab79d53d14821f294e3a823f04709fb0e">df</a>), RNG_ARGS)</div>
-<div class="ttc" id="alibkernel_8cl_html_aa3c620d28b218214fb6e293e7f24a0cd"><div class="ttname"><a href="#aa3c620d28b218214fb6e293e7f24a0cd">rt_internal</a></div><div class="ttdeci">static real rt_internal(int df, void *rng_state)</div><div class="ttdoc">Generates a Student&#39;s t-distributed pseudo-random variate via normal-chi-squared ratio....</div><div class="ttdef"><b>Definition</b> libkernel.cl:1845</div></div>
+<div class="ttc" id="alibkernel_8cl_html_aa3c620d28b218214fb6e293e7f24a0cd"><div class="ttname"><a href="#aa3c620d28b218214fb6e293e7f24a0cd">rt_internal</a></div><div class="ttdeci">static real rt_internal(int df, void *rng_state)</div><div class="ttdoc">Generates a Student&#39;s t-distributed pseudo-random variate via normal-chi-squared ratio....</div><div class="ttdef"><b>Definition</b> libkernel.cl:1873</div></div>
 </div><!-- fragment -->
 <p>User-facing RNG macro for <a class="el" href="#af1d6a35f70bf1c6179ff059fb8cc3cea" title="User-facing RNG macro for rt() (recommended).">rt()</a> (recommended). </p>
 <p>Wraps <a class="el" href="#aa3c620d28b218214fb6e293e7f24a0cd" title="Generates a Student&#39;s t-distributed pseudo-random variate via normal-chi-squared ratio....">rt_internal()</a> and automatically injects <span class="tt">RNG_ARGS</span>. </p><dl class="section see"><dt>See also</dt><dd><a class="el" href="#aa3c620d28b218214fb6e293e7f24a0cd" title="Generates a Student&#39;s t-distributed pseudo-random variate via normal-chi-squared ratio....">rt_internal()</a> </dd></dl>
@@ -811,7 +811,7 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_function" href="#aa54fb133531827dac2142d97514ccff7">runif_internal</a>((min), (max), RNG_ARGS)</div>
-<div class="ttc" id="alibkernel_8cl_html_aa54fb133531827dac2142d97514ccff7"><div class="ttname"><a href="#aa54fb133531827dac2142d97514ccff7">runif_internal</a></div><div class="ttdeci">static real runif_internal(real min, real max, void *rng_state)</div><div class="ttdoc">Generates a uniformly distributed pseudo-random variate on [min, max).</div><div class="ttdef"><b>Definition</b> libkernel.cl:537</div></div>
+<div class="ttc" id="alibkernel_8cl_html_aa54fb133531827dac2142d97514ccff7"><div class="ttname"><a href="#aa54fb133531827dac2142d97514ccff7">runif_internal</a></div><div class="ttdeci">static real runif_internal(real min, real max, void *rng_state)</div><div class="ttdoc">Generates a uniformly distributed pseudo-random variate on [min, max).</div><div class="ttdef"><b>Definition</b> libkernel.cl:541</div></div>
 </div><!-- fragment -->
 <p>User-facing RNG macro for <a class="el" href="#aae37ae7383110faf8ca35f53afab05f0" title="User-facing RNG macro for runif() (recommended).">runif()</a> (recommended). </p>
 <p>Wraps <a class="el" href="#aa54fb133531827dac2142d97514ccff7" title="Generates a uniformly distributed pseudo-random variate on [min, max).">runif_internal()</a> and automatically injects <span class="tt">RNG_ARGS</span>. </p><dl class="section see"><dt>See also</dt><dd><a class="el" href="#aa54fb133531827dac2142d97514ccff7" title="Generates a uniformly distributed pseudo-random variate on [min, max).">runif_internal()</a> </dd></dl>
@@ -837,7 +837,7 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_function" href="#a68e0f69c93a25cecd3afa655eed08ae7">rweibull_internal</a>((shape), (scale), RNG_ARGS)</div>
-<div class="ttc" id="alibkernel_8cl_html_a68e0f69c93a25cecd3afa655eed08ae7"><div class="ttname"><a href="#a68e0f69c93a25cecd3afa655eed08ae7">rweibull_internal</a></div><div class="ttdeci">static real rweibull_internal(real shape, real scale, void *rng_state)</div><div class="ttdoc">Generates a Weibull-distributed pseudo-random variate via inverse transform sampling.</div><div class="ttdef"><b>Definition</b> libkernel.cl:1381</div></div>
+<div class="ttc" id="alibkernel_8cl_html_a68e0f69c93a25cecd3afa655eed08ae7"><div class="ttname"><a href="#a68e0f69c93a25cecd3afa655eed08ae7">rweibull_internal</a></div><div class="ttdeci">static real rweibull_internal(real shape, real scale, void *rng_state)</div><div class="ttdoc">Generates a Weibull-distributed pseudo-random variate via inverse transform sampling.</div><div class="ttdef"><b>Definition</b> libkernel.cl:1401</div></div>
 </div><!-- fragment -->
 <p>User-facing RNG macro for <a class="el" href="#af3aebce4a6c43de2443fbedc7ebf5818" title="User-facing RNG macro for rweibull() (recommended).">rweibull()</a> (recommended). </p>
 <p>Wraps <a class="el" href="#a68e0f69c93a25cecd3afa655eed08ae7" title="Generates a Weibull-distributed pseudo-random variate via inverse transform sampling.">rweibull_internal()</a> and automatically injects <span class="tt">RNG_ARGS</span>. </p><dl class="section see"><dt>See also</dt><dd><a class="el" href="#a68e0f69c93a25cecd3afa655eed08ae7" title="Generates a Weibull-distributed pseudo-random variate via inverse transform sampling.">rweibull_internal()</a> </dd></dl>
@@ -3726,6 +3726,8 @@ of Distributions". Revue de l'Institut International de Statistique, 5(4), 307-3
 <li>Devroye, L. (1986). Non-Uniform Random Variate Generation. Springer-Verlag, Chapter 9, Section 4 (Johnk's / Gamma Ratio Theorem). </li>
 </ul>
 </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>User-facing macro: call <a class="el" href="#ada7eeb8335abddacbd73a0719e0d9d11" title="User-facing RNG macro for rbeta() (recommended).">rbeta()</a> instead (automatically injects <span class="tt">RNG_ARGS</span>). </dd></dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="#ada7eeb8335abddacbd73a0719e0d9d11" title="User-facing RNG macro for rbeta() (recommended).">rbeta()</a> </dd></dl>
 
 </div>
 </div>
@@ -3776,6 +3778,8 @@ of Distributions". Revue de l'Institut International de Statistique, 5(4), 307-3
 <li>Devroye, L. (1986). Non-Uniform Random Variate Generation. Springer-Verlag, Chapter 10, Section 4 (Waiting Time / Bernoulli Sum Method). </li>
 </ul>
 </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>User-facing macro: call <a class="el" href="#ace44e51ef37d364a198279971c978ca0" title="User-facing RNG macro for rbinom() (recommended).">rbinom()</a> instead (automatically injects <span class="tt">RNG_ARGS</span>). </dd></dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="#ace44e51ef37d364a198279971c978ca0" title="User-facing RNG macro for rbinom() (recommended).">rbinom()</a> </dd></dl>
 
 </div>
 </div>
@@ -3826,6 +3830,8 @@ of Distributions". Revue de l'Institut International de Statistique, 5(4), 307-3
 <li>Devroye, L. (1986). Non-Uniform Random Variate Generation. Springer-Verlag, Chapter 9, Section 2 (Inversion Method for Cauchy Variates). </li>
 </ul>
 </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>User-facing macro: call <a class="el" href="#abdef07646d036deb08f52af90ad6e053" title="User-facing RNG macro for rcauchy() (recommended).">rcauchy()</a> instead (automatically injects <span class="tt">RNG_ARGS</span>). </dd></dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="#abdef07646d036deb08f52af90ad6e053" title="User-facing RNG macro for rcauchy() (recommended).">rcauchy()</a> </dd></dl>
 
 </div>
 </div>
@@ -3866,6 +3872,8 @@ of Distributions". Revue de l'Institut International de Statistique, 5(4), 307-3
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Pseudo-random draw from \( \chi^2 \)( \( \nu \)). </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>User-facing macro: call <a class="el" href="#a400a42dad5664127657dea7933ba525d" title="User-facing RNG macro for rchisq() (recommended).">rchisq()</a> instead (automatically injects <span class="tt">RNG_ARGS</span>). </dd></dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="#a400a42dad5664127657dea7933ba525d" title="User-facing RNG macro for rchisq() (recommended).">rchisq()</a> </dd></dl>
 
 </div>
 </div>
@@ -3974,6 +3982,8 @@ of Distributions". Revue de l'Institut International de Statistique, 5(4), 307-3
 <li>Devroye, L. (1986). Non-Uniform Random Variate Generation. Springer-Verlag, Chapter 2, Section 2 (Inversion Method). </li>
 </ul>
 </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>User-facing macro: call <a class="el" href="#a5282a5d42fb30c0695115d6399cf33b1" title="User-facing RNG macro for rexp() (recommended).">rexp()</a> instead (automatically injects <span class="tt">RNG_ARGS</span>). </dd></dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="#a5282a5d42fb30c0695115d6399cf33b1" title="User-facing RNG macro for rexp() (recommended).">rexp()</a> </dd></dl>
 
 </div>
 </div>
@@ -4020,6 +4030,8 @@ of Distributions". Revue de l'Institut International de Statistique, 5(4), 307-3
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Pseudo-random draw from F(d_1, d_2). </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>User-facing macro: call <a class="el" href="#a3577ddc91da5dc2b13297ce73b5b2096" title="User-facing RNG macro for rf() (recommended).">rf()</a> instead (automatically injects <span class="tt">RNG_ARGS</span>). </dd></dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="#a3577ddc91da5dc2b13297ce73b5b2096" title="User-facing RNG macro for rf() (recommended).">rf()</a> </dd></dl>
 
 </div>
 </div>
@@ -4072,6 +4084,8 @@ of Distributions". Revue de l'Institut International de Statistique, 5(4), 307-3
    Poisson and binomial distributions". Computing, 12(3), 223-246. </li>
 </ul>
 </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>User-facing macro: call <a class="el" href="#a6301028dc529e16edd43c50b2ab767fb" title="User-facing RNG macro for rgamma() (recommended).">rgamma()</a> instead (automatically injects <span class="tt">RNG_ARGS</span>). </dd></dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="#a6301028dc529e16edd43c50b2ab767fb" title="User-facing RNG macro for rgamma() (recommended).">rgamma()</a> </dd></dl>
 
 </div>
 </div>
@@ -4116,6 +4130,8 @@ of Distributions". Revue de l'Institut International de Statistique, 5(4), 307-3
 <li>Devroye, L. (1986). Non-Uniform Random Variate Generation. Springer-Verlag, Chapter 10, Section 2.1 (Geometric Variates by Truncation of Exponential). </li>
 </ul>
 </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>User-facing macro: call <a class="el" href="#a48c93b9e658ae1cb4e38841b4cb11d70" title="User-facing RNG macro for rgeom() (recommended).">rgeom()</a> instead (automatically injects <span class="tt">RNG_ARGS</span>). </dd></dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="#a48c93b9e658ae1cb4e38841b4cb11d70" title="User-facing RNG macro for rgeom() (recommended).">rgeom()</a> </dd></dl>
 
 </div>
 </div>
@@ -4172,6 +4188,8 @@ of Distributions". Revue de l'Institut International de Statistique, 5(4), 307-3
 <li>Devroye, L. (1986). Non-Uniform Random Variate Generation. Springer-Verlag, Chapter 10, Section 6.1 (Direct Urn Simulation for Hypergeometric Variates). </li>
 </ul>
 </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>User-facing macro: call <a class="el" href="#a29abb3b8c4da5ad0529a6e284fce57b8" title="User-facing RNG macro for rhyper() (recommended).">rhyper()</a> instead (automatically injects <span class="tt">RNG_ARGS</span>). </dd></dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="#a29abb3b8c4da5ad0529a6e284fce57b8" title="User-facing RNG macro for rhyper() (recommended).">rhyper()</a> </dd></dl>
 
 </div>
 </div>
@@ -4218,6 +4236,8 @@ of Distributions". Revue de l'Institut International de Statistique, 5(4), 307-3
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Pseudo-random draw from InvGamma( \( \alpha \), \( \beta \)). </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>User-facing macro: call <a class="el" href="#a38e860c8402bc2567bd5d1c49207820b" title="User-facing RNG macro for rinvgamma() (recommended).">rinvgamma()</a> instead (automatically injects <span class="tt">RNG_ARGS</span>). </dd></dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="#a38e860c8402bc2567bd5d1c49207820b" title="User-facing RNG macro for rinvgamma() (recommended).">rinvgamma()</a> </dd></dl>
 
 </div>
 </div>
@@ -4264,6 +4284,8 @@ of Distributions". Revue de l'Institut International de Statistique, 5(4), 307-3
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Pseudo-random draw from LogNormal( \( \mu \), \( \sigma \)^2). </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>User-facing macro: call <a class="el" href="#a14ecbd14d8b2c90e2b57348e4862644f" title="User-facing RNG macro for rlnorm() (recommended).">rlnorm()</a> instead (automatically injects <span class="tt">RNG_ARGS</span>). </dd></dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="#a14ecbd14d8b2c90e2b57348e4862644f" title="User-facing RNG macro for rlnorm() (recommended).">rlnorm()</a> </dd></dl>
 
 </div>
 </div>
@@ -4314,6 +4336,8 @@ of Distributions". Revue de l'Institut International de Statistique, 5(4), 307-3
 <li>Devroye, L. (1986). Non-Uniform Random Variate Generation. Springer-Verlag, Chapter 9, Section 2 (Inversion Method for Logistic Variates). </li>
 </ul>
 </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>User-facing macro: call <a class="el" href="#aed718af7b44c17c7b0d1fc75b2cc156f" title="User-facing RNG macro for rlogis() (recommended).">rlogis()</a> instead (automatically injects <span class="tt">RNG_ARGS</span>). </dd></dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="#aed718af7b44c17c7b0d1fc75b2cc156f" title="User-facing RNG macro for rlogis() (recommended).">rlogis()</a> </dd></dl>
 
 </div>
 </div>
@@ -4364,6 +4388,8 @@ of Distributions". Revue de l'Institut International de Statistique, 5(4), 307-3
 <li>Devroye, L. (1986). Non-Uniform Random Variate Generation. Springer-Verlag, Chapter 3, Section 2 (Sequential Inversion for Discrete Distributions). </li>
 </ul>
 </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>User-facing macro: call <a class="el" href="#ab8590d6d98fdb9bf819a262d8f5881be" title="User-facing RNG macro for rnbinom() (recommended).">rnbinom()</a> instead (automatically injects <span class="tt">RNG_ARGS</span>). </dd></dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="#ab8590d6d98fdb9bf819a262d8f5881be" title="User-facing RNG macro for rnbinom() (recommended).">rnbinom()</a> </dd></dl>
 
 </div>
 </div>
@@ -4415,6 +4441,8 @@ of Distributions". Revue de l'Institut International de Statistique, 5(4), 307-3
     Deviates". The Annals of Mathematical Statistics, 29(2), 610-611. </li>
 </ul>
 </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>User-facing macro: call <a class="el" href="#a7fd61d6318c411029c1b16f687c18cf5" title="User-facing RNG macro for rnorm() (recommended).">rnorm()</a> instead (automatically injects <span class="tt">RNG_ARGS</span>). </dd></dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="#a7fd61d6318c411029c1b16f687c18cf5" title="User-facing RNG macro for rnorm() (recommended).">rnorm()</a> </dd></dl>
 
 </div>
 </div>
@@ -4459,6 +4487,8 @@ of Distributions". Revue de l'Institut International de Statistique, 5(4), 307-3
 <li>Knuth, D. E. (1997). The Art of Computer Programming, Volume 2: Seminumerical Algorithms (3rd ed.). Addison-Wesley, Section 3.4.1, Algorithm Q. </li>
 </ul>
 </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>User-facing macro: call <a class="el" href="#ad213b45ae919d6f63ee879e77b0c5312" title="User-facing RNG macro for rpois() (recommended).">rpois()</a> instead (automatically injects <span class="tt">RNG_ARGS</span>). </dd></dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="#ad213b45ae919d6f63ee879e77b0c5312" title="User-facing RNG macro for rpois() (recommended).">rpois()</a> </dd></dl>
 
 </div>
 </div>
@@ -4498,6 +4528,8 @@ of Distributions". Revue de l'Institut International de Statistique, 5(4), 307-3
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Pseudo-random draw from t( \( \nu \)). </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>User-facing macro: call <a class="el" href="#af1d6a35f70bf1c6179ff059fb8cc3cea" title="User-facing RNG macro for rt() (recommended).">rt()</a> instead (automatically injects <span class="tt">RNG_ARGS</span>). </dd></dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="#af1d6a35f70bf1c6179ff059fb8cc3cea" title="User-facing RNG macro for rt() (recommended).">rt()</a> </dd></dl>
 
 </div>
 </div>
@@ -4543,6 +4575,8 @@ of Distributions". Revue de l'Institut International de Statistique, 5(4), 307-3
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Pseudo-random draw from U(a, b), or NAN if min &gt;= max. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>User-facing macro: call <a class="el" href="#aae37ae7383110faf8ca35f53afab05f0" title="User-facing RNG macro for runif() (recommended).">runif()</a> instead (automatically injects <span class="tt">RNG_ARGS</span>). </dd></dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="#aae37ae7383110faf8ca35f53afab05f0" title="User-facing RNG macro for runif() (recommended).">runif()</a> </dd></dl>
 
 </div>
 </div>
@@ -4593,6 +4627,8 @@ of Distributions". Revue de l'Institut International de Statistique, 5(4), 307-3
 <li>Devroye, L. (1986). Non-Uniform Random Variate Generation. Springer-Verlag, Chapter 9, Section 1 (Inversion Method for Weibull Variates). </li>
 </ul>
 </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>User-facing macro: call <a class="el" href="#af3aebce4a6c43de2443fbedc7ebf5818" title="User-facing RNG macro for rweibull() (recommended).">rweibull()</a> instead (automatically injects <span class="tt">RNG_ARGS</span>). </dd></dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="#af3aebce4a6c43de2443fbedc7ebf5818" title="User-facing RNG macro for rweibull() (recommended).">rweibull()</a> </dd></dl>
 
 </div>
 </div>
