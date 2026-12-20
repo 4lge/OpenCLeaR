@@ -32,6 +32,7 @@
 ^\.github/.*$
 ^doc(/|$)
 ^docs(/|$)
+^html(/|$)
 ^Meta$
 ^vignettes/.*\.Rmd$
 ^vignettes/.*\.qmd$
