@@ -11,7 +11,7 @@
 
 <meta name="author" content="OpenCLeaR Developer" />
 
-<meta name="date" content="2026-12-19" />
+<meta name="date" content="2026-12-21" />
 
 <title>OpenCLeaR: GPGPU-Accelerated MCMC Sampling</title>
 
@@ -355,7 +355,7 @@ Sampling</h1>
 <h3 class="subtitle">From Serial R Code to Hardware-Parallelized Markov
 Chains</h3>
 <h4 class="author">OpenCLeaR Developer</h4>
-<h4 class="date">2026-12-19</h4>
+<h4 class="date">2026-12-21</h4>
 
 </div>
 
@@ -805,23 +805,23 @@ ActivateDevice(0)</code></pre>
 <pre><code>## [1] TRUE</code></pre>
 <pre class="r"><code>invisible(parallel_MH_sampler(as.integer(100), as.integer(100), raw_data, mu_empirical, sigma_empirical))</code></pre>
 <pre><code>##  [OpenCLeaR Runtime] hardware change, RNGkind change or float/double mode change detected! recompile ...
-## 🔄 [CRITICAL-DEBUG] /home/alge/R/x86_64-pc-linux-gnu-library/4.6/OpenCLeaR/bin/ocl_compiler -k /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/vignettes -i /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/vignettes/mh_sampler.cl -c ./.cl_cache -p 0 -d 0 -l /home/alge/R/x86_64-pc-linux-gnu-library/4.6/OpenCLeaR/kernel/libkernel.cl</code></pre>
+## 🔄 [OPENCL COMPILER] /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/.local_lib/x86_64-pc-linux-gnu-4.6/OpenCLeaR/bin/ocl_compiler -k /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/vignettes -i /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/vignettes/mh_sampler.cl -c ./.cl_cache -p 0 -d 0 -l /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/.local_lib/x86_64-pc-linux-gnu-4.6/OpenCLeaR/kernel/libkernel.cl</code></pre>
 <pre class="r"><code>invisible(parallel_MH_sampler_float(as.integer(100), as.integer(100), raw_data, mu_empirical, sigma_empirical))</code></pre>
 <pre><code>##  [OpenCLeaR Runtime] hardware change, RNGkind change or float/double mode change detected! recompile ...
-## 🔄 [CRITICAL-DEBUG] /home/alge/R/x86_64-pc-linux-gnu-library/4.6/OpenCLeaR/bin/ocl_compiler -k /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/vignettes -i /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/vignettes/mh_sampler.cl -c ./.cl_cache -p 0 -d 0 -l /home/alge/R/x86_64-pc-linux-gnu-library/4.6/OpenCLeaR/kernel/libkernel.cl -f</code></pre>
+## 🔄 [OPENCL COMPILER] /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/.local_lib/x86_64-pc-linux-gnu-4.6/OpenCLeaR/bin/ocl_compiler -k /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/vignettes -i /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/vignettes/mh_sampler.cl -c ./.cl_cache -p 0 -d 0 -l /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/.local_lib/x86_64-pc-linux-gnu-4.6/OpenCLeaR/kernel/libkernel.cl -f</code></pre>
 <pre class="r"><code>ActivateDevice(1)</code></pre>
 <pre><code>## [1] TRUE</code></pre>
 <pre class="r"><code>invisible(parallel_MH_sampler(as.integer(100), as.integer(100), raw_data, mu_empirical, sigma_empirical))</code></pre>
 <pre><code>##  [OpenCLeaR Runtime] hardware change, RNGkind change or float/double mode change detected! recompile ...
-## 🔄 [CRITICAL-DEBUG] /home/alge/R/x86_64-pc-linux-gnu-library/4.6/OpenCLeaR/bin/ocl_compiler -k /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/vignettes -i /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/vignettes/mh_sampler.cl -c ./.cl_cache -p 1 -d 0 -l /home/alge/R/x86_64-pc-linux-gnu-library/4.6/OpenCLeaR/kernel/libkernel.cl -f</code></pre>
+## 🔄 [OPENCL COMPILER] /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/.local_lib/x86_64-pc-linux-gnu-4.6/OpenCLeaR/bin/ocl_compiler -k /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/vignettes -i /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/vignettes/mh_sampler.cl -c ./.cl_cache -p 1 -d 0 -l /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/.local_lib/x86_64-pc-linux-gnu-4.6/OpenCLeaR/kernel/libkernel.cl -f</code></pre>
 <pre class="r"><code>ActivateDevice(2)</code></pre>
 <pre><code>## [1] TRUE</code></pre>
 <pre class="r"><code>invisible(parallel_MH_sampler(as.integer(100), as.integer(100), raw_data, mu_empirical, sigma_empirical))</code></pre>
 <pre><code>##  [OpenCLeaR Runtime] hardware change, RNGkind change or float/double mode change detected! recompile ...
-## 🔄 [CRITICAL-DEBUG] /home/alge/R/x86_64-pc-linux-gnu-library/4.6/OpenCLeaR/bin/ocl_compiler -k /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/vignettes -i /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/vignettes/mh_sampler.cl -c ./.cl_cache -p 2 -d 0 -l /home/alge/R/x86_64-pc-linux-gnu-library/4.6/OpenCLeaR/kernel/libkernel.cl</code></pre>
+## 🔄 [OPENCL COMPILER] /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/.local_lib/x86_64-pc-linux-gnu-4.6/OpenCLeaR/bin/ocl_compiler -k /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/vignettes -i /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/vignettes/mh_sampler.cl -c ./.cl_cache -p 2 -d 0 -l /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/.local_lib/x86_64-pc-linux-gnu-4.6/OpenCLeaR/kernel/libkernel.cl</code></pre>
 <pre class="r"><code>invisible(parallel_MH_sampler_float(as.integer(100), as.integer(100), raw_data, mu_empirical, sigma_empirical))</code></pre>
 <pre><code>##  [OpenCLeaR Runtime] hardware change, RNGkind change or float/double mode change detected! recompile ...
-## 🔄 [CRITICAL-DEBUG] /home/alge/R/x86_64-pc-linux-gnu-library/4.6/OpenCLeaR/bin/ocl_compiler -k /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/vignettes -i /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/vignettes/mh_sampler.cl -c ./.cl_cache -p 2 -d 0 -l /home/alge/R/x86_64-pc-linux-gnu-library/4.6/OpenCLeaR/kernel/libkernel.cl -f</code></pre>
+## 🔄 [OPENCL COMPILER] /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/.local_lib/x86_64-pc-linux-gnu-4.6/OpenCLeaR/bin/ocl_compiler -k /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/vignettes -i /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/vignettes/mh_sampler.cl -c ./.cl_cache -p 2 -d 0 -l /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/.local_lib/x86_64-pc-linux-gnu-4.6/OpenCLeaR/kernel/libkernel.cl -f</code></pre>
 <div id="serial-r-loop" class="section level3">
 <h3>4.1. Serial R Loop</h3>
 <pre class="r"><code>timer_start &lt;- Sys.time()
@@ -954,7 +954,7 @@ convergence traceplots.</p>
 <tr class="odd">
 <td align="left">🔴 Pure R Script (1 Core)</td>
 <td align="left">Double</td>
-<td align="left">34.3537s</td>
+<td align="left">31.0428s</td>
 <td align="left">1.00x (Baseline)</td>
 <td align="right">5.0084</td>
 <td align="right">2.0273</td>
@@ -962,64 +962,64 @@ convergence traceplots.</p>
 <tr class="even">
 <td align="left">🟤 R Subprocesses (mclapply Multi)</td>
 <td align="left">Double</td>
-<td align="left">4.3704s</td>
-<td align="left">7.86x</td>
+<td align="left">4.3528s</td>
+<td align="left">7.13x</td>
 <td align="right">5.0084</td>
 <td align="right">2.0273</td>
 </tr>
 <tr class="odd">
 <td align="left">🟠 Native C++ Kernel (1 Thread)</td>
 <td align="left">Double</td>
-<td align="left">11.3298s</td>
-<td align="left">3.03x</td>
+<td align="left">14.4716s</td>
+<td align="left">2.15x</td>
 <td align="right">5.0086</td>
 <td align="right">2.0275</td>
 </tr>
 <tr class="even">
 <td align="left">🟡 RcppParallel TBB (CPU Threads)</td>
 <td align="left">Double</td>
-<td align="left">0.9655s</td>
-<td align="left">35.58x</td>
+<td align="left">0.9864s</td>
+<td align="left">31.47x</td>
 <td align="right">5.0085</td>
 <td align="right">2.0760</td>
 </tr>
 <tr class="odd">
 <td align="left">🚀 OpenCLeaR: NVIDIA GPU (Dev 0) double</td>
 <td align="left">Double</td>
-<td align="left">2.7739s</td>
-<td align="left">12.38x</td>
+<td align="left">2.7455s</td>
+<td align="left">11.31x</td>
 <td align="right">5.0085</td>
 <td align="right">2.0757</td>
 </tr>
 <tr class="even">
 <td align="left">🚀 OpenCLeaR: NVIDIA GPU (Dev 0) float</td>
 <td align="left">Float</td>
-<td align="left">0.3753s</td>
-<td align="left">91.52x</td>
+<td align="left">0.3757s</td>
+<td align="left">82.62x</td>
 <td align="right">5.0089</td>
 <td align="right">2.0759</td>
 </tr>
 <tr class="odd">
 <td align="left">🚀 OpenCLeaR: Intel GPU (Dev 1) float</td>
 <td align="left">Float</td>
-<td align="left">0.7804s</td>
-<td align="left">44.02x</td>
+<td align="left">0.7836s</td>
+<td align="left">39.62x</td>
 <td align="right">5.0080</td>
 <td align="right">2.0759</td>
 </tr>
 <tr class="even">
 <td align="left">🚀 OpenCLeaR: Intel CPU (Dev 2) POCL double</td>
 <td align="left">Double</td>
-<td align="left">9.4212s</td>
-<td align="left">3.65x</td>
+<td align="left">9.8750s</td>
+<td align="left">3.14x</td>
 <td align="right">5.0085</td>
 <td align="right">2.0760</td>
 </tr>
 <tr class="odd">
 <td align="left">🚀 OpenCLeaR: Intel CPU (Dev 2) POCL float</td>
 <td align="left">Float</td>
-<td align="left">8.1761s</td>
-<td align="left">4.20x</td>
+<td align="left">8.5519s</td>
+<td align="left">3.63x</td>
 <td align="right">5.0084</td>
 <td align="right">2.0760</td>
 </tr>

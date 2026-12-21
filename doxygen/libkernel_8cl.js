@@ -18,6 +18,7 @@ var libkernel_8cl =
     [ "rt", "libkernel_8cl.html#af1d6a35f70bf1c6179ff059fb8cc3cea", null ],
     [ "runif", "libkernel_8cl.html#aae37ae7383110faf8ca35f53afab05f0", null ],
     [ "rweibull", "libkernel_8cl.html#af3aebce4a6c43de2443fbedc7ebf5818", null ],
+    [ "atomic_add_real", "libkernel_8cl.html#a015812eb152d71d5a6ba5392b9d0a32b", null ],
     [ "core_cholesky", "libkernel_8cl.html#a8a3c2231dd4f8f2ba02442cbe93ef2a9", null ],
     [ "core_forward_substitute", "libkernel_8cl.html#ab43711da2645928a0c610636a70104ef", null ],
     [ "core_incomplete_beta", "libkernel_8cl.html#a022a21e828cb0f2c058e6a44ede1e62b", null ],
