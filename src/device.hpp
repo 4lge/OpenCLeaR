@@ -12,6 +12,10 @@
 // 2. Load our modified OpenPhysx class 'Device' (important for device*)
 #include "opencl.hpp"
 
+// 3. Error printing stuff
+#include "cl_error_lookup.hpp"
+
+
 struct TransientDevice {
   cl_context context;
   cl_device_id device;
@@ -59,7 +63,8 @@ struct TransientDevice {
       // Fallback to ALL
       err = clGetDeviceIDs(platform, CL_DEVICE_TYPE_ALL, 0, NULL, &num_devices);
       if (err != CL_SUCCESS || num_devices == 0) {
-        Rcpp::stop("OpenCL Error: No OpenCL devices found for platform %d", platform_id);
+        Rcpp::stop("OpenCL Error: No OpenCL devices found for platform %d (error code %d: %s)",
+                   platform_id, err, clerror::get_error_str(err).c_str());
       }
       devices.resize(num_devices);
       clGetDeviceIDs(platform, CL_DEVICE_TYPE_ALL, num_devices, devices.data(), &num_devices);
@@ -84,7 +89,8 @@ struct TransientDevice {
     // 4. Create context and queue
     this->context = clCreateContext(NULL, 1, &this->device, NULL, NULL, &err);
     if (err != CL_SUCCESS) {
-      Rcpp::stop("OpenCL Error: Failed to create context for device %d (error code %d)", device_id, err);
+      Rcpp::stop("OpenCL Error: Failed to create context for device %d (error code %d: %s)",
+                 device_id, err, clerror::get_error_str(err).c_str());
     }
     
 #ifdef __APPLE__
@@ -95,10 +101,10 @@ struct TransientDevice {
     this->queue = clCreateCommandQueueWithProperties(this->context, this->device, 0, &err);
 #endif
     if (err != CL_SUCCESS) {
-      Rcpp::stop("OpenCL Error: Failed to create command queue for device %d (error code %d)", device_id, err);
+      Rcpp::stop("OpenCL Error: Failed to create command queue for device %d (error code %d: %s)",
+                 device_id, err, clerror::get_error_str(err).c_str());
     }
-
-    // 5. Initialize wrapper
+       // 5. Initialize wrapper
     this->wrapper_device = new Device(
         this->context, 
         this->device, 

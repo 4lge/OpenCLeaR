@@ -39,7 +39,7 @@ inlineCxxPlugin <- function(...) {
     }
 
     plugin <- Rcpp::Rcpp.plugin.maker(
-                        include.before = "#include \"CLpp.hpp\"\n#include \"init.hpp\"\nstatic std::string global_math_library_code = \"\\n\"; inline std::string get_opencl_c_code() { return global_math_library_code; }\n",
+                        include.before = "#include <regex>\n#include \"CLpp.hpp\"\n#include \"init.hpp\"\n#include \"cl_error_lookup.hpp\"\nstatic std::string global_math_library_code = \"\\n\"; inline std::string get_opencl_c_code() { return global_math_library_code; }\n",
                         libs           = linker_flags,
                         package        = "OpenCLeaR"
                     )
@@ -84,7 +84,7 @@ inlineCxxPluginFloat <- function(...) {
     }
 
     plugin <- Rcpp::Rcpp.plugin.maker(
-                        include.before = "#include \"CLpp.hpp\"\n#include \"init.hpp\"\nstatic std::string global_math_library_code = \"\\n\";  inline std::string get_opencl_c_code() { return global_math_library_code; }\n",
+                        include.before = "#include <regex>\n#include \"CLpp.hpp\"\n#include \"init.hpp\"\n#include \"cl_error_lookup.hpp\"\nstatic std::string global_math_library_code = \"\\n\";  inline std::string get_opencl_c_code() { return global_math_library_code; }\n",
                         libs           = linker_flags,
                         package        = "OpenCLeaR"
                     )
@@ -130,7 +130,7 @@ inlineCxxPluginDouble <- function(...) {
     }
 
     plugin <- Rcpp::Rcpp.plugin.maker(
-                        include.before = "#include \"CLpp.hpp\"\n#include \"init.hpp\"\nstatic std::string global_math_library_code = \"\\n\"; inline std::string get_opencl_c_code() { return global_math_library_code; }\n",
+                        include.before = "#include <regex>\n#include \"CLpp.hpp\"\n#include \"init.hpp\"\n#include \"cl_error_lookup.hpp\"\nstatic std::string global_math_library_code = \"\\n\"; inline std::string get_opencl_c_code() { return global_math_library_code; }\n",
                         libs           = linker_flags,
                         package        = "OpenCLeaR"
                     )
@@ -594,8 +594,19 @@ inlineCL <- function(signature, kernel_file, interface_file, debug = FALSE, math
         "    #else\n",
         "        typedef float real;\n",
         "    #endif\n",
+        "    try {\n",
         full_cl_code,
-        cpp_source
+        cpp_source,
+        "\n    } catch (const std::exception& e) {\n",
+        "        std::string msg = e.what();\n",
+        "        std::smatch m;\n",
+        "        static const std::regex re(\"error code\\\\s*(-?[0-9]+)\");\n",
+        "        if (std::regex_search(msg, m, re)) {\n",
+        "            int code = std::stoi(m[1].str());\n",
+        "            msg += \" [\" + clerror::get_error_str(code) + \"]\";\n",
+        "        }\n",
+        "        Rcpp::stop(\"OpenCL error: \" + msg);\n",
+        "    }\n"
     )
     if (isTRUE(debug)) {
         sig_str <- paste(names(extended_signature), unname(extended_signature), sep = " = ", collapse = ", ")

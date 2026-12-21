@@ -1,13 +1,6 @@
 source("setup.R", local = TRUE)
-
 if (!isTRUE(getOption("OpenCLeaR.initialized"))) exit_file("no OpenCL device available")
 
-# 📊 TEST Q-FUNKTION (Quantils-Abgleich Binomial via Treppensuche)
-p_test <- seq(0.01, 0.99, length.out = 50)
-q_r    <- stats::qbinom(p_test, size = 20, prob = 0.3)
-q_ocl  <- qbinomOCL(p_test, size = 20, prob = 0.3)
-
-max_diff_q <- max(abs(q_r - q_ocl), na.rm = TRUE)
-
-message(sprintf("📊 [Test-Profil] qbinomOCL max diff: %.8f", max_diff_q))
-expect_true(max_diff_q == 0) # Diskrete Quantile müssen exakt matchen
+param_grid <- expand.grid(size = c(1L, 5L, 15L, 30L, 60L), prob = c(0.05, 0.25, 0.5, 0.75, 0.95))
+res <- eval_dpq_grid("qbinomOCL", qbinomOCL, stats::qbinom, seq(0.02, 0.98, length.out = 50), param_grid, discrete = TRUE)
+expect_true(res$ok, info = res$info)

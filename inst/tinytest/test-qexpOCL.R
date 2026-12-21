@@ -1,13 +1,6 @@
 source("setup.R", local = TRUE)
-
 if (!isTRUE(getOption("OpenCLeaR.initialized"))) exit_file("no OpenCL device available")
 
-# 📊 TEST Q-FUNKTION (Quantils-Abgleich Exponential)
-p_test <- seq(0.01, 0.99, length.out = 100)
-q_r    <- stats::qexp(p_test, rate = 1.5)
-q_ocl  <- qexpOCL(p_test, rate = 1.5)
-
-max_diff_q <- max(abs(q_r - q_ocl), na.rm = TRUE)
-
-message(sprintf("📊 [Test-Profil] qexpOCL max diff: %.8f", max_diff_q))
-expect_true(max_diff_q < 1e-5) # Da geschlossen analytisch, sehr scharf testbar
+param_grid <- data.frame(rate = c(0.1, 0.5, 1.0, 2.5, 5.0, 15.0))
+res <- eval_dpq_grid("qexpOCL", qexpOCL, stats::qexp, seq(0.01, 0.99, length.out = 80), param_grid, tol = 1e-5)
+expect_true(res$ok, info = res$info)

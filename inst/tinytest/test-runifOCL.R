@@ -1,11 +1,6 @@
 source("setup.R", local = TRUE)
-
 if (!isTRUE(getOption("OpenCLeaR.initialized"))) exit_file("no OpenCL device available")
 
-set.seed(42)
-
-# KS-Test vergleicht nativen R-Generator mit OpenCL (Mersenne Twister Skalierung)
-ks_res <- ks.test(stats::runif(100, min = 0, max = 5), runifOCL(100, min = 0, max = 5))
-
-message(sprintf("📊 [Test-Profil] runifOCL KS test p-value: %.6f", ks_res$p.value))
-expect_true(ks_res$p.value > 0.01)
+param_grid <- data.frame(min = c(-10, -2, 0, 1, 5, -50), max = c(-1, 2, 1, 10, 25, 50))
+res <- eval_rng_grid("runifOCL", runifOCL, stats::runif, param_grid, n = 4000L)
+expect_true(res$ok, info = res$info)

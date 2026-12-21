@@ -1,17 +1,11 @@
 source("setup.R", local = TRUE)
 if (!isTRUE(getOption("OpenCLeaR.initialized"))) exit_file("no OpenCL device available")
 
-set.seed(1234)
-x_vals =  seq(0.1,10,by=0.01)
-p_vals <- seq(0.01, 0.99, length.out = 50)
-sh <- 3.5
-rt <- 2.1
+r_dinvgamma <- function(x, shape, rate) exp(shape*log(rate) - lgamma(shape) - (shape+1)*log(x) - (rate/x))
+r_pinvgamma <- function(q, shape, rate) 1.0 - stats::pgamma(1.0 / q, shape = shape, rate = rate)
+r_qinvgamma <- function(p, shape, rate) 1.0 / stats::qgamma(1.0 - p, shape = shape, rate = rate)
+r_rinvgamma <- function(n, shape, rate) 1.0 / stats::rgamma(n, shape = shape, rate = rate)
 
-# Referenz-Funktionen über R-Base Gamma Verknüpfungen
-R_pinvgamma <- function(q, shape, rate) { 1.0 - stats::pgamma(1.0/q, shape = shape, rate = rate) }
-
-ocl_p <- pinvgammaOCL(x_vals, sh, rt); ref_p <- R_pinvgamma(x_vals, sh, rt)
-expect_equal(ocl_p, ref_p, tolerance = 1e-4)
-max_diff_p <- max(abs(ocl_p - ref_p), na.rm = TRUE)
-message(sprintf("📊 [Test-Profil] pinvgammaOCL max abs diff: %.6e", max_diff_p))
-
+param_grid <- expand.grid(shape = c(0.5, 1.2, 2.5, 5.0, 10.0), rate = c(0.2, 0.8, 2.0, 5.0, 10.0))
+res <- eval_dpq_grid("pinvgammaOCL", pinvgammaOCL, r_pinvgamma, seq(0.05, 10, length.out = 80), param_grid, tol = 1e-5)
+expect_true(res$ok, info = res$info)

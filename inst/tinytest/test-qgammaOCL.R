@@ -1,13 +1,6 @@
 source("setup.R", local = TRUE)
-
 if (!isTRUE(getOption("OpenCLeaR.initialized"))) exit_file("no OpenCL device available")
 
-# 📊 TEST Q-FUNKTION (Quantils-Abgleich Gamma)
-p_test <- seq(0.01, 0.99, length.out = 100)
-q_r    <- stats::qgamma(p_test, shape = 2, rate = 0.5)
-q_ocl  <- qgammaOCL(p_test, shape = 2, rate = 0.5)
-
-max_diff_q <- max(abs(q_r - q_ocl), na.rm = TRUE)
-
-message(sprintf("📊 [Test-Profil] qgammaOCL max diff: %.8f", max_diff_q))
-expect_true(max_diff_q < 1e-3) # Etwas weichere Toleranz wegen JIT Newton-Schleife
+param_grid <- expand.grid(shape = c(0.3, 0.8, 1.0, 2.5, 8.0), rate = c(0.2, 0.5, 1.0, 2.5, 6.0))
+res <- eval_dpq_grid("qgammaOCL", qgammaOCL, stats::qgamma, seq(0.02, 0.98, length.out = 80), param_grid, tol = 1e-3)
+expect_true(res$ok, info = res$info)

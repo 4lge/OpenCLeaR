@@ -1,13 +1,6 @@
 source("setup.R", local = TRUE)
-
 if (!isTRUE(getOption("OpenCLeaR.initialized"))) exit_file("no OpenCL device available")
 
-# 📊 TEST P-FUNKTION (CDF-Abgleich Binomial)
-q_test <- 0:20
-p_r    <- stats::pbinom(q_test, size = 20, prob = 0.3)
-p_ocl  <- pbinomOCL(q_test, size = 20, prob = 0.3)
-
-max_diff_p <- max(abs(p_r - p_ocl), na.rm = TRUE)
-
-message(sprintf("📊 [Test-Profil] pbinomOCL max diff: %.8f", max_diff_p))
-expect_true(max_diff_p < 1e-5)
+param_grid <- expand.grid(size = c(1L, 5L, 15L, 30L, 60L), prob = c(0.05, 0.25, 0.5, 0.75, 0.95))
+res <- eval_dpq_grid("pbinomOCL", pbinomOCL, stats::pbinom, function(p) 0:p$size, param_grid, tol = 1e-5)
+expect_true(res$ok, info = res$info)

@@ -1,13 +1,6 @@
 source("setup.R", local = TRUE)
-
 if (!isTRUE(getOption("OpenCLeaR.initialized"))) exit_file("no OpenCL device available")
 
-# 📊 TEST Q-FUNKTION (Quantils-Abgleich Chi-Quadrat)
-p_test <- seq(0.01, 0.99, length.out = 100)
-q_r    <- stats::qchisq(p_test, df = 5)
-q_ocl  <- qchisqOCL(p_test, df = 5)
-
-max_diff_q <- max(abs(q_r - q_ocl), na.rm = TRUE)
-
-message(sprintf("📊 [Test-Profil] qchisqOCL max diff: %.8f", max_diff_q))
-expect_true(max_diff_q < 1e-3) # Newton-Raphson Toleranz
+param_grid <- data.frame(df = c(1, 2, 5, 10, 25, 50))
+res <- eval_dpq_grid("qchisqOCL", qchisqOCL, stats::qchisq, seq(0.02, 0.98, length.out = 80), param_grid, tol = 1e-3)
+expect_true(res$ok, info = res$info)

@@ -1,13 +1,6 @@
 source("setup.R", local = TRUE)
-
 if (!isTRUE(getOption("OpenCLeaR.initialized"))) exit_file("no OpenCL device available")
 
-# 📊 TEST P-FUNKTION (CDF-Abgleich Gamma)
-q_test <- seq(0.1, 10, length.out = 100)
-p_r    <- stats::pgamma(q_test, shape = 2, rate = 0.5)
-p_ocl  <- pgammaOCL(q_test, shape = 2, rate = 0.5)
-
-max_diff_p <- max(abs(p_r - p_ocl), na.rm = TRUE)
-
-message(sprintf("📊 [Test-Profil] pgammaOCL max diff: %.8f", max_diff_p))
-expect_true(max_diff_p < 1e-5)
+param_grid <- expand.grid(shape = c(0.3, 0.8, 1.0, 2.5, 8.0), rate = c(0.2, 0.5, 1.0, 2.5, 6.0))
+res <- eval_dpq_grid("pgammaOCL", pgammaOCL, stats::pgamma, seq(0.05, 12, length.out = 80), param_grid, tol = 1e-5)
+expect_true(res$ok, info = res$info)

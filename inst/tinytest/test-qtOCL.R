@@ -1,13 +1,6 @@
 source("setup.R", local = TRUE)
-
 if (!isTRUE(getOption("OpenCLeaR.initialized"))) exit_file("no OpenCL device available")
 
-# 📊 TEST Q-FUNKTION (Quantils-Abgleich Student-t)
-p_test <- seq(0.02, 0.98, length.out = 100)
-q_r    <- stats::qt(p_test, df = 5)
-q_ocl  <- qtOCL(p_test, df = 5)
-
-max_diff_q <- max(abs(q_r - q_ocl), na.rm = TRUE)
-
-message(sprintf("📊 [Test-Profil] qtOCL max diff: %.8f", max_diff_q))
-expect_true(max_diff_q < 0.005) # Numerische Inversions-Toleranz
+param_grid <- data.frame(df = c(1, 2, 5, 10, 30, 100))
+res <- eval_dpq_grid("qtOCL", qtOCL, stats::qt, seq(0.02, 0.98, length.out = 80), param_grid, tol = 5e-3)
+expect_true(res$ok, info = res$info)

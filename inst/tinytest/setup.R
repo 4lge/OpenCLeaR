@@ -42,3 +42,60 @@ reg.finalizer(environment(), function(e) {
         }
     }
 }, onexit = TRUE)
+
+## ==============================================================================
+## GRID TEST HELPERS (Parameter-Gitter ueber bereits kompilierte JIT-Funktionen)
+## ==============================================================================
+
+eval_dpq_grid <- function(name, ocl_fn, r_fn, eval_grid, param_grid,
+                          tol = 1e-5, discrete = FALSE) {
+  max_err <- 0
+  worst_params <- NULL
+
+  for (i in seq_len(nrow(param_grid))) {
+    pars <- as.list(param_grid[i, , drop = FALSE])
+    x_vec <- if (is.function(eval_grid)) eval_grid(pars) else eval_grid
+
+    ref <- do.call(r_fn, c(list(x_vec), pars))
+    got <- do.call(ocl_fn, c(list(x_vec), pars))
+
+    valid <- is.finite(ref) | is.finite(got)
+    if (any(valid)) {
+      err <- max(abs(ref[valid] - got[valid]), na.rm = TRUE)
+      if (is.finite(err) && err > max_err) {
+        max_err <- err
+        worst_params <- pars
+      }
+    }
+  }
+
+  p_str <- if (is.null(worst_params)) "" else paste(names(worst_params), unlist(worst_params), sep = "=", collapse = ", ")
+  message(sprintf("📊 [Grid %2dx | %-12s] max diff: %.3e (worst: %s)",
+                  nrow(param_grid), name, max_err, p_str))
+  list(ok = if (discrete) (max_err == 0) else (max_err < tol),
+       info = sprintf("%s diff %.3e at %s", name, max_err, p_str))
+}
+
+eval_rng_grid <- function(name, ocl_fn, r_fn, param_grid, n = 4000L, min_p = 1e-5) {
+  min_pval <- 1.0
+  worst_params <- NULL
+
+  for (i in seq_len(nrow(param_grid))) {
+    pars <- as.list(param_grid[i, , drop = FALSE])
+    set.seed(1000 + i)
+    ref_s <- do.call(r_fn, c(list(n), pars))
+    got_s <- do.call(ocl_fn, c(list(n), pars))
+
+    pval <- suppressWarnings(stats::ks.test(ref_s, got_s)$p.value)
+    if (is.finite(pval) && pval < min_pval) {
+      min_pval <- pval
+      worst_params <- pars
+    }
+  }
+
+  p_str <- if (is.null(worst_params)) "" else paste(names(worst_params), unlist(worst_params), sep = "=", collapse = ", ")
+  message(sprintf("📊 [Grid %2dx | %-12s] min KS p-val: %.5f (worst: %s)",
+                  nrow(param_grid), name, min_pval, p_str))
+  list(ok = (min_pval > min_p),
+       info = sprintf("%s KS p=%.5f at %s", name, min_pval, p_str))
+}

@@ -1,7 +1,10 @@
-.PHONY: RdFiles source vignettes vignette-intro vignette-mcmc doxygen site reference site-clean vignettes-pdf
+.PHONY: RdFiles source vignettes vignette-intro vignette-mcmc doxygen site reference site-clean vignettes-pdf test
 
 VIGNETTE_RMDS  := $(wildcard vignettes/*.Rmd)
 VIGNETTE_HTMLS := $(patsubst vignettes/%.Rmd,inst/doc/%.html,$(VIGNETTE_RMDS))
+ARCH_TAG  := $(shell Rscript -e 'cat(paste0(R.version$$platform, "-", R.version$$major, ".", strsplit(R.version$$minor, "\\.")[[1]][1]))')
+LOCAL_LIB := $(CURDIR)/.local_lib/$(ARCH_TAG)
+
 
 
 
@@ -15,6 +18,9 @@ clean:
 	# Delete local artifacts in vignettes/
 	rm -rf vignettes/.cl_cache
 	rm -f README.html
+
+build-clean: 
+	rm -rf src/backend/build
 
 dist-clean: clean
 	rm -f vignettes/*log vignettes/*tex vignettes/*zip vignettes/*bak vignettes/*cl vignettes/*cpp 
@@ -44,6 +50,7 @@ dist-clean: clean
   src/backend/lib/ \
 	vignettes/OpenCLeaR-Overview.md \
 	vignettes/OpenCLeaR-Overview.log
+	rm -rf $(CURDIR)/.local_lib
 
 
 NAMESPACE: NAMESPACE.in src/RcppExports.cpp
@@ -71,16 +78,17 @@ vignette-diffusion: inst/doc/OpenCLeaR_Diffusion_Vignette.html
 vignette-white: inst/doc/OpenCLeaR_Whitepaper_Vignette.html
 
 # Pattern rule: builds exactly ONE vignette from vignettes/<name>.Rmd
-inst/doc/%.html: vignettes/%.Rmd
+inst/doc/%.html: vignettes/%.Rmd $(LOCAL_LIB)/.installed 
 	mkdir -p inst/doc
 	@echo "Processing vignette: $*..."
-	Rscript -e "rmarkdown::render('$<', output_format='html_document', output_dir='inst/doc')"
-	Rscript -e "knitr::purl('$<', output=file.path('inst/doc', '$*.R'))"
+	R_LIBS=$(LOCAL_LIB) Rscript -e "rmarkdown::render('$<', output_format='html_document', output_dir='inst/doc')"
+	R_LIBS=$(LOCAL_LIB) Rscript -e "knitr::purl('$<', output=file.path('inst/doc', '$*.R'))"
 	@title=$$(grep -m 1 "^title:" "$<" | sed -E 's/^title:[[:space:]]*["'\'']?(.*)["'\'']?/\1/' || echo "$*"); \
 	[ -z "$$title" ] && title="$*"; \
 	echo "%\\VignetteIndexEntry{$$title}" > inst/doc/$*.html.asis; \
 	echo "%\\VignetteEngine{knitr::rmarkdown}" >> inst/doc/$*.html.asis; \
 	echo "%\\VignetteEncoding{UTF-8}" >> inst/doc/$*.html.asis
+
 
 # Convenient short names for individual pdf vignettes
 vignette-intro-pdf: inst/doc/OpenCLeaR_Introduction_Vignette.pdf
@@ -89,15 +97,15 @@ vignette-geostat-pdf: inst/doc/OpenCLeaR_Geostatistics_Vignette.pdf
 vignette-diffusion-pdf: inst/doc/OpenCLeaR_Diffusion_Vignette.pdf
 vignette-white-pdf: inst/doc/OpenCLeaR_Whitepaper_Vignette.pdf
 
-inst/doc/%.pdf: vignettes/%.Rmd
+inst/doc/%.pdf: vignettes/%.Rmd $(LOCAL_LIB)/.installed 
 	mkdir -p inst/doc
 	@echo "Processing pdf vignette: $*..."
-	Rscript -e "rmarkdown::render('$<', output_format='pdf_document', output_dir='inst/doc')"
+	R_LIBS=$(LOCAL_LIB) Rscript -e "rmarkdown::render('$<', output_format='pdf_document', output_dir='inst/doc')"
 
 vignettes-pdf:
 	mkdir -p /tmp/openclear-pdfs
 	for f in vignettes/*.Rmd; do \
-		Rscript -e "rmarkdown::render('$$f', output_format='pdf_document', output_dir='/tmp/openclear-pdfs')"; \
+		R_LIBS=$(LOCAL_LIB) Rscript -e "rmarkdown::render('$$f', output_format='pdf_document', output_dir='/tmp/openclear-pdfs')"; \
 	done
 
 # Target for Doxygen documentation:
@@ -127,7 +135,7 @@ reference:
 
 # Builds the source package (.tar.gz) directly via devtools in the parent directory (..)
 # vignettes=TRUE ensures that devtools builds the vignettes cleanly and generates the index.
-source: vignettes doxygen
+source: build-clean vignettes doxygen
 	if [ -f /opt/intel/oneapi/setvars.sh ]; then \
 		. /opt/intel/oneapi/setvars.sh; \
 	fi; \
@@ -135,3 +143,24 @@ source: vignettes doxygen
 
 cleanchars:
 	perl -i -pe 's/[^\x00-\x7F]//g' R/OpenCLeaR-package.R R/debug.R R/nmath.R
+
+PKG_SRCS := DESCRIPTION NAMESPACE $(wildcard R/*.R) $(wildcard src/*.cpp src/*.hpp) $(wildcard inst/kernel/* inst/interface/* inst/include/*)
+
+$(LOCAL_LIB)/.installed: $(PKG_SRCS) 
+	@if [ ! -d src/backend/lib/OpenCL-Headers ]; then \
+		rm -rf src/backend/build; \
+	fi
+	mkdir -p $(LOCAL_LIB)
+	R CMD INSTALL --no-multiarch -l $(LOCAL_LIB) .
+	@touch $@
+
+install-local: $(LOCAL_LIB)/.installed
+
+test: install-local
+	@echo "Running tinytest suite against local build..."
+	R_LIBS=$(LOCAL_LIB) Rscript -e "tinytest::test_package('OpenCLeaR', lib.loc = '$(LOCAL_LIB)')"
+
+test-%: install-local
+	@echo "Running tinytest matching '$*' against local build..."
+	R_LIBS=$(LOCAL_LIB) Rscript -e 'files <- Sys.glob("inst/tinytest/test-*$**.R"); if (length(files) == 0L) stop("No test files matching: $*"); res <- lapply(files, tinytest::run_test_file); if (any(vapply(res, function(x) any(!as.logical(x)), logical(1L)))) quit(status = 1L)'
+

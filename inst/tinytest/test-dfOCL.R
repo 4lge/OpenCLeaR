@@ -1,13 +1,6 @@
 source("setup.R", local = TRUE)
-
 if (!isTRUE(getOption("OpenCLeaR.initialized"))) exit_file("no OpenCL device available")
 
-# 📊 TEST D-FUNKTION (Dichte-Abgleich F-Verteilung)
-x_test <- seq(0.1, 10, length.out = 100)
-d_r    <- stats::df(x_test, df1 = 5, df2 = 10)
-d_ocl  <- dfOCL(x_test, df1 = 5, df2 = 10)
-
-max_diff_d <- max(abs(d_r - d_ocl), na.rm = TRUE)
-
-message(sprintf("📊 [Test-Profil] dfOCL max diff: %.8f", max_diff_d))
-expect_true(max_diff_d < 1e-5)
+param_grid <- expand.grid(df1 = c(1, 2, 5, 12, 30), df2 = c(2, 5, 10, 25, 60))
+res <- eval_dpq_grid("dfOCL", dfOCL, stats::df, seq(0.1, 10, length.out = 80), param_grid, tol = 1e-5)
+expect_true(res$ok, info = res$info)

@@ -1,11 +1,6 @@
 source("setup.R", local = TRUE)
-
 if (!isTRUE(getOption("OpenCLeaR.initialized"))) exit_file("no OpenCL device available")
 
-set.seed(42)
-
-# KS-Test vergleicht nativen R-Generator mit OpenCL (exponentiierte Box-Muller Transformation)
-ks_res <- ks.test(stats::rlnorm(100, meanlog = 0, sdlog = 1), rlnormOCL(100, meanlog = 0, sdlog = 1))
-
-message(sprintf("📊 [Test-Profil] rlnormOCL KS test p-value: %.6f", ks_res$p.value))
-expect_true(ks_res$p.value > 0.01)
+param_grid <- expand.grid(meanlog = c(-2, -0.5, 0, 1, 2.5), sdlog = c(0.2, 0.5, 1, 1.5, 2.5))
+res <- eval_rng_grid("rlnormOCL", rlnormOCL, stats::rlnorm, param_grid, n = 4000L)
+expect_true(res$ok, info = res$info)

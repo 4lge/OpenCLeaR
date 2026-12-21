@@ -200,6 +200,9 @@ static real&#160;</td><td class="memItemRight" valign="bottom"><b>cos</b> (int x
 <tr class="memitem:a13e5c4d863f6a764dcdc88232a316150" id="r_a13e5c4d863f6a764dcdc88232a316150"><td class="memItemLeft" align="right" valign="top"><a id="a13e5c4d863f6a764dcdc88232a316150" name="a13e5c4d863f6a764dcdc88232a316150"></a>
 static real&#160;</td><td class="memItemRight" valign="bottom"><b>tan</b> (int x)</td></tr>
 <tr class="separator:a13e5c4d863f6a764dcdc88232a316150"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a015812eb152d71d5a6ba5392b9d0a32b" id="r_a015812eb152d71d5a6ba5392b9d0a32b"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="libkernel_8cl.html#a015812eb152d71d5a6ba5392b9d0a32b">atomic_add_real</a> (volatile float *const source, const float operand)</td></tr>
+<tr class="memdesc:a015812eb152d71d5a6ba5392b9d0a32b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lock-free atomic addition for single-precision floating-point values (<code>float</code>).  <br /></td></tr>
+<tr class="separator:a015812eb152d71d5a6ba5392b9d0a32b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3d055228da8788fdba29c8c2844ce376" id="r_a3d055228da8788fdba29c8c2844ce376"><td class="memItemLeft" align="right" valign="top">static uint&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="libkernel_8cl.html#a3d055228da8788fdba29c8c2844ce376">mt_rand</a> (uint *state, int *idx, uint *mt)</td></tr>
 <tr class="memdesc:a3d055228da8788fdba29c8c2844ce376"><td class="mdescLeft">&#160;</td><td class="mdescRight">Generates a 32-bit unsigned random integer using the Mersenne Twister (MT19937).  <br /></td></tr>
 <tr class="separator:a3d055228da8788fdba29c8c2844ce376"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -996,6 +999,53 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
 </div>
 </div>
 <h2 class="groupheader">Function Documentation</h2>
+<a id="a015812eb152d71d5a6ba5392b9d0a32b" name="a015812eb152d71d5a6ba5392b9d0a32b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a015812eb152d71d5a6ba5392b9d0a32b">&#9670;&#160;</a></span>atomic_add_real()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void atomic_add_real </td>
+          <td>(</td>
+          <td class="paramtype">volatile float *const&#160;</td>
+          <td class="paramname"><em>source</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const float&#160;</td>
+          <td class="paramname"><em>operand</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Lock-free atomic addition for single-precision floating-point values (<code>float</code>). </p>
+<p>Uses a Compare-And-Swap (<code>atomic_cmpxchg</code>) bit-reinterpretation loop because OpenCL 1.2 lacks native <code>atomic_add</code> for floating-point types. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">source</td><td>Pointer to target value in <code>__global</code> device memory. </td></tr>
+    <tr><td class="paramname">operand</td><td>Value to add atomically to <code>*source</code>. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Note</dt><dd>On AMD RDNA 3.5 / Strix Halo (<code>__AMD__</code> / <code>__GFX11__</code> / <code>__RDNA3__</code>), a 64-iteration loop guard prevents wavefront CAS livelocks under extreme write contention. </dd></dl>
+<dl class="section see"><dt>See also</dt><dd>Based on the standard OpenCL CAS bit-reinterpretation idiom (StackOverflow Q18950732), extended to 64-bit <code>double</code> and guarded against AMD RDNA wavefront livelocks. </dd></dl>
+
+</div>
+</div>
 <a id="a8a3c2231dd4f8f2ba02442cbe93ef2a9" name="a8a3c2231dd4f8f2ba02442cbe93ef2a9"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a8a3c2231dd4f8f2ba02442cbe93ef2a9">&#9670;&#160;</a></span>core_cholesky()</h2>
 

@@ -11,7 +11,7 @@
 
 <meta name="author" content="OpenCLeaR Developer" />
 
-<meta name="date" content="2026-12-20" />
+<meta name="date" content="2026-12-21" />
 
 <title>OpenCLeaR: Architectural Internals and Runtime JIT Compilation</title>
 
@@ -355,7 +355,7 @@ Runtime JIT Compilation</h1>
 <h3 class="subtitle">Breaking the Static Compilation Barrier in Parallel
 R Packages</h3>
 <h4 class="author">OpenCLeaR Developer</h4>
-<h4 class="date">2026-12-20</h4>
+<h4 class="date">2026-12-21</h4>
 
 </div>
 
@@ -363,12 +363,11 @@ R Packages</h3>
 <div id="abstract" class="section level2">
 <h2>Abstract</h2>
 <p>Traditional high-performance R packages written in compiled languages
-(C, C++, Fortran) rely heavily on static ahead-of-time (AOT) compilation
-during the package installation phase. While highly efficient for fixed
-algorithmic paths, this paradigm introduces severe limitations when
-handling user-defined mathematical models, such as adaptive Markov Chain
-Monte Carlo (MCMC) proposal densities or dynamic spatial interpolation
-kernels.</p>
+(C, C++, Fortran) rely obviously on static ahead-of-time (AOT)
+compilation during the package installation phase. While highly
+efficient for fixed algorithmic paths, this paradigm introduces
+limitations when handling user-defined mathematical models which need to
+be adopted to the underlying computational hardware on the fly.</p>
 <p>This whitepaper details the architectural design of
 <code>OpenCLeaR</code>, an R framework that bypasses the static
 compilation barrier. By bridging the R interpreter session with the
@@ -382,7 +381,7 @@ into hardware-parallelized GPGPU machine code at runtime.</p>
 <h2>1. Introduction &amp; Historical Motivation</h2>
 <p>The computational bottleneck in statistical computing often arises
 from elementary, element-wise loops executed over dense datasets. A
-prime example is Inverse Distance Weighting (IDW), where the prediction
+simple example is Inverse Distance Weighting (IDW), where the prediction
 value <span class="math inline">\(\hat{z}(s_0)\)</span> at an unobserved
 location <span class="math inline">\(s_0\)</span> is determined by a
 linearly weighted combination of surrounding observations:</p>
@@ -391,19 +390,25 @@ z_i}{\sum_{i=1}^{N} w_i},
 \quad \text{where } w_i = \frac{1}{d(s_0, s_i)^p}\]</span></p>
 <p>Evaluating this expression across a massive target prediction matrix
 <span class="math inline">\(M\)</span> against <span class="math inline">\(N\)</span> tracking stations maps to an <span class="math inline">\(O(M \times N)\)</span> computational complexity.
-Of course there is no need to search for a parallel solutiuon if you
-apply this only to small to medium sized setups.</p>
+It is choosen here as an introductory example because of its algorithmic
+simplicity. Of course there is no need to search for a parallel solution
+if you apply this only to small to medium sized setups, so</p>
 <p>The early design phase of this framework faced a stark dilemma:
-forcing the user to pre-define all potential distance metrics and weight
+Forcing the user to pre-define all potential distance metrics and weight
 functions <span class="math inline">\(w_i\)</span> ahead of time, or
 suffering severe interpreter loop overhead inside R. The conceptual
 solution required a runtime compiler gateway that could accomplish three
-critical steps: 1. Load a parameterized, abstract template kernel string
-from the package directory. 2. Inject user-specified parameters,
-hardware precision profiles (FP32/FP64), and custom distribution
-functions into the source code at runtime. 3. Automatically marshall R
-matrix memory structures directly into the physical host-device
-abstraction layer without manual user intervention.</p>
+critical steps:</p>
+<ol style="list-style-type: decimal">
+<li>Load a parameterized, abstract template kernel code from the package
+directory.</li>
+<li>Inject user-specified parameters, hardware precision profiles
+(FP32/FP64), and optionally custom distribution functions into the
+source code at runtime (not used in this example).</li>
+<li>Automatically marshall R matrix memory structures directly into the
+physical host-device abstraction layer without manual user
+intervention.</li>
+</ol>
 <p>This architectural requirement led directly to the implementation of
 the <code>oclFunction</code> framework provided by
 <code>OpenCLeaR</code>.</p>
@@ -424,7 +429,7 @@ implementation via R’s <code>.C()</code> interface requires explicit
 hardware-level block configuration, manual host-to-device memory
 mirroring, and synchronous device cleanup to prevent devastating VRAM
 corruption and leaks. The following code is not completely shown – this
-is meant as asketch only:</p>
+is meant as a sketch only:</p>
 <pre class="cpp"><code>// CUDA and R #include statements skipped here for smaller display
 __global__ void IDWkernel(double *d_x0, double *d_y0, double *d_z0, int n0,
                           double *d_x, double *d_y, double *d_z, int n,
@@ -464,6 +469,7 @@ extern &quot;C&quot; void cuIDW(double *x0, double *y0, double *z0, int *n0,
   // Synchronous Host-to-Device memory mirroring
   cudaStat = cudaMemcpy(d_x0, x0, *n0 * sizeof(double), cudaMemcpyHostToDevice);
   cudaStat = cudaMemcpy(d_x,  x,  *n  * sizeof(double), cudaMemcpyHostToDevice);
+  // ... [Repeated for all 6 sequential data buffers] ...
 
   // Explicit hardware grid execution geometry execution call, feed input pointers:
   IDWkernel&lt;&lt;&lt;(jobs + THREADS - 1) / THREADS, THREADS&gt;&gt;&gt;(d_x0, d_y0, d_z0, *n0, 
@@ -530,18 +536,22 @@ void IDWoc(double *x0, double *y0, double *z0, int *n0, double *x, double *y, do
   clReleaseKernel(kernel); 
   clReleaseMemObject(x0_mem_obj); // Repeat for other variables ...
   clReleaseContext(context);
-  // In this shortened sketch we didnt encapsulate the cl* calls in apropriate 
+  // Again in this shortened sketch we didnt encapsulate the cl* calls in apropriate 
   // if-then-else blocks catching possible errors, which should be done!
-  // Side-note: There is no standard error rporting other than integer numbers,
-  // readable error statements need to be written yourself.
+  // Side-note: There is no standard error reporting other than integer numbers,
+  // readable error statements need to be written by yourself.
 }</code></pre>
+<p>Full versions of this code can be viewed in action <a href="https://www.stat.aau.at/agebhard/posts/r-code-parallel/">here</a>
+where it is compared to serial interpreted and compiled code.</p>
 </div>
 </div>
 <div id="the-openclear-solution-automated-jit-abstraction" class="section level2">
 <h2>1.2. The OpenCLeaR Solution: Automated JIT Abstraction</h2>
 <p><code>OpenCLeaR</code> entirely eradicates this hundreds-of-lines
-configuration layer. It synthesizes the performance of native OpenCL
-with the structural simplicity of standard R.</p>
+configuration layer thanks to the C++ objects created by Moritz Lehmann
+in his upstream ProjectPhysx OpenCL Wrapper classes. Now in combination
+with Rcpp it synthesizes the performance of native OpenCL with the
+structural simplicity of standard R.</p>
 <p>By handling memory virtualization, index argument matching, platform
 selection, and build-log routing under the hood, the entire multi-tiered
 boilerplate collapses into a single declarative R block:</p>
@@ -821,7 +831,7 @@ targets &lt;- expand.grid(x0 = ax, y0 = ax)
 # Warm-up compilation pass
 invisible(idw_baseline_gpu(targets$x0[1:10], targets$y0[1:10], obs_x, obs_y, obs_z, p = 2.0))</code></pre>
 <pre><code>##  [OpenCLeaR Runtime] hardware change, RNGkind change or float/double mode change detected! recompile ...
-## 🔄 [CRITICAL-DEBUG] /home/alge/R/x86_64-pc-linux-gnu-library/4.6/OpenCLeaR/bin/ocl_compiler -k /home/alge/R/x86_64-pc-linux-gnu-library/4.6/OpenCLeaR/kernel -i /home/alge/R/x86_64-pc-linux-gnu-library/4.6/OpenCLeaR/kernel/idw_kernel.cl -c ./.cl_cache -p 0 -d 0 -l /home/alge/R/x86_64-pc-linux-gnu-library/4.6/OpenCLeaR/kernel/libkernel.cl</code></pre>
+## 🔄 [OPENCL COMPILER] /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/.local_lib/x86_64-pc-linux-gnu-4.6/OpenCLeaR/bin/ocl_compiler -k /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/.local_lib/x86_64-pc-linux-gnu-4.6/OpenCLeaR/kernel -i /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/.local_lib/x86_64-pc-linux-gnu-4.6/OpenCLeaR/kernel/idw_kernel.cl -c ./.cl_cache -p 0 -d 0 -l /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/.local_lib/x86_64-pc-linux-gnu-4.6/OpenCLeaR/kernel/libkernel.cl</code></pre>
 <pre class="r"><code># Timed full-grid GPU evaluation (40,000 targets x 500 stations = 20,000,000 pairs)
 t_gpu &lt;- system.time({
   z_gpu &lt;- idw_baseline_gpu(targets$x0, targets$y0, obs_x, obs_y, obs_z, p = 2.0)
@@ -839,8 +849,8 @@ vectorized base R reference implementation (<code>outer()</code> matrix
 distance evaluation). For an extended cross-language comparison covering
 pure R, C/Fortran, <code>Rcpp</code> / <code>RcppParallel</code>, native
 CUDA, and raw OpenCL on identical spatial interpolation tasks, see the
-accompanying benchmark study at &lt;<a href="https://www.stat.aau.at/alge/blogR/posts/r-code-benchmark/" class="uri">https://www.stat.aau.at/alge/blogR/posts/r-code-benchmark/</a>
-&gt;.</p>
+accompanying benchmark study at an <a href="https://www.stat.aau.at/agebhard/posts/r-code-benchmark/">accompanying
+benchmark study</a>.</p>
 <pre class="r"><code>t_r &lt;- system.time({
   dx &lt;- outer(targets$x0, obs_x, &quot;-&quot;)
   dy &lt;- outer(targets$y0, obs_y, &quot;-&quot;)
@@ -851,7 +861,7 @@ accompanying benchmark study at &lt;<a href="https://www.stat.aau.at/alge/blogR/
 
 cat(sprintf(&quot;Base R vectorized time: %.4f s | Speedup: %.2fx | Max abs diff: %.2e\n&quot;,
             t_r, t_r / t_gpu, max(abs(z_gpu - z_r))))</code></pre>
-<pre><code>## Base R vectorized time: 0.8590 s | Speedup: 37.35x | Max abs diff: 2.78e-15</code></pre>
+<pre><code>## Base R vectorized time: 0.7580 s | Speedup: 32.96x | Max abs diff: 2.78e-15</code></pre>
 <pre class="r"><code>CleanCLCache()</code></pre>
 <hr />
 </div>

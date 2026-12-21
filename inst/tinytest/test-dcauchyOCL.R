@@ -1,13 +1,6 @@
 source("setup.R", local = TRUE)
-
 if (!isTRUE(getOption("OpenCLeaR.initialized"))) exit_file("no OpenCL device available")
 
-# 📊 TEST D-FUNKTION (Dichte-Abgleich Cauchy)
-x_test <- seq(-5, 5, length.out = 100)
-d_r    <- stats::dcauchy(x_test, location = 0, scale = 1)
-d_ocl  <- dcauchyOCL(x_test, location = 0, scale = 1)
-
-max_diff_d <- max(abs(d_r - d_ocl), na.rm = TRUE)
-
-message(sprintf("📊 [Test-Profil] dcauchyOCL max diff: %.8f", max_diff_d))
-expect_true(max_diff_d < 1e-5)
+param_grid <- expand.grid(location = c(-10, -1, 0, 2.5, 15), scale = c(0.2, 0.5, 1, 2.5, 8))
+res <- eval_dpq_grid("dcauchyOCL", dcauchyOCL, stats::dcauchy, function(p) seq(p$location - 5*p$scale, p$location + 5*p$scale, length.out = 80), param_grid, tol = 1e-5)
+expect_true(res$ok, info = res$info)

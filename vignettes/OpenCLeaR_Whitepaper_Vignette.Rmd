@@ -24,12 +24,11 @@ library(OpenCLeaR)
 ## Abstract
 
 Traditional high-performance R packages written in compiled languages
-(C, C++, Fortran) rely heavily on static ahead-of-time (AOT)
+(C, C++, Fortran) rely obviously on static ahead-of-time (AOT)
 compilation during the package installation phase. While highly
-efficient for fixed algorithmic paths, this paradigm introduces severe
-limitations when handling user-defined mathematical models, such as
-adaptive Markov Chain Monte Carlo (MCMC) proposal densities or dynamic
-spatial interpolation kernels.
+efficient for fixed algorithmic paths, this paradigm introduces 
+limitations when handling user-defined mathematical models which need 
+to be adopted to the underlying computational hardware on the fly.
 
 This whitepaper details the architectural design of `OpenCLeaR`, an R
 framework that bypasses the static compilation barrier. By bridging
@@ -44,7 +43,7 @@ directly into hardware-parallelized GPGPU machine code at runtime.
 
 The computational bottleneck in statistical computing often arises
 from elementary, element-wise loops executed over dense datasets. A
-prime example is Inverse Distance Weighting (IDW), where the
+simple example is Inverse Distance Weighting (IDW), where the
 prediction value $\hat{z}(s_0)$ at an unobserved location $s_0$ is
 determined by a linearly weighted combination of surrounding
 observations:
@@ -54,20 +53,22 @@ $$\hat{z}(s_0) = \frac{\sum_{i=1}^{N} w_i z_i}{\sum_{i=1}^{N} w_i},
 
 Evaluating this expression across a massive target prediction matrix
 $M$ against $N$ tracking stations maps to an $O(M \times N)$
-computational complexity. Of course there is no need to search for a
-parallel solutiuon if you apply this only to small to medium sized
-setups.
+computational complexity. It is choosen here as an introductory
+example because of its algorithmic simplicity. Of course there is no
+need to search for a parallel solution if you apply this only to
+small to medium sized setups, so 
 
 The early design phase of this framework faced a stark dilemma:
-forcing the user to pre-define all potential distance metrics and
+Forcing the user to pre-define all potential distance metrics and
 weight functions $w_i$ ahead of time, or suffering severe interpreter
 loop overhead inside R. The conceptual solution required a runtime
 compiler gateway that could accomplish three critical steps:
-1. Load a parameterized, abstract template kernel string from the
+
+1. Load a parameterized, abstract template kernel code from the
    package directory.
 2. Inject user-specified parameters, hardware precision profiles
-   (FP32/FP64), and custom distribution functions into the source code
-   at runtime.
+   (FP32/FP64), and optionally custom distribution functions into the
+   source code at runtime (not used in this example).
 3. Automatically marshall R matrix memory structures directly into the
    physical host-device abstraction layer without manual user
    intervention.
@@ -93,7 +94,7 @@ implementation via R's `.C()` interface requires explicit
 hardware-level block configuration, manual host-to-device memory
 mirroring, and synchronous device cleanup to prevent devastating VRAM
 corruption and leaks. The following code is not completely shown --
-this is meant as asketch only:
+this is meant as a sketch only:
 
 ```cpp
 // CUDA and R #include statements skipped here for smaller display
@@ -135,6 +136,7 @@ extern "C" void cuIDW(double *x0, double *y0, double *z0, int *n0,
   // Synchronous Host-to-Device memory mirroring
   cudaStat = cudaMemcpy(d_x0, x0, *n0 * sizeof(double), cudaMemcpyHostToDevice);
   cudaStat = cudaMemcpy(d_x,  x,  *n  * sizeof(double), cudaMemcpyHostToDevice);
+  // ... [Repeated for all 6 sequential data buffers] ...
 
   // Explicit hardware grid execution geometry execution call, feed input pointers:
   IDWkernel<<<(jobs + THREADS - 1) / THREADS, THREADS>>>(d_x0, d_y0, d_z0, *n0, 
@@ -204,18 +206,25 @@ void IDWoc(double *x0, double *y0, double *z0, int *n0, double *x, double *y, do
   clReleaseKernel(kernel); 
   clReleaseMemObject(x0_mem_obj); // Repeat for other variables ...
   clReleaseContext(context);
-  // In this shortened sketch we didnt encapsulate the cl* calls in apropriate 
+  // Again in this shortened sketch we didnt encapsulate the cl* calls in apropriate 
   // if-then-else blocks catching possible errors, which should be done!
-  // Side-note: There is no standard error rporting other than integer numbers,
-  // readable error statements need to be written yourself.
+  // Side-note: There is no standard error reporting other than integer numbers,
+  // readable error statements need to be written by yourself.
 }
 ```
+
+Full versions of this code can be viewed in action 
+[here](https://www.stat.aau.at/agebhard/posts/r-code-parallel/) 
+where it is compared to serial interpreted and compiled code.
+
 
 ## 1.2. The OpenCLeaR Solution: Automated JIT Abstraction
 
 `OpenCLeaR` entirely eradicates this hundreds-of-lines configuration
-layer. It synthesizes the performance of native OpenCL with the
-structural simplicity of standard R.
+layer thanks to the C++ objects created by Moritz Lehmann in his
+upstream ProjectPhysx OpenCL Wrapper classes. Now in combination with Rcpp it
+synthesizes the performance of native OpenCL with the structural
+simplicity of standard R.
 
 By handling memory virtualization, index argument matching, platform
 selection, and build-log routing under the hood, the entire
@@ -510,8 +519,8 @@ To quantify the impact of runtime GPGPU offloading, we compare
 reference implementation (`outer()` matrix distance evaluation). For
 an extended cross-language comparison covering pure R, C/Fortran,
 `Rcpp` / `RcppParallel`, native CUDA, and raw OpenCL on identical
-spatial interpolation tasks, see the accompanying benchmark study at
-<https://www.stat.aau.at/alge/blogR/posts/r-code-benchmark/ >.
+spatial interpolation tasks, see the accompanying benchmark study at an 
+[accompanying benchmark study](https://www.stat.aau.at/agebhard/posts/r-code-benchmark/).
 
 ```{r benchmark_idw}
 t_r <- system.time({

@@ -1,11 +1,6 @@
 source("setup.R", local = TRUE)
-
 if (!isTRUE(getOption("OpenCLeaR.initialized"))) exit_file("no OpenCL device available")
 
-set.seed(42)
-
-# KS-Test validiert die stochastische Simulation des Ziehens ohne Zurücklegen
-ks_res <- ks.test(stats::rhyper(100, m = 10, n = 7, k = 8), rhyperOCL(100, m = 10, n = 7, k = 8))
-
-message(sprintf("📊 [Test-Profil] rhyperOCL KS test p-value: %.6f", ks_res$p.value))
-expect_true(ks_res$p.value > 0.01)
+param_grid <- data.frame(m = c(5L, 10L, 20L, 15L, 30L, 12L), n = c(5L, 7L, 10L, 25L, 15L, 12L), k = c(4L, 8L, 12L, 10L, 20L, 24L))
+res <- eval_rng_grid("rhyperOCL", rhyperOCL, stats::rhyper, param_grid, n = 4000L)
+expect_true(res$ok, info = res$info)

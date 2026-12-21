@@ -34,12 +34,13 @@
 ^docs(/|$)
 ^html(/|$)
 ^Meta$
-^vignettes/.*\.Rmd$
 ^vignettes/.*\.qmd$
 ^vignettes/.*\.png$
+^vignettes/.*\.cl$
+^vignettes/.*\.cpp$
 ^vignettes/\.cl_cache$
 ^cran-comments\.md$
-^vignettes/.*$
 ^Doxyfile$
 ^_pkgdown\.yml$
 ^.*\.diff$
+^.local_lib(/|$)

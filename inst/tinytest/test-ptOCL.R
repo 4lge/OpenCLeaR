@@ -1,13 +1,6 @@
 source("setup.R", local = TRUE)
-
 if (!isTRUE(getOption("OpenCLeaR.initialized"))) exit_file("no OpenCL device available")
 
-# 📊 TEST P-FUNKTION (CDF-Abgleich Student-t)
-q_test <- seq(-4, 4, length.out = 100)
-p_r    <- stats::pt(q_test, df = 5)
-p_ocl  <- ptOCL(q_test, df = 5)
-
-max_diff_p <- max(abs(p_r - p_ocl), na.rm = TRUE)
-
-message(sprintf("📊 [Test-Profil] ptOCL max diff: %.8f", max_diff_p))
-expect_true(max_diff_p < 1e-5)
+param_grid <- data.frame(df = c(1, 2, 5, 10, 30, 100))
+res <- eval_dpq_grid("ptOCL", ptOCL, stats::pt, seq(-5, 5, length.out = 80), param_grid, tol = 1e-5)
+expect_true(res$ok, info = res$info)

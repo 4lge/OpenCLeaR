@@ -1,13 +1,6 @@
 source("setup.R", local = TRUE)
-
 if (!isTRUE(getOption("OpenCLeaR.initialized"))) exit_file("no OpenCL device available")
 
-# 📊 TEST D-FUNKTION (PMF-Abgleich Binomial)
-x_test <- 0:20
-d_r    <- stats::dbinom(x_test, size = 20, prob = 0.3)
-d_ocl  <- dbinomOCL(x_test, size = 20, prob = 0.3)
-
-max_diff_d <- max(abs(d_r - d_ocl), na.rm = TRUE)
-
-message(sprintf("📊 [Test-Profil] dbinomOCL max diff: %.8f", max_diff_d))
-expect_true(max_diff_d < 1e-5)
+param_grid <- expand.grid(size = c(1L, 5L, 15L, 30L, 60L), prob = c(0.05, 0.25, 0.5, 0.75, 0.95))
+res <- eval_dpq_grid("dbinomOCL", dbinomOCL, stats::dbinom, function(p) 0:p$size, param_grid, tol = 1e-5)
+expect_true(res$ok, info = res$info)

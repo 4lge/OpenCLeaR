@@ -11,7 +11,7 @@
 
 <meta name="author" content="OpenCLeaR Developer" />
 
-<meta name="date" content="2026-12-19" />
+<meta name="date" content="2026-12-21" />
 
 <title>OpenCLeaR Introduction: From Vector Addition to Multi-Epoch Neural Network Training</title>
 
@@ -353,7 +353,7 @@ display: none;
 <h1 class="title toc-ignore">OpenCLeaR Introduction: From Vector
 Addition to Multi-Epoch Neural Network Training</h1>
 <h4 class="author">OpenCLeaR Developer</h4>
-<h4 class="date">2026-12-19</h4>
+<h4 class="date">2026-12-21</h4>
 
 </div>
 
@@ -613,7 +613,7 @@ time_cpu_vec &lt;- as.numeric(difftime(end_cpu_vec, start_cpu_vec, units = &quot
 
 silent_warmup_vec &lt;- sigmoid_vector_gpu(vec_a[1:10], vec_b[1:10])</code></pre>
 <pre><code>##  [OpenCLeaR Runtime] hardware change, RNGkind change or float/double mode change detected! recompile ...
-## 🔄 [CRITICAL-DEBUG] /home/alge/R/x86_64-pc-linux-gnu-library/4.6/OpenCLeaR/bin/ocl_compiler -k /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/vignettes -i /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/vignettes/sigmoid_add_kernel.cl -c ./.cl_cache -p 0 -d 0 -l /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/vignettes/libkernel.cl</code></pre>
+## 🔄 [OPENCL COMPILER] /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/.local_lib/x86_64-pc-linux-gnu-4.6/OpenCLeaR/bin/ocl_compiler -k /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/vignettes -i /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/vignettes/sigmoid_add_kernel.cl -c ./.cl_cache -p 0 -d 0 -l /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/vignettes/libkernel.cl</code></pre>
 <pre class="r"><code>start_gpu_vec &lt;- Sys.time()
 res_gpu_vec &lt;- sigmoid_vector_gpu(vec_a, vec_b)
 end_gpu_vec &lt;- Sys.time()
@@ -623,9 +623,9 @@ max_diff_vec &lt;- max(abs(res_cpu_vec - res_gpu_vec))
 cat(&quot;📊 Vector Maximum Discrepancy:&quot;, max_diff_vec, &quot;\n&quot;)</code></pre>
 <pre><code>## 📊 Vector Maximum Discrepancy: 2.220446e-16</code></pre>
 <pre class="r"><code>cat(&quot;⏱️ CPU Vector Time:&quot;, round(time_cpu_vec, 4), &quot;s\n&quot;)</code></pre>
-<pre><code>## ⏱️ CPU Vector Time: 0.0663 s</code></pre>
+<pre><code>## ⏱️ CPU Vector Time: 0.0709 s</code></pre>
 <pre class="r"><code>cat(&quot;⏱️ GPU Vector Time:&quot;, round(time_gpu_vec, 4), &quot;s (Speedup:&quot;, round(time_cpu_vec / time_gpu_vec, 2), &quot;x)\n&quot;)</code></pre>
-<pre><code>## ⏱️ GPU Vector Time: 0.0712 s (Speedup: 0.93 x)</code></pre>
+<pre><code>## ⏱️ GPU Vector Time: 0.0747 s (Speedup: 0.95 x)</code></pre>
 <p>In this example the parallel processing overhead of shifting memory
 forth and back between host and device diminishes the speed gain from
 OpenCL. Of course this depends on the hardware used to execute this
@@ -785,7 +785,7 @@ writeLines(forward_interface_src, &quot;./nn_forward_rcpp.cpp&quot;)</code></pre
 R and in parallel on OpenCL device:</p>
 <pre class="r"><code>silent_warmup_nnet &lt;- nn_forward_gpu(as.matrix(1:25,5,5), as.matrix(runif(25),5,5), 5:1)</code></pre>
 <pre><code>##  [OpenCLeaR Runtime] hardware change, RNGkind change or float/double mode change detected! recompile ...
-## 🔄 [CRITICAL-DEBUG] /home/alge/R/x86_64-pc-linux-gnu-library/4.6/OpenCLeaR/bin/ocl_compiler -k /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/vignettes -i /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/vignettes/nn_forward_kernel.cl -c ./.cl_cache -p 0 -d 0 -l /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/vignettes/libkernel.cl</code></pre>
+## 🔄 [OPENCL COMPILER] /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/.local_lib/x86_64-pc-linux-gnu-4.6/OpenCLeaR/bin/ocl_compiler -k /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/vignettes -i /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/vignettes/nn_forward_kernel.cl -c ./.cl_cache -p 0 -d 0 -l /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/vignettes/libkernel.cl</code></pre>
 <pre class="r"><code>set.seed(123)
 test_X &lt;- matrix(runif(200 * 50, -1, 1), nrow = 200)
 test_W &lt;- matrix(runif(50 * 30, -0.1, 0.1), nrow = 50)
@@ -804,9 +804,9 @@ max_diff_nnet &lt;- max(abs(res_nnet_cpu - res_nnet_gpu))
 cat(&quot;📊 Forward Pass Max Discrepancy:&quot;, max_diff_nnet, &quot;\n&quot;)</code></pre>
 <pre><code>## 📊 Forward Pass Max Discrepancy: 1.110223e-16</code></pre>
 <pre class="r"><code>cat(&quot;⏱️ CPU Vector Time:&quot;, round(time_cpu_nnet, 4), &quot;s\n&quot;)</code></pre>
-<pre><code>## ⏱️ CPU Vector Time: 8e-04 s</code></pre>
+<pre><code>## ⏱️ CPU Vector Time: 0.001 s</code></pre>
 <pre class="r"><code>cat(&quot;⏱️ GPU Vector Time:&quot;, round(time_gpu_nnet, 4), &quot;s (Speedup:&quot;, round(time_cpu_nnet / time_gpu_nnet, 2), &quot;x)\n&quot;)</code></pre>
-<pre><code>## ⏱️ GPU Vector Time: 0.0013 s (Speedup: 0.63 x)</code></pre>
+<pre><code>## ⏱️ GPU Vector Time: 0.0023 s (Speedup: 0.41 x)</code></pre>
 <p>Here again the speedup depends on your hardware. If your local BLAS
 libraries use for matrix multiplication are really fast the non parallel
 CPU call might win here.</p>
@@ -1025,7 +1025,7 @@ and GPU VRAM in every single epoch:</p>
 # Warm-up pass to isolate JIT compilation latency
 invisible(nn_single_step_gpu(mat_X[1:10, ], mat_W, vec_b, mat_dY[1:10, ]))</code></pre>
 <pre><code>##  [OpenCLeaR Runtime] hardware change, RNGkind change or float/double mode change detected! recompile ...
-## 🔄 [CRITICAL-DEBUG] /home/alge/R/x86_64-pc-linux-gnu-library/4.6/OpenCLeaR/bin/ocl_compiler -k /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/vignettes -i /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/vignettes/nn_training_kernels.cl -c ./.cl_cache -p 0 -d 0 -l /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/vignettes/libkernel.cl</code></pre>
+## 🔄 [OPENCL COMPILER] /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/.local_lib/x86_64-pc-linux-gnu-4.6/OpenCLeaR/bin/ocl_compiler -k /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/vignettes -i /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/vignettes/nn_training_kernels.cl -c ./.cl_cache -p 0 -d 0 -l /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/vignettes/libkernel.cl</code></pre>
 <pre class="r"><code># Launch the unoptimized loop driven by R
 unopt_W &lt;- mat_W
 unopt_b &lt;- vec_b
@@ -1041,7 +1041,7 @@ end_unopt &lt;- Sys.time()
 time_unopt &lt;- as.numeric(difftime(end_unopt, start_unopt, units = &quot;secs&quot;))
 
 cat(&quot;⏱️ Unoptimized Host-Loop GPU Time (with per-epoch PCIe transfers):&quot;, round(time_unopt, 4), &quot;seconds\n&quot;)</code></pre>
-<pre><code>## ⏱️ Unoptimized Host-Loop GPU Time (with per-epoch PCIe transfers): 8.0173 seconds</code></pre>
+<pre><code>## ⏱️ Unoptimized Host-Loop GPU Time (with per-epoch PCIe transfers): 8.591 seconds</code></pre>
 <hr />
 </div>
 </div>
@@ -1184,7 +1184,7 @@ measuring final computing time.</p>
 <pre><code>## 🔥 Activating OpenCLeaR JIT Warmup...</code></pre>
 <pre class="r"><code>silent_warmup_loop &lt;- nn_train_loop_gpu(mat_X[1:10, ], mat_W, vec_b, mat_dY[1:10, ], lr, 1L)</code></pre>
 <pre><code>##  [OpenCLeaR Runtime] hardware change, RNGkind change or float/double mode change detected! recompile ...
-## 🔄 [CRITICAL-DEBUG] /home/alge/R/x86_64-pc-linux-gnu-library/4.6/OpenCLeaR/bin/ocl_compiler -k /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/vignettes -i /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/vignettes/nn_multi_epoch_kernels.cl -c ./.cl_cache -p 0 -d 0 -l /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/vignettes/libkernel.cl</code></pre>
+## 🔄 [OPENCL COMPILER] /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/.local_lib/x86_64-pc-linux-gnu-4.6/OpenCLeaR/bin/ocl_compiler -k /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/vignettes -i /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/vignettes/nn_multi_epoch_kernels.cl -c ./.cl_cache -p 0 -d 0 -l /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/vignettes/libkernel.cl</code></pre>
 <pre class="r"><code>cat(&quot;✅ JIT-Compiler cache verified.\n\n&quot;)</code></pre>
 <pre><code>## ✅ JIT-Compiler cache verified.</code></pre>
 <p>Perform the analoge steps sequentially in pure R to create
@@ -1225,11 +1225,11 @@ cat(&quot;\n📊 Closed Multi-Epoch Performance Analysis:\n&quot;)</code></pre>
 <pre><code>## 
 ## 📊 Closed Multi-Epoch Performance Analysis:</code></pre>
 <pre class="r"><code>cat(&quot;⏱️ CPU Loop Processing Time :&quot;, round(time_cpu, 4), &quot;seconds\n&quot;)</code></pre>
-<pre><code>## ⏱️ CPU Loop Processing Time : 157.4441 seconds</code></pre>
+<pre><code>## ⏱️ CPU Loop Processing Time : 180.9071 seconds</code></pre>
 <pre class="r"><code>cat(&quot;⏱️ GPU Pure OpenCL Time  :&quot;, round(time_gpu, 4), &quot;seconds\n&quot;)</code></pre>
-<pre><code>## ⏱️ GPU Pure OpenCL Time  : 5.7816 seconds</code></pre>
+<pre><code>## ⏱️ GPU Pure OpenCL Time  : 5.719 seconds</code></pre>
 <pre class="r"><code>cat(&quot;🚀 Absolute OpenCL Speedup:&quot;, round(time_cpu / time_gpu, 2), &quot;x faster on GPU!\n\n&quot;)</code></pre>
-<pre><code>## 🚀 Absolute OpenCL Speedup: 27.23 x faster on GPU!</code></pre>
+<pre><code>## 🚀 Absolute OpenCL Speedup: 31.63 x faster on GPU!</code></pre>
 <pre class="r"><code>cat(&quot;📊 Bitwise Verification Maximum Error:&quot;, total_final_diff, &quot;\n&quot;)</code></pre>
 <pre><code>## 📊 Bitwise Verification Maximum Error: 2.775558e-16</code></pre>
 <pre class="r"><code>if(total_final_diff &lt; 1e-6) {
@@ -1258,7 +1258,7 @@ capabable:</p>
 ## |----------------&#39;------------------------------------------------------------|</code></pre>
 <pre class="r"><code>silent_warmup_loop &lt;- nn_train_loop_gpu(mat_X[1:10, ], mat_W, vec_b, mat_dY[1:10, ], lr, 1L)</code></pre>
 <pre><code>##  [OpenCLeaR Runtime] hardware change, RNGkind change or float/double mode change detected! recompile ...
-## 🔄 [CRITICAL-DEBUG] /home/alge/R/x86_64-pc-linux-gnu-library/4.6/OpenCLeaR/bin/ocl_compiler -k /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/vignettes -i /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/vignettes/nn_multi_epoch_kernels.cl -c ./.cl_cache -p 1 -d 0 -l /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/vignettes/libkernel.cl -f</code></pre>
+## 🔄 [OPENCL COMPILER] /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/.local_lib/x86_64-pc-linux-gnu-4.6/OpenCLeaR/bin/ocl_compiler -k /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/vignettes -i /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/vignettes/nn_multi_epoch_kernels.cl -c ./.cl_cache -p 1 -d 0 -l /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/vignettes/libkernel.cl -f</code></pre>
 <pre class="r"><code>cat(&quot;⏳ Launching Multi-Epoch Neural Loop on GPGPU...\n&quot;)</code></pre>
 <pre><code>## ⏳ Launching Multi-Epoch Neural Loop on GPGPU...</code></pre>
 <pre class="r"><code>start_gpu &lt;- Sys.time()
@@ -1274,11 +1274,11 @@ cat(&quot;\n📊 Closed Multi-Epoch Performance Analysis:\n&quot;)</code></pre>
 <pre><code>## 
 ## 📊 Closed Multi-Epoch Performance Analysis:</code></pre>
 <pre class="r"><code>cat(&quot;⏱️ CPU Loop Processing Time :&quot;, round(time_cpu, 4), &quot;seconds\n&quot;)</code></pre>
-<pre><code>## ⏱️ CPU Loop Processing Time : 157.4441 seconds</code></pre>
+<pre><code>## ⏱️ CPU Loop Processing Time : 180.9071 seconds</code></pre>
 <pre class="r"><code>cat(&quot;⏱️ GPU Pure OpenCL Time  :&quot;, round(time_gpu, 4), &quot;seconds\n&quot;)</code></pre>
-<pre><code>## ⏱️ GPU Pure OpenCL Time  : 26.549 seconds</code></pre>
+<pre><code>## ⏱️ GPU Pure OpenCL Time  : 26.3445 seconds</code></pre>
 <pre class="r"><code>cat(&quot;🚀 Absolute OpenCL Speedup:&quot;, round(time_cpu / time_gpu, 2), &quot;x faster on GPU!\n\n&quot;)</code></pre>
-<pre><code>## 🚀 Absolute OpenCL Speedup: 5.93 x faster on GPU!</code></pre>
+<pre><code>## 🚀 Absolute OpenCL Speedup: 6.87 x faster on GPU!</code></pre>
 <pre class="r"><code>cat(&quot;📊 Bitwise Verification Maximum Error:&quot;, total_final_diff, &quot;\n&quot;)</code></pre>
 <pre><code>## 📊 Bitwise Verification Maximum Error: 1.634482e-07</code></pre>
 <pre class="r"><code>if(total_final_diff &lt; 1e-6) {
@@ -1308,7 +1308,7 @@ cat(&quot;\n📊 Closed Multi-Epoch Performance Analysis:\n&quot;)</code></pre>
 
 silent_warmup_loop &lt;- nn_train_loop_gpu_float(mat_X[1:10, ], mat_W, vec_b, mat_dY[1:10, ], lr, 1L)</code></pre>
 <pre><code>##  [OpenCLeaR Runtime] hardware change, RNGkind change or float/double mode change detected! recompile ...
-## 🔄 [CRITICAL-DEBUG] /home/alge/R/x86_64-pc-linux-gnu-library/4.6/OpenCLeaR/bin/ocl_compiler -k /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/vignettes -i /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/vignettes/nn_multi_epoch_kernels.cl -c ./.cl_cache -p 0 -d 0 -l /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/vignettes/libkernel.cl -f</code></pre>
+## 🔄 [OPENCL COMPILER] /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/.local_lib/x86_64-pc-linux-gnu-4.6/OpenCLeaR/bin/ocl_compiler -k /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/vignettes -i /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/vignettes/nn_multi_epoch_kernels.cl -c ./.cl_cache -p 0 -d 0 -l /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/vignettes/libkernel.cl -f</code></pre>
 <pre class="r"><code>cat(&quot;⏳ Launching Multi-Epoch Neural Loop on GPGPU...\n&quot;)</code></pre>
 <pre><code>## ⏳ Launching Multi-Epoch Neural Loop on GPGPU...</code></pre>
 <pre class="r"><code>start_gpu &lt;- Sys.time()
@@ -1324,11 +1324,11 @@ cat(&quot;\n📊 Closed Multi-Epoch Performance Analysis:\n&quot;)</code></pre>
 <pre><code>## 
 ## 📊 Closed Multi-Epoch Performance Analysis:</code></pre>
 <pre class="r"><code>cat(&quot;⏱️ CPU Loop Processing Time :&quot;, round(time_cpu, 4), &quot;seconds\n&quot;)</code></pre>
-<pre><code>## ⏱️ CPU Loop Processing Time : 157.4441 seconds</code></pre>
+<pre><code>## ⏱️ CPU Loop Processing Time : 180.9071 seconds</code></pre>
 <pre class="r"><code>cat(&quot;⏱️ GPU Pure OpenCL Time  :&quot;, round(time_gpu, 4), &quot;seconds\n&quot;)</code></pre>
-<pre><code>## ⏱️ GPU Pure OpenCL Time  : 2.7703 seconds</code></pre>
+<pre><code>## ⏱️ GPU Pure OpenCL Time  : 2.742 seconds</code></pre>
 <pre class="r"><code>cat(&quot;🚀 Absolute OpenCL Speedup:&quot;, round(time_cpu / time_gpu, 2), &quot;x faster on GPU!\n\n&quot;)</code></pre>
-<pre><code>## 🚀 Absolute OpenCL Speedup: 56.83 x faster on GPU!</code></pre>
+<pre><code>## 🚀 Absolute OpenCL Speedup: 65.98 x faster on GPU!</code></pre>
 <pre class="r"><code>cat(&quot;📊 Bitwise Verification Maximum Error:&quot;, total_final_diff, &quot;\n&quot;)</code></pre>
 <pre><code>## 📊 Bitwise Verification Maximum Error: 1.603546e-07</code></pre>
 <pre class="r"><code>if(total_final_diff &lt; 1e-6) {
@@ -1483,7 +1483,7 @@ b_init &lt;- 0.0
 
 fit_gpu &lt;- nn_classify_gpu(X_design, W_init, b_init, y_obs, lr = 2.0, num_epochs = 2000L)</code></pre>
 <pre><code>##  [OpenCLeaR Runtime] hardware change, RNGkind change or float/double mode change detected! recompile ...
-## 🔄 [CRITICAL-DEBUG] /home/alge/R/x86_64-pc-linux-gnu-library/4.6/OpenCLeaR/bin/ocl_compiler -k /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/vignettes -i /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/vignettes/nn_stat_kernels.cl -c ./.cl_cache -p 0 -d 0 -l /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/vignettes/libkernel.cl</code></pre>
+## 🔄 [OPENCL COMPILER] /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/.local_lib/x86_64-pc-linux-gnu-4.6/OpenCLeaR/bin/ocl_compiler -k /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/vignettes -i /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/vignettes/nn_stat_kernels.cl -c ./.cl_cache -p 0 -d 0 -l /home/alge/Documents/Projekte/OpenCL-Work/OpenCLeaR/vignettes/libkernel.cl</code></pre>
 <pre class="r"><code># 3. Evaluate estimated parameters and classification accuracy
 pred_prob  &lt;- as.vector(fit_gpu$Y_pred)
 pred_class &lt;- ifelse(pred_prob &gt;= 0.5, 1, 0)

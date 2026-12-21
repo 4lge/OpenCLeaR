@@ -13,41 +13,6 @@ GetActiveDeviceInfo()
 kernel_src <- '
 // -*- c -*-
 
-#define atomic_add(a,b) atomic_add_global((a),(b)) 
-
-#if REALDOUBLES        
-    #pragma OPENCL EXTENSION cl_khr_fp64 : enable
-    #ifdef cl_khr_int64_base_atomics
-        #pragma OPENCL EXTENSION cl_khr_int64_base_atomics : enable
-    #endif
-    #define UINTVAR ulong
-    #define AS_INT as_ulong
-    #define AS_REAL as_double
-    #define REAL double
-    #define ATOM_CMPXCHG atom_cmpxchg 
-#else   
-    #ifdef cl_khr_local_int32_base_atomics
-        #pragma OPENCL EXTENSION cl_khr_local_int32_base_atomics : enable
-    #endif
-    #ifdef cl_khr_global_int32_base_atomics
-        #pragma OPENCL EXTENSION cl_khr_global_int32_base_atomics : enable
-    #endif
-    #define UINTVAR uint
-    #define AS_INT as_uint
-    #define AS_REAL as_float
-    #define REAL float
-    #define ATOM_CMPXCHG atomic_cmpxchg
-#endif
-
-inline void atomic_add_global(volatile global REAL * const source, const REAL operand) {
-    UINTVAR expected, current;
-    current = AS_INT(*source);
-    do {
-        expected = current;
-        current = ATOM_CMPXCHG((volatile global UINTVAR *)source, expected, AS_INT(AS_REAL(expected) + operand));
-    } while (current != expected);
-}
-
 __kernel void calc_experimental_variogram(
     __global const real* x_coords,
     __global const real* y_coords,
@@ -78,7 +43,7 @@ __kernel void calc_experimental_variogram(
                 real sq_diff = val_diff * val_diff;
                 
                 atomic_inc(&bin_counts[bin_idx]);
-                atomic_add(&bin_sums[bin_idx], sq_diff);
+                atomic_add_real(&bin_sums[bin_idx], sq_diff);
             }
         }
     }
@@ -553,8 +518,8 @@ krigingOCL <- (function() {
 
 
 ## ----gpu_heavy_stress_test----------------------------------------------------
-grid_size_heavy <- 3000L
-cell_res_heavy  <- 3.333333
+grid_size_heavy <- 1500L
+cell_res_heavy  <- 6.666667
 
 cat("🔥 Activating OpenCLeaR GPGPU Heavy Stress-Test (540 Billion Iterations)... \n")
 invisible(krigingOCL(

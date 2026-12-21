@@ -1,11 +1,6 @@
 source("setup.R", local = TRUE)
-
 if (!isTRUE(getOption("OpenCLeaR.initialized"))) exit_file("no OpenCL device available")
 
-set.seed(42)
-
-# KS-Test vergleicht nativen R-Generator mit OpenCL (Stochastischer Quotient aus zwei Chi-Quadrat-Variablen)
-ks_res <- ks.test(stats::rf(100, df1 = 5, df2 = 10), rfOCL(100, df1 = 5, df2 = 10))
-
-message(sprintf("📊 [Test-Profil] rfOCL KS test p-value: %.6f", ks_res$p.value))
-expect_true(ks_res$p.value > 0.01)
+param_grid <- expand.grid(df1 = c(1, 2, 5, 12, 30), df2 = c(2, 5, 10, 25, 60))
+res <- eval_rng_grid("rfOCL", rfOCL, stats::rf, param_grid, n = 4000L)
+expect_true(res$ok, info = res$info)

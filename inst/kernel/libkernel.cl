@@ -65,6 +65,73 @@ __attribute__((overloadable)) static inline real tan(int x)    { return tan((rea
 
 
 // =========================================================================
+// ATOMIC ADD FOR REAL DATA (TYPE-OVERLOADED FOR FP32 & FP64)
+// =========================================================================
+
+/**
+ * @brief Lock-free atomic addition for single-precision floating-point values (`float`).
+ * @details Uses a Compare-And-Swap (`atomic_cmpxchg`) bit-reinterpretation loop
+ *          because OpenCL 1.2 lacks native `atomic_add` for floating-point types.
+ * @param source Pointer to target value in `__global` device memory.
+ * @param operand Value to add atomically to `*source`.
+ * @note On AMD RDNA 3.5 / Strix Halo (`__AMD__` / `__GFX11__` / `__RDNA3__`),
+ *       a 64-iteration loop guard prevents wavefront CAS livelocks under extreme
+ *       write contention.
+ * @see Based on the standard OpenCL CAS bit-reinterpretation idiom
+ *      (StackOverflow Q18950732), extended to 64-bit `double` and guarded
+ *      against AMD RDNA wavefront livelocks.
+ */
+__attribute__((overloadable))
+static inline void atomic_add_real(volatile __global float * const source, const float operand) {
+    if (operand == 0.0f) return;
+    uint expected, current;
+    current = as_uint(*source);
+#if defined(__AMD__) || defined(__GFX11__) || defined(__RDNA3__)
+    int guard = 0;
+    do {
+        expected = current;
+        current = atomic_cmpxchg((volatile __global uint *)source, expected,
+                                 as_uint(as_float(expected) + operand));
+    } while (current != expected && ++guard < 64);
+#else
+    do {
+        expected = current;
+        current = atomic_cmpxchg((volatile __global uint *)source, expected,
+                                 as_uint(as_float(expected) + operand));
+    } while (current != expected);
+#endif
+}
+
+#if defined(cl_khr_fp64) || defined(cl_amd_fp64)
+/**
+ * @brief Lock-free atomic addition for double-precision floating-point values (`double`).
+ * @param source Pointer to target value in `__global` device memory.
+ * @param operand Value to add atomically to `*source`.
+ */
+__attribute__((overloadable))
+static inline void atomic_add_real(volatile __global double * const source, const double operand) {
+    if (operand == 0.0) return;
+    ulong expected, current;
+    current = as_ulong(*source);
+#if defined(__AMD__) || defined(__GFX11__) || defined(__RDNA3__)
+    int guard = 0;
+    do {
+        expected = current;
+        current = atom_cmpxchg((volatile __global ulong *)source, expected,
+                               as_ulong(as_double(expected) + operand));
+    } while (current != expected && ++guard < 64);
+#else
+    do {
+        expected = current;
+        current = atom_cmpxchg((volatile __global ulong *)source, expected,
+                               as_ulong(as_double(expected) + operand));
+    } while (current != expected);
+#endif
+}
+#endif
+
+
+// =========================================================================
 // GENERATOR-AGNOSTIC RNG-INTERFACE (INIT_RNG & RNG_ARGS)
 // =========================================================================
 
@@ -1201,19 +1268,51 @@ static inline real dgamma(real x, real shape, real rate) {
 static inline real pgamma(real q, real shape, real rate) {
   if (shape <= (real)0.0f || rate <= (real)0.0f) return (real)0.0f;
   if (q <= (real)0.0f) return (real)0.0f;
-  
+
   // Uses the scaled value x = q * rate
   real x = q * rate;
-  
-  // Series expansion for the regulated lower gamma (P(a, x))
-  real sum = (real)1.0f / shape;
-  real term = sum;
-  for (int i = 1; i < 100; ++i) {
-    term *= x / (shape + (real)i);
-    sum += term;
-    if (term < sum * (real)1e-7f) break; // Präzisions-Guard
+  real gln = lgamma(shape);
+
+  if (x < shape + (real)1.0f) {
+    // Power series representation for x < a + 1
+    real ap = shape;
+    real del = (real)1.0f / shape;
+    real sum = del;
+    for (int n = 1; n <= 200; ++n) {
+      ap += (real)1.0f;
+      del *= x / ap;
+      sum += del;
+      if (fabs(del) < fabs(sum) * (real)GPGPU_EPSILON) {
+        return sum * exp(-x + shape * log(x) - gln);
+      }
+    }
+    return sum * exp(-x + shape * log(x) - gln);
+  } else {
+    // Continued fraction representation (Modified Lentz's method) for x >= a + 1
+    real safe_min = (real)GPGPU_SAFE_MAX;
+    if (safe_min < (real)1e-30f) safe_min = (real)1e-30f;
+    real b = x + (real)1.0f - shape;
+    real c = (real)1.0f / safe_min;
+    real d = (real)1.0f / b;
+    real h = d;
+    for (int i = 1; i <= 200; ++i) {
+      real an = -(real)i * ((real)i - shape);
+      b += (real)2.0f;
+      d = an * d + b;
+      if (fabs(d) < safe_min) d = safe_min;
+      c = b + an / c;
+      if (fabs(c) < safe_min) c = safe_min;
+      d = (real)1.0f / d;
+      real del = d * c;
+      h *= del;
+      if (fabs(del - (real)1.0f) < (real)GPGPU_EPSILON) break;
+    }
+    real q_upper = exp(-x + shape * log(x) - gln) * h;
+    real p_lower = (real)1.0f - q_upper;
+    if (p_lower < (real)0.0f) p_lower = (real)0.0f;
+    if (p_lower > (real)1.0f) p_lower = (real)1.0f;
+    return p_lower;
   }
-  return sum * exp(-x + shape * log(x) - lgamma(shape));
 }
 
 /**
@@ -1239,16 +1338,18 @@ static inline real qgamma(real p, real shape, real rate) {
   real d = (real)1.0f / ((real)9.0f * shape);
   real v = (real)1.0f - d + qnorm(p, (real)0.0f, (real)1.0f) * sqrt(d);
   real guess = shape * v * v * v / rate;
-  if (guess < (real)0.0f) guess = (real)1e-5f;
+  if (guess <= (real)0.0f) guess = (real)GPGPU_SAFE_MAX;
   
   // Newton-Raphson refinement loop
-  for (int i = 0; i < 10; ++i) {
+  for (int i = 0; i < 25; ++i) {
     real error = pgamma(guess, shape, rate) - p;
-    if (fabs(error) < (real)1e-6f) break;
+    if (fabs(error) <= fabs(p) * (real)GPGPU_EPSILON) break;
     real deriv = dgamma(guess, shape, rate);
-    if (deriv == (real)0.0f) break;
-    guess -= error / deriv;
-    if (guess <= (real)0.0f) guess = (real)1e-5f;
+    if (deriv <= (real)0.0f || !isfinite(deriv)) break;
+    real step = error / deriv;
+    real next_guess = guess - step;
+    if (next_guess <= (real)0.0f || !isfinite(next_guess)) guess *= (real)0.5f;
+    else guess = next_guess;
   }
   return guess;
 }

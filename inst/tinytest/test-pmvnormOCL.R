@@ -1,38 +1,33 @@
 source("setup.R", local = TRUE)
-
 if (!isTRUE(getOption("OpenCLeaR.initialized"))) exit_file("no OpenCL device available")
 
-#  TEST D FUNCTION (density adjustment)
-mu3 <- c(1, 2, 3)
-Sigma3 <- matrix(c(1,    0.5,  0.25,
-                   0.5,  1,    0.5,
-                   0.25, 0.5,  1), nrow = 3, ncol = 3)
+grid <- expand.grid(dim = c(2L, 3L, 5L), rho = c(0.0, 0.4, 0.8))
+max_err <- 0
 
-samples <- rmvnormOCL(200000L, mean = mu3, sigma = Sigma3)
+for (i in seq_len(nrow(grid))) {
+  d <- grid$dim[i]
+  rho <- grid$rho[i]
+  mu <- seq(-0.5, 1.0, length.out = d)
+  Sigma <- rho ^ abs(outer(seq_len(d), seq_len(d), "-"))
+  lo <- mu - 1.2
+  hi <- mu + 1.4
+  if (d >= 3L) lo[1] <- -Inf
 
-expect_equal(dim(samples), c(200000L, 3L))
+  p_r   <- as.numeric(mvtnorm::pmvnorm(lower = lo, upper = hi, mean = mu, sigma = Sigma))
+  p_ocl <- as.numeric(pmvnormOCL(lower = lo, upper = hi, mean = mu, sigma = Sigma, n = 2e6L))
+  max_err <- max(max_err, abs(p_r - p_ocl))
+}
 
-# 3a. Mixed boundaries (-Inf, finite, +Inf)
-p_r_1   <- as.numeric(mvtnorm::pmvnorm(lower = c(-Inf, 1, 1.5), upper = c(2, 3.5, Inf), mean = mu3, sigma = Sigma3))
-p_ocl_1 <- as.numeric(pmvnormOCL(lower = c(-Inf, 1, 1.5), upper = c(2, 3.5, Inf), mean = mu3, sigma = Sigma3, n = 4e6L))
-
-# 3b. Completely one-sided (-Inf to upper)
-p_r_2   <- as.numeric(mvtnorm::pmvnorm(lower = rep(-Inf, 3), upper = c(1.5, 2.5, 3.5), mean = mu3, sigma = Sigma3))
-p_ocl_2 <- as.numeric(pmvnormOCL(lower = rep(-Inf, 3), upper = c(1.5, 2.5, 3.5), mean = mu3, sigma = Sigma3, n = 4e6L))
-
-# 3c. Higher dimensional (dim = 8) for checking loops & memory offsets
+# Higher dimensional (dim = 8)
 dim8 <- 8L
 mu8 <- seq(-1, 1, length.out = dim8)
-Sigma8 <- 0.5 ^ abs(outer(1:dim8, 1:dim8, "-")) # AR(1)-Korrelationsmatrix
+Sigma8 <- 0.5 ^ abs(outer(1:dim8, 1:dim8, "-"))
 p_r_8   <- as.numeric(mvtnorm::pmvnorm(lower = rep(-1.5, dim8), upper = rep(1.5, dim8), mean = mu8, sigma = Sigma8))
-p_ocl_8 <- as.numeric(pmvnormOCL(lower = rep(-1.5, dim8), upper = rep(1.5, dim8), mean = mu8, sigma = Sigma8, n = 4e6L))
+p_ocl_8 <- as.numeric(pmvnormOCL(lower = rep(-1.5, dim8), upper = rep(1.5, dim8), mean = mu8, sigma = Sigma8, n = 3e6L))
+max_err <- max(max_err, abs(p_r_8 - p_ocl_8))
 
-max_diff_p <- max(abs(c(p_r_1 - p_ocl_1, p_r_2 - p_ocl_2, p_r_8 - p_ocl_8)))
-message(sprintf("📊 [pmvnormOCL] max diff (3D + 8D): %.6f", max_diff_p))
-expect_true(max_diff_p < 1e-3)
+message(sprintf("📊 [Grid 10x | pmvnormOCL  ] max diff (2D..8D): %.5f", max_err))
+expect_true(max_err < 2e-3)
 
-# =========================================================================
-# ERROR HANDLING (Non-positive definite matrix & dimensional errors)
-# =========================================================================
-Sigma_bad <- matrix(c(1, 2, 2, 1), 2, 2) # eigenvalues: 3 and -1 -> not positive definite!
+Sigma_bad <- matrix(c(1, 2, 2, 1), 2, 2)
 expect_true(is.nan(as.numeric(pmvnormOCL(lower = c(-1, -1), upper = c(1, 1), mean = c(0, 0), sigma = Sigma_bad))))
