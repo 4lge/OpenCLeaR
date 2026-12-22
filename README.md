@@ -247,22 +247,23 @@ sudo apt install rocm-opencl-runtime
 
 ##### ▪ Intel oneAPI (Core/Xeon CPUs & Arc/Iris Graphics)
 
-To tap into official Intel compute runtime pipelines without cloning
-multi-gigabyte heavy SDK stacks, set up the dedicated network repo:
+To get the official Intel compute runtime libraries execute the following as root:
 
 ``` bash
 # 1. Download the Intel package signing credentials
-wget -O- https://intel.com/intel-gpg-keys/GPG-PUB-KEY-INTEL-SW-PRODUCTS.PUB | gpg --dearmor | sudo tee /usr/share/keyrings/intel-sw-products.gpg > /dev/null
-
-# 2. Mount the official target apt source list entry
-echo "deb [signed-by=/usr/share/keyrings/intel-sw-products.gpg] https://intel.com/intel-mapped-path/oneapi all main" | sudo tee /etc/apt/sources.list.d/intel-oneapi.list
-
-# 3. Synchronize package trees and mount the production-ready OpenCL runtime
-sudo apt update
-sudo apt install intel-oneapi-runtime-opencl
+rm -f /usr/share/keyrings/intel-oneapi.gpg
+apt update && apt install -y gnupg wget
+wget -qO- https://apt.repos.intel.com/intel-gpg-keys/GPG-PUB-KEY-INTEL-SW-PRODUCTS.PUB | gpg --dearmor | tee /usr/share/keyrings/intel-oneapi.gpg > /dev/null
+chmod 644 /usr/share/keyrings/intel-oneapi.gpg
+# 2. Add the oneAPI repo:
+curl -fsSL https://apt.repos.intel.com/intel-gpg-keys/GPG-PUB-KEY-INTEL-SW-PRODUCTS.PUB | sudo gpg --dearmor -o /usr/share/keyrings/intel-oneapi.gpg
+echo "deb [signed-by=/usr/share/keyrings/intel-oneapi.gpg] https://apt.repos.intel.com/oneapi all main" | sudo tee /etc/apt/sources.list.d/intel-oneapi.list
+# 3. Final install step
+apt update && apt install -y intel-oneapi-toolkit
 ```
+Note this downloads the complete toolkit, which needs roughly 9GB disk space. 
 
-Alternatively use the full Intel oneAPI stack.
+Alternatively use could search for installation instructions only targeting the OpenCL part. 
 
 ##### ▪ PoCL (Hardware-Independent CPU Fallback)
 
