@@ -230,19 +230,37 @@ To prevent driver signature and scheduling mismatches, use the
 official AMD packages:
 
 ``` bash
-# 1. Download and map the AMD repository signing key
+# Detect Ubuntu codename (e.g., focal, jammy, noble)
+UBUNTU_CODENAME=$(. /etc/os-release && echo "${VERSION_CODENAME}")
+
+# Split repository host and paths to avoid URL formatting issues
+ROCM_HOST="https://repo.radeon.com"
+ROCM_KEY_PATH="/rocm/rocm.gpg.key"
+
+# Ubuntu 20.04 (focal) was dropped in ROCm 6.0+, fall back to 5.7.
+# Newer releases (jammy, noble, ...) can use "latest" (7.2.x) or a pinned version like "6.3".
+if [ "${UBUNTU_CODENAME}" = "focal" ]; then
+    ROCM_VER="5.7"
+else
+    ROCM_VER="latest"
+fi
+
+ROCM_REPO_PATH="/rocm/apt/${ROCM_VER}"
+
+# 1. Download and register the AMD repository GPG signing key
 sudo mkdir -p /etc/apt/keyrings
-wget -O- https://radeon.com/rocm/rocm.gpg.key | gpg --dearmor | sudo tee /etc/apt/keyrings/rocm.gpg > /dev/null
+sudo rm -f /etc/apt/keyrings/rocm.gpg
+wget -qO- "${ROCM_HOST}${ROCM_KEY_PATH}" | gpg --dearmor | sudo tee /etc/apt/keyrings/rocm.gpg > /dev/null
+sudo chmod 644 /etc/apt/keyrings/rocm.gpg
 
-# 2. Append the target AMD repository link (example for ROCm 6.3 Stack)
-echo "deb [arch=amd64 signed-by=/etc/apt/keyrings/rocm.gpg] https://radeon.com/rocm/apt/6.3 focal main" | sudo tee /etc/apt/sources.list.d/rocm.list
+# 2. Add the matching ROCm APT repository
+echo "deb [arch=amd64 signed-by=/etc/apt/keyrings/rocm.gpg] ${ROCM_HOST}${ROCM_REPO_PATH} ${UBUNTU_CODENAME} main" | sudo tee /etc/apt/sources.list.d/rocm.list
 
-# 3. Apply package pinning to favor the vendor drivers over native system packages
-echo -e 'Package: *\nPin: release o=://radeon.com\nPin-Priority: 600' | sudo tee /etc/apt/preferences.d/rocm-pin
+# 3. Prioritize AMD packages over native Ubuntu packages
+printf "Package: *\nPin: release o=repo.radeon.com\nPin-Priority: 600\n" | sudo tee /etc/apt/preferences.d/rocm-pin
 
-# 4. Update the package index and deploy the modular compute runtime
-sudo apt update
-sudo apt install rocm-opencl-runtime
+# 4. Update package index and install the OpenCL runtime
+sudo apt update && sudo apt install -y rocm-opencl-runtime
 ```
 
 ##### ▪ Intel oneAPI (Core/Xeon CPUs & Arc/Iris Graphics)
