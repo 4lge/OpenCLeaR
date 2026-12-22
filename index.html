@@ -213,19 +213,37 @@
 <h5 id="id_-amd-rocm-opencl-radeon-gpus-ryzen-apus--strix-halo">▪ AMD ROCm OpenCL (Radeon GPUs, Ryzen APUs / Strix Halo)<a class="anchor" aria-label="anchor" href="#id_-amd-rocm-opencl-radeon-gpus-ryzen-apus--strix-halo"></a>
 </h5>
 <p>To prevent driver signature and scheduling mismatches, use the official AMD packages:</p>
-<div class="sourceCode" id="cb7"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="co"># 1. Download and map the AMD repository signing key</span></span>
-<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a><span class="fu">sudo</span> mkdir <span class="at">-p</span> /etc/apt/keyrings</span>
-<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a><span class="fu">wget</span> <span class="at">-O-</span> https://radeon.com/rocm/rocm.gpg.key <span class="kw">|</span> <span class="ex">gpg</span> <span class="at">--dearmor</span> <span class="kw">|</span> <span class="fu">sudo</span> tee /etc/apt/keyrings/rocm.gpg <span class="op">&gt;</span> /dev/null</span>
-<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a></span>
-<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a><span class="co"># 2. Append the target AMD repository link (example for ROCm 6.3 Stack)</span></span>
-<span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"deb [arch=amd64 signed-by=/etc/apt/keyrings/rocm.gpg] https://radeon.com/rocm/apt/6.3 focal main"</span> <span class="kw">|</span> <span class="fu">sudo</span> tee /etc/apt/sources.list.d/rocm.list</span>
+<div class="sourceCode" id="cb7"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="co"># Detect Ubuntu codename (e.g., focal, jammy, noble)</span></span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a><span class="va">UBUNTU_CODENAME</span><span class="op">=</span><span class="va">$(</span><span class="bu">.</span> /etc/os-release <span class="kw">&amp;&amp;</span> <span class="bu">echo</span> <span class="st">"</span><span class="va">${VERSION_CODENAME}</span><span class="st">"</span><span class="va">)</span></span>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a></span>
+<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a><span class="co"># Split repository host and paths to avoid URL formatting issues</span></span>
+<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a><span class="va">ROCM_HOST</span><span class="op">=</span><span class="st">"https://repo.radeon.com"</span></span>
+<span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a><span class="va">ROCM_KEY_PATH</span><span class="op">=</span><span class="st">"/rocm/rocm.gpg.key"</span></span>
 <span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a></span>
-<span id="cb7-8"><a href="#cb7-8" tabindex="-1"></a><span class="co"># 3. Apply package pinning to favor the vendor drivers over native system packages</span></span>
-<span id="cb7-9"><a href="#cb7-9" tabindex="-1"></a><span class="bu">echo</span> <span class="at">-e</span> <span class="st">'Package: *\nPin: release o=://radeon.com\nPin-Priority: 600'</span> <span class="kw">|</span> <span class="fu">sudo</span> tee /etc/apt/preferences.d/rocm-pin</span>
-<span id="cb7-10"><a href="#cb7-10" tabindex="-1"></a></span>
-<span id="cb7-11"><a href="#cb7-11" tabindex="-1"></a><span class="co"># 4. Update the package index and deploy the modular compute runtime</span></span>
-<span id="cb7-12"><a href="#cb7-12" tabindex="-1"></a><span class="fu">sudo</span> apt update</span>
-<span id="cb7-13"><a href="#cb7-13" tabindex="-1"></a><span class="fu">sudo</span> apt install rocm-opencl-runtime</span></code></pre></div>
+<span id="cb7-8"><a href="#cb7-8" tabindex="-1"></a><span class="co"># Ubuntu 20.04 (focal) was dropped in ROCm 6.0+, fall back to 5.7.</span></span>
+<span id="cb7-9"><a href="#cb7-9" tabindex="-1"></a><span class="co"># Newer releases (jammy, noble, ...) can use "latest" (7.2.x) or a pinned version like "6.3".</span></span>
+<span id="cb7-10"><a href="#cb7-10" tabindex="-1"></a><span class="cf">if</span> <span class="bu">[</span> <span class="st">"</span><span class="va">${UBUNTU_CODENAME}</span><span class="st">"</span> <span class="ot">=</span> <span class="st">"focal"</span> <span class="bu">]</span><span class="kw">;</span> <span class="cf">then</span></span>
+<span id="cb7-11"><a href="#cb7-11" tabindex="-1"></a>    <span class="va">ROCM_VER</span><span class="op">=</span><span class="st">"5.7"</span></span>
+<span id="cb7-12"><a href="#cb7-12" tabindex="-1"></a><span class="cf">else</span></span>
+<span id="cb7-13"><a href="#cb7-13" tabindex="-1"></a>    <span class="va">ROCM_VER</span><span class="op">=</span><span class="st">"latest"</span></span>
+<span id="cb7-14"><a href="#cb7-14" tabindex="-1"></a><span class="cf">fi</span></span>
+<span id="cb7-15"><a href="#cb7-15" tabindex="-1"></a></span>
+<span id="cb7-16"><a href="#cb7-16" tabindex="-1"></a><span class="va">ROCM_REPO_PATH</span><span class="op">=</span><span class="st">"/rocm/apt/</span><span class="va">${ROCM_VER}</span><span class="st">"</span></span>
+<span id="cb7-17"><a href="#cb7-17" tabindex="-1"></a></span>
+<span id="cb7-18"><a href="#cb7-18" tabindex="-1"></a><span class="co"># 1. Download and register the AMD repository GPG signing key</span></span>
+<span id="cb7-19"><a href="#cb7-19" tabindex="-1"></a><span class="fu">sudo</span> mkdir <span class="at">-p</span> /etc/apt/keyrings</span>
+<span id="cb7-20"><a href="#cb7-20" tabindex="-1"></a><span class="fu">sudo</span> rm <span class="at">-f</span> /etc/apt/keyrings/rocm.gpg</span>
+<span id="cb7-21"><a href="#cb7-21" tabindex="-1"></a><span class="fu">wget</span> <span class="at">-qO-</span> <span class="st">"</span><span class="va">${ROCM_HOST}${ROCM_KEY_PATH}</span><span class="st">"</span> <span class="kw">|</span> <span class="ex">gpg</span> <span class="at">--dearmor</span> <span class="kw">|</span> <span class="fu">sudo</span> tee /etc/apt/keyrings/rocm.gpg <span class="op">&gt;</span> /dev/null</span>
+<span id="cb7-22"><a href="#cb7-22" tabindex="-1"></a><span class="fu">sudo</span> chmod 644 /etc/apt/keyrings/rocm.gpg</span>
+<span id="cb7-23"><a href="#cb7-23" tabindex="-1"></a></span>
+<span id="cb7-24"><a href="#cb7-24" tabindex="-1"></a><span class="co"># 2. Add the matching ROCm APT repository</span></span>
+<span id="cb7-25"><a href="#cb7-25" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"deb [arch=amd64 signed-by=/etc/apt/keyrings/rocm.gpg] </span><span class="va">${ROCM_HOST}${ROCM_REPO_PATH}</span><span class="st"> </span><span class="va">${UBUNTU_CODENAME}</span><span class="st"> main"</span> <span class="kw">|</span> <span class="fu">sudo</span> tee /etc/apt/sources.list.d/rocm.list</span>
+<span id="cb7-26"><a href="#cb7-26" tabindex="-1"></a></span>
+<span id="cb7-27"><a href="#cb7-27" tabindex="-1"></a><span class="co"># 3. Prioritize AMD packages over native Ubuntu packages</span></span>
+<span id="cb7-28"><a href="#cb7-28" tabindex="-1"></a><span class="bu">printf</span> <span class="st">"Package: *\nPin: release o=repo.radeon.com\nPin-Priority: 600\n"</span> <span class="kw">|</span> <span class="fu">sudo</span> tee /etc/apt/preferences.d/rocm-pin</span>
+<span id="cb7-29"><a href="#cb7-29" tabindex="-1"></a></span>
+<span id="cb7-30"><a href="#cb7-30" tabindex="-1"></a><span class="co"># 4. Update package index and install the OpenCL runtime</span></span>
+<span id="cb7-31"><a href="#cb7-31" tabindex="-1"></a><span class="fu">sudo</span> apt update <span class="kw">&amp;&amp;</span> <span class="fu">sudo</span> apt install <span class="at">-y</span> rocm-opencl-runtime</span></code></pre></div>
 </div>
 <div class="section level5">
 <h5 id="id_-intel-oneapi-corexeon-cpus--arciris-graphics">▪ Intel oneAPI (Core/Xeon CPUs &amp; Arc/Iris Graphics)<a class="anchor" aria-label="anchor" href="#id_-intel-oneapi-corexeon-cpus--arciris-graphics"></a>
