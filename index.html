@@ -230,17 +230,19 @@
 <div class="section level5">
 <h5 id="id_-intel-oneapi-corexeon-cpus--arciris-graphics">▪ Intel oneAPI (Core/Xeon CPUs &amp; Arc/Iris Graphics)<a class="anchor" aria-label="anchor" href="#id_-intel-oneapi-corexeon-cpus--arciris-graphics"></a>
 </h5>
-<p>To tap into official Intel compute runtime pipelines without cloning multi-gigabyte heavy SDK stacks, set up the dedicated network repo:</p>
+<p>To get the official Intel compute runtime libraries execute the following as root:</p>
 <div class="sourceCode" id="cb8"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a><span class="co"># 1. Download the Intel package signing credentials</span></span>
-<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a><span class="fu">wget</span> <span class="at">-O-</span> https://intel.com/intel-gpg-keys/GPG-PUB-KEY-INTEL-SW-PRODUCTS.PUB <span class="kw">|</span> <span class="ex">gpg</span> <span class="at">--dearmor</span> <span class="kw">|</span> <span class="fu">sudo</span> tee /usr/share/keyrings/intel-sw-products.gpg <span class="op">&gt;</span> /dev/null</span>
-<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a></span>
-<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a><span class="co"># 2. Mount the official target apt source list entry</span></span>
-<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"deb [signed-by=/usr/share/keyrings/intel-sw-products.gpg] https://intel.com/intel-mapped-path/oneapi all main"</span> <span class="kw">|</span> <span class="fu">sudo</span> tee /etc/apt/sources.list.d/intel-oneapi.list</span>
-<span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a></span>
-<span id="cb8-7"><a href="#cb8-7" tabindex="-1"></a><span class="co"># 3. Synchronize package trees and mount the production-ready OpenCL runtime</span></span>
-<span id="cb8-8"><a href="#cb8-8" tabindex="-1"></a><span class="fu">sudo</span> apt update</span>
-<span id="cb8-9"><a href="#cb8-9" tabindex="-1"></a><span class="fu">sudo</span> apt install intel-oneapi-runtime-opencl</span></code></pre></div>
-<p>Alternatively use the full Intel oneAPI stack.</p>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a><span class="fu">rm</span> <span class="at">-f</span> /usr/share/keyrings/intel-oneapi.gpg</span>
+<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a><span class="ex">apt</span> update <span class="kw">&amp;&amp;</span> <span class="ex">apt</span> install <span class="at">-y</span> gnupg wget</span>
+<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a><span class="fu">wget</span> <span class="at">-qO-</span> https://apt.repos.intel.com/intel-gpg-keys/GPG-PUB-KEY-INTEL-SW-PRODUCTS.PUB <span class="kw">|</span> <span class="ex">gpg</span> <span class="at">--dearmor</span> <span class="kw">|</span> <span class="fu">tee</span> /usr/share/keyrings/intel-oneapi.gpg <span class="op">&gt;</span> /dev/null</span>
+<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a><span class="fu">chmod</span> 644 /usr/share/keyrings/intel-oneapi.gpg</span>
+<span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a><span class="co"># 2. Add the oneAPI repo:</span></span>
+<span id="cb8-7"><a href="#cb8-7" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-fsSL</span> https://apt.repos.intel.com/intel-gpg-keys/GPG-PUB-KEY-INTEL-SW-PRODUCTS.PUB <span class="kw">|</span> <span class="fu">sudo</span> gpg <span class="at">--dearmor</span> <span class="at">-o</span> /usr/share/keyrings/intel-oneapi.gpg</span>
+<span id="cb8-8"><a href="#cb8-8" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"deb [signed-by=/usr/share/keyrings/intel-oneapi.gpg] https://apt.repos.intel.com/oneapi all main"</span> <span class="kw">|</span> <span class="fu">sudo</span> tee /etc/apt/sources.list.d/intel-oneapi.list</span>
+<span id="cb8-9"><a href="#cb8-9" tabindex="-1"></a><span class="co"># 3. Final install step</span></span>
+<span id="cb8-10"><a href="#cb8-10" tabindex="-1"></a><span class="ex">apt</span> update <span class="kw">&amp;&amp;</span> <span class="ex">apt</span> install <span class="at">-y</span> intel-oneapi-toolkit</span></code></pre></div>
+<p>Note this downloads the complete toolkit, which needs roughly 9GB disk space.</p>
+<p>Alternatively use could search for installation instructions only targeting the OpenCL part.</p>
 </div>
 <div class="section level5">
 <h5 id="id_-pocl-hardware-independent-cpu-fallback">▪ PoCL (Hardware-Independent CPU Fallback)<a class="anchor" aria-label="anchor" href="#id_-pocl-hardware-independent-cpu-fallback"></a>
