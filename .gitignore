@@ -29,3 +29,10 @@
 /doc/
 /docs/
 /Meta/
+
+# Seafile & Build-Artefakte ignorieren
+*SFConflict*
+/.local_lib/
+/inst/bin/
+/inst/include/
+/src/backend/lib/

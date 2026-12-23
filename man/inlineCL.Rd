@@ -16,31 +16,44 @@ inlineCL(
 )
 }
 \arguments{
-\item{signature}{Named list or vector of R arguments (like inline::cxxfunction)}
+\item{signature}{Named list or vector of R arguments (like
+inline::cxxfunction)}
 
-\item{kernel_file}{A (TODO: R-string or a) path to a *.cl file containing the GPU kernel}
+\item{kernel_file}{A (TODO: R-string or a) path to a *.cl file
+containing the GPU kernel}
 
-\item{interface_file}{A (TODO: R string or a) path to a file containing the Rcpp execution code}
+\item{interface_file}{A (TODO: R string or a) path to a file
+containing the Rcpp execution code}
 
 \item{debug}{Logical value. If \code{TRUE}, the complete with}
 
-\item{math_lib}{Logical value or character vector. If \code{TRUE}, \code{"libkernel.cl"} is loaded.
-If a character vector (e.g., \code{c("libkernel.cl", "./mylib.cl", "otherpkg::extra.cl")}),
-each entry is resolved in order (package kernel directory, local path starting with \code{"./"},
-or \code{"pkg::file.cl"} from another package's \code{kernel} directory) and concatenated
-before injection.}
+\item{math_lib}{Either logical value or character vector. If
+\code{TRUE}, \code{"libkernel.cl"} is loaded.  If a character
+vector (e.g., \code{c("libkernel.cl", "./mylib.cl",
+"otherpkg::extra.cl")}), each entry is resolved in order
+(package kernel directory, local path starting with
+\code{"./"}, or \code{"pkg::file.cl"} from another package's
+\code{kernel} directory) and concatenated before
+injection. Note that if you include a \code{oclFunction} in
+your own package you have to use \code{"mypkg::mylib.cl"},
+while \code{"somelib.cl"} will be searched for in \code{OpenCLear}s
+installation path.}
 
 \item{RNGkind}{character, chooses random number genreator from
-\code{c("Mersenne-Twister", "Xorshift128","nmath")}, "nmath" not yet active,
-default "Mersenne-Twister". Has only effect if math_lib is active and used
-math library honors the resulting defines.}
+\code{c("Mersenne-Twister", "Xorshift128","nmath")}, "nmath"
+not yet active, default "Mersenne-Twister". Has only effect if
+math_lib is active and used math library honors the resulting
+defines.}
 
-\item{force_float}{Logical value. If \code{TRUE}, execution is forced to FP32 eben on FP64 capable hardware.}
+\item{force_float}{Logical value. If \code{TRUE}, execution is
+forced to FP32 eben on FP64 capable hardware.}
 
-\item{...}{additional arguments, passed to \code{inline::cxxfunction}.}
+\item{...}{additional arguments, passed to
+\code{inline::cxxfunction}.}
 }
 \value{
-A R function to access your CL kernel via your Rcpp interface.
+A R function to access your CL kernel via your Rcpp
+    interface.
 }
 \description{
 Generic GPGPU JIT compiled function for OpenCL access

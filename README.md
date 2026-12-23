@@ -8,7 +8,7 @@ parallel algorithms in OpenCL directly from an active R interpreter
 session. It orchestrates **CMake**, **Rcpp**, and a specialized fork
 of **OpenCL-Wrapper** to deliver platform-independent Just-In-Time
 (JIT) compilation and runtime execution grids.
-
+    
 OpenCLeaR removes the rigid barriers of traditional ahead-of-time
 (AOT) package compilation. It allows developers to inject dynamic
 mathematical functions, custom probability densities, or complex
@@ -281,7 +281,7 @@ apt update && apt install -y intel-oneapi-toolkit
 ```
 Note this downloads the complete toolkit, which needs roughly 9GB disk space. 
 
-Alternatively use could search for installation instructions only targeting the OpenCL part. 
+Alternatively you could search for installation instructions only targeting the OpenCL part. 
 
 ##### ▪ PoCL (Hardware-Independent CPU Fallback)
 

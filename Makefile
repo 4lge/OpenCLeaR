@@ -99,9 +99,14 @@ vignettes/%.html: vignettes/%.Rmd | $(LOCAL_LIB)/.installed
 	R_LIBS=$(LOCAL_LIB) Rscript -e "rmarkdown::render('$<', output_format='rmarkdown::html_vignette', output_dir='vignettes')"
 	@title=$$(grep -m 1 "^title:" "$<" | sed -E 's/^title:[[:space:]]*["'\'']?(.*)["'\'']?/\1/' || echo "$*"); \
 	[ -z "$$title" ] && title="$*"; \
-	echo "%\\VignetteIndexEntry{$$title}" > vignettes/$*.html.asis; \
-	echo "%\\VignetteEngine{R.rsp::asis}" >> vignettes/$*.html.asis; \
-	echo "%\\VignetteEncoding{UTF-8}" >> vignettes/$*.html.asis
+	{ \
+	  echo "<!--"; \
+	  echo "%\\VignetteIndexEntry{$$title}"; \
+	  echo "%\\VignetteEngine{R.rsp::asis}"; \
+	  echo "%\\VignetteEncoding{UTF-8}"; \
+	  echo "-->"; \
+	  cat "vignettes/$*.html"; \
+	} > "vignettes/$*.html.asis"
 
 # Convenient short names for individual pdf vignettes
 vignette-intro-pdf: vignettes/OpenCLeaR_Introduction_Vignette.pdf
@@ -145,10 +150,12 @@ reference:
 # Builds the source package (.tar.gz) directly via devtools in the parent directory (..)
 # vignettes=TRUE ensures that devtools builds the vignettes cleanly and generates the index.
 source: build-clean
+	# to fix "Files in the 'vignettes' directory newer than all files in 'inst/doc':" error:
+	@touch vignettes/*.html
 	if [ -f /opt/intel/oneapi/setvars.sh ]; then \
 		. /opt/intel/oneapi/setvars.sh; \
 	fi; \
-	Rscript -e "devtools::build(pkg = '.', path = '..', vignettes = TRUE)"
+	R CMD build --no-manual . && mv $(PKG_NAME)_$(PKG_VER).tar.gz ..
 
 cleanchars:
 	perl -i -pe 's/[^\x00-\x7F]//g' R/OpenCLeaR-package.R R/debug.R R/nmath.R
