@@ -71,10 +71,11 @@ dist-clean: clean
 NAMESPACE: NAMESPACE.in src/RcppExports.cpp $(LOCAL_LIB)/.installed
 	cp NAMESPACE.in NAMESPACE
 	@echo "Starting Roxygen namespace generation..."
-	LD_LIBRARY_PATH="$(PWD)/src:$(PWD)/inst/lib:$(PWD)/src/backend/build:$(LD_LIBRARY_PATH)" R_LIBS=$(LOCAL_LIB) Rscript -e "if (file.exists('NAMESPACE')) file.remove('NAMESPACE'); roxygen2::roxygenise(package.dir = '.', roclets='namespace')"
+	LD_LIBRARY_PATH="$(PWD)/src:$(PWD)/inst/lib:$(PWD)/src/backend/build:$(LD_LIBRARY_PATH)" R_LIBS=$(LOCAL_LIB) Rscript -e "pkgload::load_all('.'); if (file.exists('NAMESPACE')) file.remove('NAMESPACE'); roxygen2::roxygenise(package.dir = '.', roclets='namespace')"
 
 src/RcppExports.cpp: $(CPP_SRCS)
 	@echo " Starting Rcpp::compileAttributes()..."
+	@[ -f NAMESPACE ] || cp NAMESPACE.in NAMESPACE
 	Rscript -e "Rcpp::compileAttributes()"
 
 RdFiles: src/RcppExports.cpp $(LOCAL_LIB)/.installed
@@ -93,7 +94,7 @@ vignette-diffusion: vignettes/OpenCLeaR_Diffusion_Vignette.html
 vignette-white: vignettes/OpenCLeaR_Whitepaper_Vignette.html
 
 # Pattern rule: builds in vignettes/ (for R CMD build & git/CI)
-vignettes/%.html: vignettes/%.Rmd $(LOCAL_LIB)/.installed
+vignettes/%.html: vignettes/%.Rmd | $(LOCAL_LIB)/.installed
 	@echo "Processing vignette: $*..."
 	R_LIBS=$(LOCAL_LIB) Rscript -e "rmarkdown::render('$<', output_format='rmarkdown::html_vignette', output_dir='vignettes')"
 	@title=$$(grep -m 1 "^title:" "$<" | sed -E 's/^title:[[:space:]]*["'\'']?(.*)["'\'']?/\1/' || echo "$*"); \
@@ -109,7 +110,7 @@ vignette-geostat-pdf: vignettes/OpenCLeaR_Geostatistics_Vignette.pdf
 vignette-diffusion-pdf: vignettes/OpenCLeaR_Diffusion_Vignette.pdf
 vignette-white-pdf: vignettes/OpenCLeaR_Whitepaper_Vignette.pdf
 
-vignettes/%.pdf: vignettes/%.Rmd $(LOCAL_LIB)/.installed 
+vignettes/%.pdf: vignettes/%.Rmd | $(LOCAL_LIB)/.installed 
 	mkdir -p vignettes
 	@echo "Processing pdf vignette: $*..."
 	R_LIBS=$(LOCAL_LIB) Rscript -e "rmarkdown::render('$<', output_format='pdf_document', output_dir='vignettes')"
@@ -177,4 +178,7 @@ check-cran: source
 	@echo "Running R CMD check --as-cran on $(PKG_TAR)..."
 	@echo "=================================================================="
 	_R_CHECK_FORCE_SUGGESTS_=false R CMD check --as-cran --no-manual $(PKG_TAR)
+
+clean-conflicts:
+	find . -name '*SFConflict*' -delete
 

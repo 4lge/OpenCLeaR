@@ -610,9 +610,9 @@ compilation delays from real compute processing times.</p>
 <span id="cb22-7"><a href="#cb22-7" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;📊 Vector Maximum Discrepancy:&quot;</span>, max_diff_vec, <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
 <pre><code>## 📊 Vector Maximum Discrepancy: 2.220446e-16</code></pre>
 <div class="sourceCode" id="cb24"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;⏱️ CPU Vector Time:&quot;</span>, <span class="fu">round</span>(time_cpu_vec, <span class="dv">4</span>), <span class="st">&quot;s</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
-<pre><code>## ⏱️ CPU Vector Time: 0.104 s</code></pre>
+<pre><code>## ⏱️ CPU Vector Time: 0.1045 s</code></pre>
 <div class="sourceCode" id="cb26"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;⏱️ GPU Vector Time:&quot;</span>, <span class="fu">round</span>(time_gpu_vec, <span class="dv">4</span>), <span class="st">&quot;s (Speedup:&quot;</span>, <span class="fu">round</span>(time_cpu_vec <span class="sc">/</span> time_gpu_vec, <span class="dv">2</span>), <span class="st">&quot;x)</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
-<pre><code>## ⏱️ GPU Vector Time: 0.0916 s (Speedup: 1.14 x)</code></pre>
+<pre><code>## ⏱️ GPU Vector Time: 0.0939 s (Speedup: 1.11 x)</code></pre>
 <p>In this example the parallel processing overhead of shifting memory
 forth and back between host and device diminishes the speed gain from
 OpenCL. Of course this depends on the hardware used to execute this
@@ -1028,7 +1028,7 @@ and GPU VRAM in every single epoch:</p>
 <span id="cb45-13"><a href="#cb45-13" tabindex="-1"></a>time_unopt <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(<span class="fu">difftime</span>(end_unopt, start_unopt, <span class="at">units =</span> <span class="st">&quot;secs&quot;</span>))</span>
 <span id="cb45-14"><a href="#cb45-14" tabindex="-1"></a></span>
 <span id="cb45-15"><a href="#cb45-15" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;⏱️ Unoptimized Host-Loop GPU Time (with per-epoch PCIe transfers):&quot;</span>, <span class="fu">round</span>(time_unopt, <span class="dv">4</span>), <span class="st">&quot;seconds</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
-<pre><code>## ⏱️ Unoptimized Host-Loop GPU Time (with per-epoch PCIe transfers): 8.8249 seconds</code></pre>
+<pre><code>## ⏱️ Unoptimized Host-Loop GPU Time (with per-epoch PCIe transfers): 7.9774 seconds</code></pre>
 <hr />
 </div>
 </div>
@@ -1212,11 +1212,11 @@ and device allocations before releasing kernel contexts.</p>
 <pre><code>## 
 ## 📊 Closed Multi-Epoch Performance Analysis:</code></pre>
 <div class="sourceCode" id="cb63"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb63-1"><a href="#cb63-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;⏱️ CPU Loop Processing Time :&quot;</span>, <span class="fu">round</span>(time_cpu, <span class="dv">4</span>), <span class="st">&quot;seconds</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
-<pre><code>## ⏱️ CPU Loop Processing Time : 200.2973 seconds</code></pre>
+<pre><code>## ⏱️ CPU Loop Processing Time : 179.4121 seconds</code></pre>
 <div class="sourceCode" id="cb65"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb65-1"><a href="#cb65-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;⏱️ GPU Pure OpenCL Time  :&quot;</span>, <span class="fu">round</span>(time_gpu, <span class="dv">4</span>), <span class="st">&quot;seconds</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
-<pre><code>## ⏱️ GPU Pure OpenCL Time  : 5.7485 seconds</code></pre>
+<pre><code>## ⏱️ GPU Pure OpenCL Time  : 5.4682 seconds</code></pre>
 <div class="sourceCode" id="cb67"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb67-1"><a href="#cb67-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;🚀 Absolute OpenCL Speedup:&quot;</span>, <span class="fu">round</span>(time_cpu <span class="sc">/</span> time_gpu, <span class="dv">2</span>), <span class="st">&quot;x faster on GPU!</span><span class="sc">\n\n</span><span class="st">&quot;</span>)</span></code></pre></div>
-<pre><code>## 🚀 Absolute OpenCL Speedup: 34.84 x faster on GPU!</code></pre>
+<pre><code>## 🚀 Absolute OpenCL Speedup: 32.81 x faster on GPU!</code></pre>
 <div class="sourceCode" id="cb69"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb69-1"><a href="#cb69-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;📊 Bitwise Verification Maximum Error:&quot;</span>, total_final_diff, <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
 <pre><code>## 📊 Bitwise Verification Maximum Error: 2.775558e-16</code></pre>
 <div class="sourceCode" id="cb71"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb71-1"><a href="#cb71-1" tabindex="-1"></a><span class="cf">if</span>(total_final_diff <span class="sc">&lt;</span> <span class="fl">1e-6</span>) {</span>
@@ -1261,11 +1261,11 @@ capabable:</p>
 <pre><code>## 
 ## 📊 Closed Multi-Epoch Performance Analysis:</code></pre>
 <div class="sourceCode" id="cb83"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb83-1"><a href="#cb83-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;⏱️ CPU Loop Processing Time :&quot;</span>, <span class="fu">round</span>(time_cpu, <span class="dv">4</span>), <span class="st">&quot;seconds</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
-<pre><code>## ⏱️ CPU Loop Processing Time : 200.2973 seconds</code></pre>
+<pre><code>## ⏱️ CPU Loop Processing Time : 179.4121 seconds</code></pre>
 <div class="sourceCode" id="cb85"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb85-1"><a href="#cb85-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;⏱️ GPU Pure OpenCL Time  :&quot;</span>, <span class="fu">round</span>(time_gpu, <span class="dv">4</span>), <span class="st">&quot;seconds</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
-<pre><code>## ⏱️ GPU Pure OpenCL Time  : 26.146 seconds</code></pre>
+<pre><code>## ⏱️ GPU Pure OpenCL Time  : 26.4768 seconds</code></pre>
 <div class="sourceCode" id="cb87"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb87-1"><a href="#cb87-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;🚀 Absolute OpenCL Speedup:&quot;</span>, <span class="fu">round</span>(time_cpu <span class="sc">/</span> time_gpu, <span class="dv">2</span>), <span class="st">&quot;x faster on GPU!</span><span class="sc">\n\n</span><span class="st">&quot;</span>)</span></code></pre></div>
-<pre><code>## 🚀 Absolute OpenCL Speedup: 7.66 x faster on GPU!</code></pre>
+<pre><code>## 🚀 Absolute OpenCL Speedup: 6.78 x faster on GPU!</code></pre>
 <div class="sourceCode" id="cb89"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb89-1"><a href="#cb89-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;📊 Bitwise Verification Maximum Error:&quot;</span>, total_final_diff, <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
 <pre><code>## 📊 Bitwise Verification Maximum Error: 1.634482e-07</code></pre>
 <div class="sourceCode" id="cb91"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb91-1"><a href="#cb91-1" tabindex="-1"></a><span class="cf">if</span>(total_final_diff <span class="sc">&lt;</span> <span class="fl">1e-6</span>) {</span>
@@ -1311,11 +1311,11 @@ capabable:</p>
 <pre><code>## 
 ## 📊 Closed Multi-Epoch Performance Analysis:</code></pre>
 <div class="sourceCode" id="cb101"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb101-1"><a href="#cb101-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;⏱️ CPU Loop Processing Time :&quot;</span>, <span class="fu">round</span>(time_cpu, <span class="dv">4</span>), <span class="st">&quot;seconds</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
-<pre><code>## ⏱️ CPU Loop Processing Time : 200.2973 seconds</code></pre>
+<pre><code>## ⏱️ CPU Loop Processing Time : 179.4121 seconds</code></pre>
 <div class="sourceCode" id="cb103"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb103-1"><a href="#cb103-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;⏱️ GPU Pure OpenCL Time  :&quot;</span>, <span class="fu">round</span>(time_gpu, <span class="dv">4</span>), <span class="st">&quot;seconds</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
-<pre><code>## ⏱️ GPU Pure OpenCL Time  : 3.0454 seconds</code></pre>
+<pre><code>## ⏱️ GPU Pure OpenCL Time  : 2.7649 seconds</code></pre>
 <div class="sourceCode" id="cb105"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb105-1"><a href="#cb105-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;🚀 Absolute OpenCL Speedup:&quot;</span>, <span class="fu">round</span>(time_cpu <span class="sc">/</span> time_gpu, <span class="dv">2</span>), <span class="st">&quot;x faster on GPU!</span><span class="sc">\n\n</span><span class="st">&quot;</span>)</span></code></pre></div>
-<pre><code>## 🚀 Absolute OpenCL Speedup: 65.77 x faster on GPU!</code></pre>
+<pre><code>## 🚀 Absolute OpenCL Speedup: 64.89 x faster on GPU!</code></pre>
 <div class="sourceCode" id="cb107"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb107-1"><a href="#cb107-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;📊 Bitwise Verification Maximum Error:&quot;</span>, total_final_diff, <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
 <pre><code>## 📊 Bitwise Verification Maximum Error: 1.603546e-07</code></pre>
 <div class="sourceCode" id="cb109"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb109-1"><a href="#cb109-1" tabindex="-1"></a><span class="cf">if</span>(total_final_diff <span class="sc">&lt;</span> <span class="fl">1e-6</span>) {</span>
