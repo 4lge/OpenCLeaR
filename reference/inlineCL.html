@@ -64,15 +64,18 @@
 
 
 <dl><dt id="arg-signature">signature<a class="anchor" aria-label="anchor" href="#arg-signature"></a></dt>
-<dd><p>Named list or vector of R arguments (like inline::cxxfunction)</p></dd>
+<dd><p>Named list or vector of R arguments (like
+inline::cxxfunction)</p></dd>
 
 
 <dt id="arg-kernel-file">kernel_file<a class="anchor" aria-label="anchor" href="#arg-kernel-file"></a></dt>
-<dd><p>A (TODO: R-string or a) path to a *.cl file containing the GPU kernel</p></dd>
+<dd><p>A (TODO: R-string or a) path to a *.cl file
+containing the GPU kernel</p></dd>
 
 
 <dt id="arg-interface-file">interface_file<a class="anchor" aria-label="anchor" href="#arg-interface-file"></a></dt>
-<dd><p>A (TODO: R string or a) path to a file containing the Rcpp execution code</p></dd>
+<dd><p>A (TODO: R string or a) path to a file
+containing the Rcpp execution code</p></dd>
 
 
 <dt id="arg-debug">debug<a class="anchor" aria-label="anchor" href="#arg-debug"></a></dt>
@@ -80,31 +83,41 @@
 
 
 <dt id="arg-math-lib">math_lib<a class="anchor" aria-label="anchor" href="#arg-math-lib"></a></dt>
-<dd><p>Logical value or character vector. If <code>TRUE</code>, <code>"libkernel.cl"</code> is loaded.
-If a character vector (e.g., <code>c("libkernel.cl", "./mylib.cl", "otherpkg::extra.cl")</code>),
-each entry is resolved in order (package kernel directory, local path starting with <code>"./"</code>,
-or <code>"pkg::file.cl"</code> from another package's <code>kernel</code> directory) and concatenated
-before injection.</p></dd>
+<dd><p>Either logical value or character vector. If
+<code>TRUE</code>, <code>"libkernel.cl"</code> is loaded.  If a character
+vector (e.g., <code>c("libkernel.cl", "./mylib.cl",
+"otherpkg::extra.cl")</code>), each entry is resolved in order
+(package kernel directory, local path starting with
+<code>"./"</code>, or <code>"pkg::file.cl"</code> from another package's
+<code>kernel</code> directory) and concatenated before
+injection. Note that if you include a <code>oclFunction</code> in
+your own package you have to use <code>"mypkg::mylib.cl"</code>,
+while <code>"somelib.cl"</code> will be searched for in <code>OpenCLear</code>s
+installation path.</p></dd>
 
 
 <dt id="arg-rngkind">RNGkind<a class="anchor" aria-label="anchor" href="#arg-rngkind"></a></dt>
 <dd><p>character, chooses random number genreator from
-<code>c("Mersenne-Twister", "Xorshift128","nmath")</code>, "nmath" not yet active,
-default "Mersenne-Twister". Has only effect if math_lib is active and used
-math library honors the resulting defines.</p></dd>
+<code>c("Mersenne-Twister", "Xorshift128","nmath")</code>, "nmath"
+not yet active, default "Mersenne-Twister". Has only effect if
+math_lib is active and used math library honors the resulting
+defines.</p></dd>
 
 
 <dt id="arg-force-float">force_float<a class="anchor" aria-label="anchor" href="#arg-force-float"></a></dt>
-<dd><p>Logical value. If <code>TRUE</code>, execution is forced to FP32 eben on FP64 capable hardware.</p></dd>
+<dd><p>Logical value. If <code>TRUE</code>, execution is
+forced to FP32 eben on FP64 capable hardware.</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
-<dd><p>additional arguments, passed to <code><a href="https://rdrr.io/pkg/inline/man/cxxfunction.html" class="external-link">inline::cxxfunction</a></code>.</p></dd>
+<dd><p>additional arguments, passed to
+<code><a href="https://rdrr.io/pkg/inline/man/cxxfunction.html" class="external-link">inline::cxxfunction</a></code>.</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A R function to access your CL kernel via your Rcpp interface.</p>
+    <p>A R function to access your CL kernel via your Rcpp
+    interface.</p>
     </div>
 
     <div class="section level2">
