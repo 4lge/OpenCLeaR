@@ -47,22 +47,7 @@ jobs:
             any::rmarkdown
             any::ggplot2
             any::gridExtra
-            any::roxygen2
             any::R.rsp
-
-      - name: Generate NAMESPACE and Rd Documentation via Makefile
-        if: runner.os == 'Linux'        
-        run: |
-          # 1. Dokumentation, Exporte und RcppSchnittstellen frisch aufbauen
-          touch NAMESPACE.in
-          make NAMESPACE
-          make RdFiles
-          make src/RcppExports.cpp
-          
-          # 2. Lokalen CMake-Cache restlos entfernen für sauberen R CMD build Lauf
-          make dist-clean || true
-          rm -rf src/backend/build/
-          rm -f src/backend/CMakeCache.txt
 
       - name: Check Package
         uses: r-lib/actions/check-r-package@v2

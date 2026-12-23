@@ -1,7 +1,7 @@
 # Projekt-Metadaten
 PROJECT_NAME           = "OpenCLeaR"
 PROJECT_BRIEF          = "OpenCL C Statistical & Linear Algebra Kernel Library"
-OUTPUT_DIRECTORY       = inst/doc/doxygen
+OUTPUT_DIRECTORY       = inst/doxygen
 
 # Exakte Pfade zu deinen Kernel- und Wrapper-Dateien
 INPUT                  = inst/kernel/libkernel.cl \

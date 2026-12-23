@@ -13,7 +13,7 @@
 #' open_cl_docs()
 #' }
 open_cl_docs <- function() {
-  doc_path <- system.file("doc", "doxygen", "html", "index.html", package = "OpenCLeaR")
+  doc_path <- system.file("doxygen", "html", "index.html", package = "OpenCLeaR")
   if (!nzchar(doc_path) || !file.exists(doc_path)) {
     stop(
       "OpenCL C API documentation not found. Please run `make doxygen` before building/installing the package.",

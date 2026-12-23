@@ -1,4 +1,4 @@
-.PHONY: RdFiles source vignettes vignette-intro vignette-mcmc doxygen site reference site-clean vignettes-pdf test deploy check-cran vignettes-html vignettes-r vignettes-asis
+.PHONY: RdFiles source vignettes vignette-intro vignette-mcmc doxygen site reference site-clean vignettes-pdf test deploy check-cran
 
 PKG_NAME := $(shell grep -m 1 "^Package:" DESCRIPTION | awk '{print $$2}')
 PKG_VER  := $(shell grep -m 1 "^Version:" DESCRIPTION | awk '{print $$2}')
@@ -6,10 +6,6 @@ PKG_TAR  := ../$(PKG_NAME)_$(PKG_VER).tar.gz
 
 VIGNETTE_RMDS  := $(wildcard vignettes/*.Rmd)
 VIGNETTE_HTMLS := $(patsubst vignettes/%.Rmd,vignettes/%.html,$(VIGNETTE_RMDS))
-VIGNETTE_INST_HTMLS := $(patsubst vignettes/%.Rmd,inst/doc/%.html,$(VIGNETTE_RMDS))
-VIGNETTE_INST_HTMLS_ASIS := $(patsubst vignettes/%.Rmd,inst/doc/%.html.asis,$(VIGNETTE_RMDS))
-VIGNETTE_INST_RS := $(patsubst vignettes/%.Rmd,inst/doc/%.R,$(VIGNETTE_RMDS))
-VIGNETTE_INST_HTMLS := $(patsubst vignettes/%.Rmd,inst/doc/%.html,$(VIGNETTE_RMDS))
 VIGNETTE_PDFS := $(patsubst vignettes/%.Rmd,vignettes/%.pdf,$(VIGNETTE_RMDS))
 
 ARCH_TAG  := $(shell Rscript -e 'cat(paste0(R.version$$platform, "-", R.version$$major, ".", strsplit(R.version$$minor, "\\.")[[1]][1]))')
@@ -27,7 +23,7 @@ deploy: src/RcppExports.cpp NAMESPACE RdFiles vignettes doxygen site source
 	@echo "=================================================================="
 	@echo "Deploy build complete!"
 	@echo "1. Source tarball is ready in: ../"
-	@echo "2. Updated files for Git commit: inst/doc/, docs/, man/, NAMESPACE"
+	@echo "2. Updated files for Git commit: vignettes/, inst/doxygen/, docs/, man/, NAMESPACE"
 	@echo "=================================================================="
 
 
@@ -62,7 +58,6 @@ dist-clean: clean
 	rm -rf inst/tinytest/.cl_cache
 	rm -f src/backend/CMakeCache.txt
 	rm -f src/backend/CMakeFiles/
-	#rm -rf inst/doc/doxygen
 	rm -rf src/backend/lib \
   src/backend/OpenCL_CLHPP-prefix/ \
   src/backend/OpenCL_Headers-prefix/ \
@@ -76,7 +71,7 @@ dist-clean: clean
 NAMESPACE: NAMESPACE.in src/RcppExports.cpp $(LOCAL_LIB)/.installed
 	cp NAMESPACE.in NAMESPACE
 	@echo "Starting Roxygen namespace generation..."
-	R_LIBS=$(LOCAL_LIB) Rscript -e "if (file.exists('NAMESPACE')) file.remove('NAMESPACE'); roxygen2::roxygenise(package.dir = '.', roclets='namespace')"
+	LD_LIBRARY_PATH="$(PWD)/src:$(PWD)/inst/lib:$(PWD)/src/backend/build:$(LD_LIBRARY_PATH)" R_LIBS=$(LOCAL_LIB) Rscript -e "if (file.exists('NAMESPACE')) file.remove('NAMESPACE'); roxygen2::roxygenise(package.dir = '.', roclets='namespace')"
 
 src/RcppExports.cpp: $(CPP_SRCS)
 	@echo " Starting Rcpp::compileAttributes()..."
@@ -89,10 +84,6 @@ RdFiles: src/RcppExports.cpp $(LOCAL_LIB)/.installed
 
 # Builds all vignettes (uses the pattern rule below)
 vignettes: $(VIGNETTE_HTMLS)
-vignettes-html: $(VIGNETTE_INST_HTMLS)
-vignettes-r: $(VIGNETTE_INST_RS)
-vignettes-asis: $(VIGNETTE_INST_HTMLS_ASIS)
-vignettes-install: vignettes-html vignettes-asis
 
 # Convenient short names for individual computers
 vignette-intro: vignettes/OpenCLeaR_Introduction_Vignette.html
@@ -101,7 +92,7 @@ vignette-geostat: vignettes/OpenCLeaR_Geostatistics_Vignette.html
 vignette-diffusion: vignettes/OpenCLeaR_Diffusion_Vignette.html
 vignette-white: vignettes/OpenCLeaR_Whitepaper_Vignette.html
 
-# Pattern rule: builds in vignettes/ (for R CMD build) AND copies to inst/doc/ (for git/CI)
+# Pattern rule: builds in vignettes/ (for R CMD build & git/CI)
 vignettes/%.html: vignettes/%.Rmd $(LOCAL_LIB)/.installed
 	@echo "Processing vignette: $*..."
 	R_LIBS=$(LOCAL_LIB) Rscript -e "rmarkdown::render('$<', output_format='rmarkdown::html_vignette', output_dir='vignettes')"
@@ -110,15 +101,6 @@ vignettes/%.html: vignettes/%.Rmd $(LOCAL_LIB)/.installed
 	echo "%\\VignetteIndexEntry{$$title}" > vignettes/$*.html.asis; \
 	echo "%\\VignetteEngine{R.rsp::asis}" >> vignettes/$*.html.asis; \
 	echo "%\\VignetteEncoding{UTF-8}" >> vignettes/$*.html.asis
-
-inst/doc/%.html: vignettes/%.html
-	cp vignettes/$*.html inst/doc/
-
-inst/doc/%.html.asis: vignettes/%.html.asis
-	cp vignettes/$*.html.asis inst/doc/
-
-inst/doc/%.R: vignettes/%.R
-	cp vignettes/$*.R inst/doc/
 
 # Convenient short names for individual pdf vignettes
 vignette-intro-pdf: vignettes/OpenCLeaR_Introduction_Vignette.pdf
@@ -138,15 +120,15 @@ vignettes-pdf: $(VIGNETTE_PDFS)
 # Only builds the Doxygen documentation (for R package & docs/)
 doxygen:
 	@echo "Generating OpenCL C documentation via Doxygen..."
-	mkdir -p inst/doc/doxygen docs/doxygen
+	mkdir -p inst/doxygen docs/doxygen
 	doxygen Doxyfile
 	rm -rf docs/doxygen/*
-	cp -r inst/doc/doxygen/html/* docs/doxygen/
+	cp -r inst/doxygen/html/* docs/doxygen/
 
 # Builds the complete website (R reference + vignettes + OpenCL documentation)
 site: $(LOCAL_LIB)/.installed
 	@echo "Building pkgdown website (using prebuilt vignettes)..."
-	R_LIBS=$(LOCAL_LIB) Rscript -e "pkgdown::init_site(); pkgdown::build_home(); pkgdown::build_reference()"
+	R_LIBS=$(LOCAL_LIB) Rscript -e "pkgdown::init_site(); pkgdown::build_home(); pkgdown::build_reference(devel = FALSE)"
 	mkdir -p docs/articles
 	cp vignettes/*.html docs/articles/
 	$(MAKE) doxygen
