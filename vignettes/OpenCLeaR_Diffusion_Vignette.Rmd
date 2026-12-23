@@ -12,6 +12,10 @@ output:
     toc_depth: 3
     theme: cosmo
     highlight: tango
+vignette: >
+  %\VignetteEncoding{UTF-8}
+  %\VignetteIndexEntry{OpenCLeaR: 3D Atmospheric Advection-Diffusion Simulation via GPGPU Accelerators}
+  %\VignetteEngine{R.rsp::asis}
 ---
 
 ```{r setup, include=FALSE}

@@ -11,7 +11,7 @@ output:
 vignette: >
   %\VignetteEncoding{UTF-8}
   %\VignetteIndexEntry{OpenCLeaR Introduction: From Vector Addition to Multi-Epoch Neural Network Training}
-  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEngine{R.rsp::asis}
 ---
 
 ```{r setup, include=FALSE}

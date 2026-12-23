@@ -12,7 +12,7 @@ output:
 vignette: >
   %\VignetteEncoding{UTF-8}
   %\VignetteIndexEntry{OpenCLeaR: Parallel Geostatistics and Spatial Variography}
-  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEngine{R.rsp::asis}
 ---
 
 ```{r setup, include=FALSE}

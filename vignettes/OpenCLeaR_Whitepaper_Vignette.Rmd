@@ -13,7 +13,7 @@ output:
 vignette: >
   %\VignetteEncoding{UTF-8}
   %\VignetteIndexEntry{OpenCLeaR: Architectural Internals and Runtime JIT Compilation}
-  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEngine{R.rsp::asis}
 ---
 
 ```{r setup, include=FALSE}

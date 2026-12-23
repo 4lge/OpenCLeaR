@@ -12,7 +12,7 @@ output:
 vignette: >
   %\VignetteEncoding{UTF-8}
   %\VignetteIndexEntry{OpenCLeaR: GPGPU-Accelerated MCMC Sampling}
-  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEngine{R.rsp::asis}
 ---
 
 ```{r setup, include=FALSE}
@@ -762,3 +762,8 @@ As documented by this vignette, the GPGPU processing engine of `OpenCLeaR` massi
 
 Note that here we use mobile consumer GPUs lacking the features of high performance server GPUs. On such systems maybe it could outperform the CPU hardware even in 'double' mode. Moreover the portable OpenCL driver (POCL) approach as used for the CPU seems to get no advances even over the simple `mclapply` method. But nevertheless it enables otherwise OpenCL device free computers being used as a convenient developer platform for this type of software which later can run on much more powerful systems without change. For some reasons intels oneapi driver only recognises the CPU from time to time, so this test is disabled for now.
 
+```{r file_cleanup}
+CleanCLCache()
+if(file.exists("./mh_sampler.cl")) file.remove("./mh_sampler.cl")
+if(file.exists("./mh_sampler.cpp")) file.remove("./mh_sampler.cpp")
+```

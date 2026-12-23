@@ -29,10 +29,9 @@ SystemRequirements: CMake (>= 3.10), OpenCL
 Encoding: UTF-8
 License: MIT + file LICENSE
 Config/roxygen2/version: 8.0.0
-Suggests: knitr (>= 1.50), rmarkdown, opencltools, nmathopencl, tinytest, ggplot2, gridExtra, RcppParallel, RcppEigen, mvtnorm, rgl, gstat, sp    
+Suggests: knitr (>= 1.50), rmarkdown, R.rsp, opencltools, nmathopencl, tinytest, ggplot2, gridExtra, RcppParallel, RcppEigen, mvtnorm, rgl, gstat, sp
+VignetteBuilder: R.rsp
 Config/testthat/edition: 3
-VignetteBuilder: knitr
-BuildVignettes: false
 RoxygenNote: 7.3.3
 NeedsCompilation: yes
 Packaged: 2026-10-13 10:50:43 UTC; agebhard

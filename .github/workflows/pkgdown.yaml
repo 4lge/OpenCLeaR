@@ -36,10 +36,10 @@ jobs:
           extra-packages: |
             any::pkgdown
             any::Rcpp
+            any::R.rsp
 
-      - name: Install Package
+      - name: Install Package (to register OpenCLeaR::prebuilt vignette engine)
         run: |
-          make dist-clean
           R CMD INSTALL --no-multiarch --with-keep.source .
 
       - name: Build pkgdown Site & OpenCL Doxygen API
