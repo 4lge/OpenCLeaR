@@ -896,7 +896,7 @@ benchmark study</a>.</p>
 <span id="cb13-8"><a href="#cb13-8" tabindex="-1"></a></span>
 <span id="cb13-9"><a href="#cb13-9" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">&quot;Base R vectorized time: %.4f s | Speedup: %.2fx | Max abs diff: %.2e</span><span class="sc">\n</span><span class="st">&quot;</span>,</span>
 <span id="cb13-10"><a href="#cb13-10" tabindex="-1"></a>            t_r, t_r <span class="sc">/</span> t_gpu, <span class="fu">max</span>(<span class="fu">abs</span>(z_gpu <span class="sc">-</span> z_r))))</span></code></pre></div>
-<pre><code>## Base R vectorized time: 0.8530 s | Speedup: 35.54x | Max abs diff: 2.78e-15</code></pre>
+<pre><code>## Base R vectorized time: 0.8660 s | Speedup: 36.08x | Max abs diff: 2.78e-15</code></pre>
 <div class="sourceCode" id="cb15"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" tabindex="-1"></a><span class="fu">CleanCLCache</span>()</span></code></pre></div>
 <hr />
 </div>
