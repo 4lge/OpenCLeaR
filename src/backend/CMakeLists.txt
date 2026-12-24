@@ -178,7 +178,11 @@ ADD_LIBRARY(BACKEND STATIC
 
 set_target_properties(BACKEND PROPERTIES
     POSITION_INDEPENDENT_CODE ON
+    INTERPROCEDURAL_OPTIMIZATION FALSE
 )
+if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+    target_compile_options(BACKEND PRIVATE -fno-lto)
+endif()
 
 # Forces GNU Make to finish loading the Git repo BEFORE the backend compiles!
 add_dependencies(BACKEND CLErrorLookup)

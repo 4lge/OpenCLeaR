@@ -23,6 +23,10 @@
   - Windows (`windows-latest`, headless runner without OpenCL ICD): clean
     CMake/Rcpp compilation via the bundled Khronos OpenCL ICD Loader;
     hardware-dependent tests are skipped.
+* Fedora Linux 44 (Rawhide) containers with R-devel and GCC 16.2.1 (both
+  standard LTO builds and AddressSanitizer/UBSAN instrumented builds with
+  PoCL OpenCL runtime): `R CMD check --as-cran` with 0 ERRORs and 0 WARNINGs.
+  Makefile targets for container build, update and R CMD checks are included.
 
 ## Known unsupported platforms
 
