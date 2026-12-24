@@ -168,24 +168,17 @@ set_source_files_properties(
     PROPERTIES GENERATED TRUE
 )
 
-#  static switch for windows:
-if(WIN32)
-  # On Windows we build the backend as a static archive (.a)
-  ADD_LIBRARY(BACKEND STATIC
-      ${SOURCES}
-      ${KERNELS}
-      "${CLERROR_SRC}/cl_error_lookup.cpp"
-      "${CLERROR_SRC}/get_error_info.cpp"
-  )
-else()
-  # On Linux and macOS remains with the tried and tested shared library (.so/.dylib)
-  ADD_LIBRARY(BACKEND SHARED
-      ${SOURCES}
-      ${KERNELS}
-      "${CLERROR_SRC}/cl_error_lookup.cpp"
-      "${CLERROR_SRC}/get_error_info.cpp"
-  )  
-endif()
+# Build BACKEND as a static PIC archive on all platforms (prevents ASAN ODR violations and simplifies R linking)
+ADD_LIBRARY(BACKEND STATIC
+    ${SOURCES}
+    ${KERNELS}
+    "${CLERROR_SRC}/cl_error_lookup.cpp"
+    "${CLERROR_SRC}/get_error_info.cpp"
+)
+
+set_target_properties(BACKEND PROPERTIES
+    POSITION_INDEPENDENT_CODE ON
+)
 
 # Forces GNU Make to finish loading the Git repo BEFORE the backend compiles!
 add_dependencies(BACKEND CLErrorLookup)
@@ -284,15 +277,19 @@ if(WIN32)
   add_definitions(-DCL_TARGET_OPENCL_VERSION=300)
 endif()
 
-#  automatic header export after build:
+set(NEWLINE "\n")
+
+# automatic header export after build:
 add_custom_command(TARGET BACKEND POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E make_directory "${CMAKE_CURRENT_SOURCE_DIR}/../../inst/include/backend"
     COMMAND ${CMAKE_COMMAND} -E copy "${CMAKE_CURRENT_SOURCE_DIR}/include/backend/CLpp.hpp" "${CMAKE_CURRENT_SOURCE_DIR}/../../inst/include/"
     COMMAND ${CMAKE_COMMAND} -E copy "${CMAKE_CURRENT_SOURCE_DIR}/include/backend/export.hpp" "${CMAKE_CURRENT_SOURCE_DIR}/../../inst/include/"
     COMMAND ${CMAKE_COMMAND} -E copy "${CMAKE_CURRENT_SOURCE_DIR}/include/backend/init.hpp" "${CMAKE_CURRENT_SOURCE_DIR}/../../inst/include/"
     COMMAND ${CMAKE_COMMAND} -E copy_directory "${CMAKE_CURRENT_BINARY_DIR}/local_install/include" "${CMAKE_CURRENT_SOURCE_DIR}/../../inst/include"
+    COMMAND ${CMAKE_COMMAND} -P "${CMAKE_CURRENT_SOURCE_DIR}/cmake/fix_newline.cmake"
     COMMENT " Copy headers to inst/include folder for Rcpp..."
 )
+
 
 # ==============================================================================
 # build automatic standalone compiler build (ocl_compiler)

@@ -47,3 +47,5 @@
 ^.*\.diff$
 ^.local_lib(/|$)
 .*SFConflict.*
+^Dockerfile.*$
+.dockerignore

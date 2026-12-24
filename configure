@@ -1,31 +1,26 @@
 #!/bin/sh
 set -e
 
-# Compile the Backend library first:
 echo "** COMPILING THE OPENCL BACKEND CODE NOW! **"
 
 BUILD_DIR="src/backend/build"
-INSTALL_DIR="src"
-
-# Detect OS and set appropriate extension and rpath flags.
-UNAME=$(uname)
-if [ "${UNAME}" = "Darwin" ]; then
-    # macOS settings
-    SHLIB_EXT="dylib"
-else
-    # Linux settings
-    SHLIB_EXT="so"
-fi
-
 mkdir -p "$BUILD_DIR"
-mkdir -p "$INSTALL_DIR"
+
+# Fetch R's exact C++ compiler and flags (ensures ASAN/UBSAN flags match OpenCLeaR.so!)
+R_CXX_FULL=$("${R_HOME}/bin/R" CMD config CXX)
+R_CXX=$(echo "$R_CXX_FULL" | awk '{print $1}')
+R_CXX_EXTRA=$(echo "$R_CXX_FULL" | cut -s -d' ' -f2-)
+R_CXXFLAGS="$R_CXX_EXTRA $("${R_HOME}/bin/R" CMD config CXXFLAGS)"
 
 cd "$BUILD_DIR" || {
 	echo "Build dir was not made! Check if you have permissions..."
 	exit 1
 }
 
-cmake .. -DCMAKE_BUILD_TYPE=Release || {
+cmake .. \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_CXX_COMPILER="$R_CXX" \
+    -DCMAKE_CXX_FLAGS="$R_CXXFLAGS" || {
 	echo "CMake configuration failed..."
 	exit 1
 }
@@ -43,76 +38,55 @@ cmake --build . || {
 	exit 1
 }
 
-
-# Copy the binary in src/
-DLL_NAME="libBACKEND."${SHLIB_EXT}
-if [ -f "$DLL_NAME" ]; then
-	cp "$DLL_NAME" ../../$DLL_NAME
-elif [ -f "Release/$DLL_NAME" ]; then
-	cp "Release/$DLL_NAME" ../../$DLL_NAME
-else
-	echo "Could not find built $DLL_NAME"
-	exit 1
-fi
-
 echo "** SUCCESSFULLY BUILT OPENCL BACKEND CODE! **"
 
 # Go back to the main directory of the package
 cd ../../..
 
-# We copy the built libraries NOW directly into the src folder,
-# so that the R compiler immediately finds them locally when linking.
-mkdir -p src/
-
-if [ -f "libBACKEND.so" ]; then
-    cp libBACKEND.so src/
-fi
-if [ -f "libBACKEND.dylib" ]; then
-    cp libBACKEND.dylib src/
+# Determine OpenCL linker flags (local fallback if built, otherwise system -lOpenCL)
+if [ -f "src/backend/build/local_install/lib/libOpenCL.so" ] || [ -f "src/backend/build/local_install/lib/libOpenCL.dylib" ]; then
+    LOCAL_OCL_LIBS="-Lbackend/build/local_install/lib -lOpenCL"
+    HAS_LOCAL_OCL=1
+else
+    LOCAL_OCL_LIBS="-lOpenCL"
+    HAS_LOCAL_OCL=0
 fi
 
 # =========================================================================
-#  Generate platform-specific src/Makevars 
+#  Generate platform-specific src/Makevars (static linking of libBACKEND.a)
 # =========================================================================
 UNAME=$(uname)
 
 if [ "${UNAME}" = "Darwin" ]; then
-    #  macOS version: Search path expanded to ../lib/ relative to libs/OpenCLeaR.so
-    cat << 'EOF' > src/Makevars
-PKG_CPPFLAGS = -I./backend/include -I./backend/build/local_install/include -DOPENCLEAR_NO_OUTPUT -DOPENCLEAR_R_BUILD
-PKG_LIBS = -Wl,-rpath,@loader_path/../lib/ -Wl,-rpath,@loader_path/ -Wl,-rpath,$(CURDIR)/backend/build/ -L. -lBACKEND
+    cat << EOF > src/Makevars
+PKG_CPPFLAGS = -I./backend/include -I./backend/build/local_install/include -DBUILDING_STATIC_R_PACKAGE -DOPENCLEAR_NO_OUTPUT -DOPENCLEAR_R_BUILD
+PKG_LIBS = backend/build/libBACKEND.a ${LOCAL_OCL_LIBS} -Wl,-rpath,@loader_path/../lib/
 
 .PHONY: all prebuild
 
-all: $(SHLIB)
-	@echo " [OpenCLeaR] Copy binaries to the CRAN-compliant inst/lib directory (macOS)..."
-	@mkdir -p $(R_PACKAGE_DIR)/lib/
-	@if [ -f libBACKEND.dylib ]; then cp libBACKEND.dylib $(R_PACKAGE_DIR)/lib/; fi
-	@if [ -f backend/build/local_install/lib/libOpenCL.dylib ]; then cp backend/build/local_install/lib/libOpenCL.dylib $(R_PACKAGE_DIR)/lib/; fi
-	@echo " [OpenCLeaR] Remove libBACKEND.dylib from src/ to prevent duplicates in libs/..."
-	@rm -f libBACKEND.so libBACKEND.dylib
+all: \$(SHLIB)
+	mkdir -p \$(R_PACKAGE_DIR)/lib/
+	cp backend/build/libBACKEND.a \$(R_PACKAGE_DIR)/lib/
+	@if [ "${HAS_LOCAL_OCL}" = "1" ] && [ -f backend/build/local_install/lib/libOpenCL.dylib ]; then \
+		cp backend/build/local_install/lib/libOpenCL.dylib \$(R_PACKAGE_DIR)/lib/; \
+	fi
 EOF
 
 else
-    #  Linux version: Search path expanded to $ORIGIN/../lib
-cat << 'EOF' > src/Makevars
-PKG_CPPFLAGS = -I./backend/include -I./backend/build/local_install/include -DOPENCLEAR_NO_OUTPUT -DOPENCLEAR_R_BUILD 
-PKG_LIBS = -Wl,-rpath,'$$ORIGIN/../lib:$$ORIGIN' -Wl,--enable-new-dtags -L. -lBACKEND
+    cat << EOF > src/Makevars
+PKG_CPPFLAGS = -I./backend/include -I./backend/build/local_install/include -DBUILDING_STATIC_R_PACKAGE -DOPENCLEAR_NO_OUTPUT -DOPENCLEAR_R_BUILD
+PKG_LIBS = backend/build/libBACKEND.a -Wl,--no-as-needed ${LOCAL_OCL_LIBS} -Wl,--as-needed -Wl,-rpath,'\$\$ORIGIN/../lib' -Wl,--enable-new-dtags
 
 .PHONY: all prebuild
 
-all: $(SHLIB)
-	@echo " [OpenCLeaR] Copy binaries to the CRAN-compliant inst/lib directory..."
-	@mkdir -p $(R_PACKAGE_DIR)/lib/
-	@if [ -f libBACKEND.so ]; then cp libBACKEND.so $(R_PACKAGE_DIR)/lib/; fi
-	@if [ -f backend/build/local_install/lib/libOpenCL.so ]; then cp backend/build/local_install/lib/libOpenCL.so $(R_PACKAGE_DIR)/lib/; fi
-	@echo " [OpenCLeaR] Remove libBACKEND.so from src/ to prevent duplicates in libs/..."
-	@rm -f libBACKEND.so libBACKEND.dylib
+all: \$(SHLIB)
+	mkdir -p \$(R_PACKAGE_DIR)/lib/
+	cp backend/build/libBACKEND.a \$(R_PACKAGE_DIR)/lib/
+	@if [ "${HAS_LOCAL_OCL}" = "1" ] && [ -f backend/build/local_install/lib/libOpenCL.so ]; then \
+		cp backend/build/local_install/lib/libOpenCL.so \$(R_PACKAGE_DIR)/lib/; \
+	fi
 EOF
 fi
-
-# Since we are guaranteed to be in the active build directory of R CMD build,
-# we delete the Git leftovers and Makefiles using the shell, regardless of the platform:
 
 echo " [configure] Clean Git residue and CMake artifacts..."
 rm -rf src/backend/lib/CLErrorLookup/.git
@@ -120,24 +94,20 @@ rm -rf src/backend/lib/OpenCL-CLHPP/.git
 rm -rf src/backend/lib/OpenCL-Headers/.git
 rm -rf src/backend/lib/OpenCL-Wrapper/.git
 
-# Delete the temporary GNU Makefiles that the check system complains about
-#rm -rf src/backend/build/ << that's too much!
-rm -f  src/backend/build/Makefile
-rm -f  src/backend/lib/OpenCL-CLHPP/external/CMock/vendor/unity/extras/fixture/test/Makefile
-rm -f  src/backend/lib/OpenCL-CLHPP/external/CMock/vendor/unity/extras/memory/test/Makefile
-rm -f  src/backend/lib/OpenCL-CLHPP/external/CMock/vendor/unity/test/Makefile
-
+rm -f src/backend/build/Makefile
+rm -f src/backend/lib/OpenCL-CLHPP/external/CMock/vendor/unity/extras/fixture/test/Makefile
+rm -f src/backend/lib/OpenCL-CLHPP/external/CMock/vendor/unity/extras/memory/test/Makefile
+rm -f src/backend/lib/OpenCL-CLHPP/external/CMock/vendor/unity/test/Makefile
 
 echo " [configure] Fix missing newlines in headers and C files..."
-
 for FILE in \
     "src/backend/lib/CLErrorLookup/CLErrorLookup/include/cl_error_lookup.hpp" \
     "src/backend/lib/OpenCL-CLHPP/external/CMock/vendor/unity/examples/example_2/test/test_runners/TestProductionCode2_Runner.c" \
     "src/backend/lib/OpenCL-CLHPP/external/CMock/vendor/unity/examples/example_2/test/test_runners/TestProductionCode_Runner.c" \
     "src/backend/lib/OpenCL-CLHPP/tests/test_versions.cpp" \
-    "inst/include/cl_error_lookup.hpp"    ; do
+    "src/backend/build/local_install/include/cl_error_lookup.hpp" \
+    "inst/include/cl_error_lookup.hpp"; do
     if [ -f "$FILE" ]; then
-        # Check if the last character is a newline
         if [ "$(tail -c1 "$FILE" | wc -l)" -eq 0 ]; then
             echo "   -> append newline: $FILE"
             echo "" >> "$FILE"
@@ -145,7 +115,5 @@ for FILE in \
     fi
 done
 
-
-echo " [OpenCLeaR Linux/macOS build] Fixed all third-party files treewide for R CMD check"
-
+echo " [OpenCLeaR Linux/macOS build] Static libBACKEND.a configured for R CMD check"
 exit 0

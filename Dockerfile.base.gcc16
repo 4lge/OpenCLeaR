@@ -1,0 +1,15 @@
+FROM ghcr.io/r-hub/containers/gcc16:latest
+
+RUN dnf install -y \
+    texlive-scheme-medium \
+    texlive-inconsolata \
+    texlive-tikzfill \
+    texinfo \
+    texinfo-tex \
+    ghostscript \
+    qpdf \
+    v8-devel \
+    && dnf clean all
+
+RUN R -e 'install.packages(c("Rcpp", "RcppEigen", "ggplot2", "gridExtra", "lattice", "stringi", "stringr", "V8"), repos="https://cloud.r-project.org")'
+

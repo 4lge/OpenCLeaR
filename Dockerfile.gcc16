@@ -1,0 +1,20 @@
+FROM r-cran-base-gcc16  
+
+RUN dnf install -y \
+    pandoc \
+    ocl-icd-devel \
+    pocl \
+    cmake \
+    mesa-libGL-devel \
+    mesa-libGLU-devel \
+    libX11-devel \
+    freetype-devel \
+    gdal-devel \
+    proj-devel \
+    geos-devel \
+    udunits2-devel \
+    sqlite-devel \
+    && dnf clean all
+
+RUN R -e "install.packages(c('opencltools', 'nmathopencl', 'RcppParallel', 'rgl', 'gstat', 'rmarkdown', 'knitr', 'R.rsp', 'tinytest', 'pkgload', 'roxygen2',  'inline', 'opencltools', 'nmathopencl', 'RcppParallel', 'mvtnorm', 'rgl', 'gstat', 'sp'), repos='https://cloud.r-project.org')"
+

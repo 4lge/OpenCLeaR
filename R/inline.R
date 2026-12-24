@@ -32,10 +32,10 @@ inlineCxxPlugin <- function(...) {
         linker_flags <- paste(" -L", system.file("libs", package = "OpenCLeaR"), " -l:BACKEND.a ", " -L", system.file("libs/x64", package = "OpenCLeaR")," -lOpenCL", sep="")
     } else if (sys_name == "Darwin") {
         ## macOS: Link against the 'lib' path and use macOS rpath
-        linker_flags <- paste(" -Wl,-rpath,", pkg_lib_dir, " -L", pkg_lib_dir, " -lBACKEND -framework OpenCL", sep="")
+        linker_flags <- paste(" ", shQuote(file.path(pkg_lib_dir, "libBACKEND.a")), " -Wl,-rpath,", pkg_lib_dir, " -L", pkg_lib_dir, " -framework OpenCL", sep="")
     } else {
         ## Linux: Link against the 'lib' path and use Linux rpath
-        linker_flags <- paste(" -Wl,-rpath,", pkg_lib_dir, " -L", pkg_lib_dir, " -lBACKEND -lOpenCL", sep="")
+        linker_flags <- paste(" ", shQuote(file.path(pkg_lib_dir, "libBACKEND.a")), " -Wl,-rpath,", pkg_lib_dir, " -L", pkg_lib_dir, " -Wl,--no-as-needed -lOpenCL -Wl,--as-needed", sep="")
     }
 
     plugin <- Rcpp::Rcpp.plugin.maker(
@@ -53,7 +53,7 @@ inlineCxxPlugin <- function(...) {
     wd_inc <- normalizePath(getwd(), winslash = "/", mustWork = FALSE)
     settings$env$PKG_CPPFLAGS <- paste(
         settings$env$PKG_CPPFLAGS,
-        " -DPLUGIN=1 -DOPENCLEAR_NO_OUTPUT -DOPENCLEAR_R_BUILD -I\"",
+        " -DBUILDING_STATIC_R_PACKAGE -DPLUGIN=1 -DOPENCLEAR_NO_OUTPUT -DOPENCLEAR_R_BUILD -I\"",
         system.file("include", package = "OpenCLeaR"),
         "\" -I\"", wd_inc, "\"",
         sep = ""
@@ -77,10 +77,10 @@ inlineCxxPluginFloat <- function(...) {
         linker_flags <- paste(" -L", system.file("libs", package = "OpenCLeaR"), " -l:BACKEND.a ", " -L", system.file("libs/x64", package = "OpenCLeaR")," -lOpenCL", sep="")
     } else if (sys_name == "Darwin") {
         ## macOS: Link against the 'lib' path and use macOS rpath
-        linker_flags <- paste(" -Wl,-rpath,", pkg_lib_dir, " -L", pkg_lib_dir, " -lBACKEND -framework OpenCL", sep="")
+        linker_flags <- paste(" ", shQuote(file.path(pkg_lib_dir, "libBACKEND.a")), " -Wl,-rpath,", pkg_lib_dir, " -L", pkg_lib_dir, " -framework OpenCL", sep="")
     } else {
         ## Linux: Link against the 'lib' path and use Linux rpath
-        linker_flags <- paste(" -Wl,-rpath,", pkg_lib_dir, " -L", pkg_lib_dir, " -lBACKEND -lOpenCL", sep="")
+        linker_flags <- paste(" ", shQuote(file.path(pkg_lib_dir, "libBACKEND.a")), " -Wl,-rpath,", pkg_lib_dir, " -L", pkg_lib_dir, " -Wl,--no-as-needed -lOpenCL -Wl,--as-needed", sep="")
     }
 
     plugin <- Rcpp::Rcpp.plugin.maker(
@@ -99,7 +99,7 @@ inlineCxxPluginFloat <- function(...) {
     wd_inc <- normalizePath(getwd(), winslash = "/", mustWork = FALSE)
     settings$env$PKG_CPPFLAGS <- paste(
         settings$env$PKG_CPPFLAGS,
-        " -DFP64_MODE=0 -DPLUGIN=1 -DOPENCLEAR_NO_OUTPUT -DOPENCLEAR_R_BUILD -I\"",
+        " -DBUILDING_STATIC_R_PACKAGE -DFP64_MODE=0 -DPLUGIN=1 -DOPENCLEAR_NO_OUTPUT -DOPENCLEAR_R_BUILD -I\"",
         system.file("include", package = "OpenCLeaR"),
         "\" -I\"", wd_inc, "\"",
         sep=""
@@ -123,10 +123,10 @@ inlineCxxPluginDouble <- function(...) {
         linker_flags <- paste(" -L", system.file("libs", package = "OpenCLeaR"), " -l:BACKEND.a ", " -L", system.file("libs/x64", package = "OpenCLeaR")," -lOpenCL", sep="")
     } else if (sys_name == "Darwin") {
         ## macOS: Link against the 'lib' path and use macOS rpath
-        linker_flags <- paste(" -Wl,-rpath,", pkg_lib_dir, " -L", pkg_lib_dir, " -lBACKEND -framework OpenCL", sep="")
+        linker_flags <- paste(" ", shQuote(file.path(pkg_lib_dir, "libBACKEND.a")), " -Wl,-rpath,", pkg_lib_dir, " -L", pkg_lib_dir, " -framework OpenCL", sep="")
     } else {
         ## Linux: Link against the 'lib' path and use Linux rpath
-        linker_flags <- paste(" -Wl,-rpath,", pkg_lib_dir, " -L", pkg_lib_dir, " -lBACKEND -lOpenCL", sep="")
+        linker_flags <- paste(" ", shQuote(file.path(pkg_lib_dir, "libBACKEND.a")), " -Wl,-rpath,", pkg_lib_dir, " -L", pkg_lib_dir, " -Wl,--no-as-needed -lOpenCL -Wl,--as-needed", sep="")
     }
 
     plugin <- Rcpp::Rcpp.plugin.maker(
@@ -144,7 +144,7 @@ inlineCxxPluginDouble <- function(...) {
     wd_inc <- normalizePath(getwd(), winslash = "/", mustWork = FALSE)
     settings$env$PKG_CPPFLAGS <- paste(
         settings$env$PKG_CPPFLAGS,
-        " -DFP64_MODE=1 -DPLUGIN=1 -DOPENCLEAR_NO_OUTPUT -DOPENCLEAR_R_BUILD -I\"",
+        " -DBUILDING_STATIC_R_PACKAGE -DFP64_MODE=1 -DPLUGIN=1 -DOPENCLEAR_NO_OUTPUT -DOPENCLEAR_R_BUILD -I\"",
         system.file("include", package = "OpenCLeaR"),
         "\" -I\"", wd_inc, "\"",
         sep=""

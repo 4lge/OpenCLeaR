@@ -1,8 +1,11 @@
-.PHONY: RdFiles source vignettes vignette-intro vignette-mcmc doxygen site reference site-clean vignettes-pdf test deploy check-cran
+.PHONY: RdFiles source vignettes vignette-intro vignette-mcmc doxygen site reference site-clean vignettes-pdf test deploy check-cran base-images docker-images docker-check-gcc16 docker-check-asan
 
 PKG_NAME := $(shell grep -m 1 "^Package:" DESCRIPTION | awk '{print $$2}')
 PKG_VER  := $(shell grep -m 1 "^Version:" DESCRIPTION | awk '{print $$2}')
 PKG_TAR  := ../$(PKG_NAME)_$(PKG_VER).tar.gz
+
+BASE_GCC16 := r-cran-base-gcc16
+BASE_ASAN  := r-cran-base-asan
 
 VIGNETTE_RMDS  := $(wildcard vignettes/*.Rmd)
 VIGNETTE_HTMLS := $(patsubst vignettes/%.Rmd,vignettes/%.html,$(VIGNETTE_RMDS))
@@ -12,7 +15,34 @@ ARCH_TAG  := $(shell Rscript -e 'cat(paste0(R.version$$platform, "-", R.version$
 LOCAL_LIB := $(CURDIR)/.local_lib/$(ARCH_TAG)
 
 CPP_SRCS := $(filter-out src/RcppExports.cpp, $(wildcard src/*.cpp))
-PKG_SRCS := DESCRIPTION NAMESPACE.in $(wildcard R/*.R) $(CPP_SRCS) src/RcppExports.cpp $(wildcard src/*.hpp) $(wildcard inst/kernel/* inst/interface/* inst/include/*)
+
+LOCAL_SRCS := DESCRIPTION NAMESPACE.in configure configure.win \
+              $(wildcard R/*.R) \
+              $(CPP_SRCS) src/RcppExports.cpp $(wildcard src/*.hpp) \
+              src/Makevars.win src/cleanup \
+              src/backend/CMakeLists.txt \
+              $(wildcard src/backend/cmake/*.cmake) \
+              $(wildcard src/backend/include/backend/*.hpp) \
+              $(wildcard src/backend/src/*.cpp src/backend/src/internal/*.hpp) \
+              $(wildcard inst/kernel/*.cl inst/interface/*.cpp)
+
+PKG_SRCS := $(LOCAL_SRCS:NAMESPACE.in=NAMESPACE) \
+            LICENSE LICENSE.note NEWS.md README.md \
+            configure configure.win \
+            $(wildcard R/*.R) \
+            $(wildcard man/*.Rd) $(wildcard man/figures/*) \
+            $(CPP_SRCS) src/RcppExports.cpp $(wildcard src/*.hpp) \
+            src/Makevars.win src/cleanup \
+            src/backend/CMakeLists.txt \
+            $(wildcard src/backend/cmake/*.cmake) \
+            $(wildcard src/backend/include/backend/*.hpp) \
+            $(wildcard src/backend/src/*.cpp src/backend/src/internal/*.hpp) \
+            $(wildcard inst/kernel/*.cl inst/interface/*.cpp) \
+            $(wildcard inst/examples/*.R) \
+            $(wildcard tests/*.R inst/tinytest/*.R) \
+            $(wildcard tools/*.R) \
+            $(wildcard inst/doxygen/html/* inst/doxygen/html/search/*) \
+            $(VIGNETTE_HTMLS) $(patsubst %.html,%.html.asis,$(VIGNETTE_HTMLS))
 
 
 all:
@@ -68,15 +98,17 @@ dist-clean: clean
 	rm -rf $(CURDIR)/.local_lib
 
 
-NAMESPACE: NAMESPACE.in src/RcppExports.cpp $(LOCAL_LIB)/.installed
+NAMESPACE: NAMESPACE.in $(wildcard R/*.R) src/RcppExports.cpp
 	cp NAMESPACE.in NAMESPACE
 	@echo "Starting Roxygen namespace generation..."
-	LD_LIBRARY_PATH="$(PWD)/src:$(PWD)/inst/lib:$(PWD)/src/backend/build:$(LD_LIBRARY_PATH)" R_LIBS=$(LOCAL_LIB) Rscript -e "pkgload::load_all('.'); if (file.exists('NAMESPACE')) file.remove('NAMESPACE'); roxygen2::roxygenise(package.dir = '.', roclets='namespace')"
+	R_LIBS=$(LOCAL_LIB) Rscript -e "if (file.exists('NAMESPACE')) file.remove('NAMESPACE'); roxygen2::roxygenise(package.dir = '.', roclets = 'namespace', load_code = 'source')"
 
 src/RcppExports.cpp: $(CPP_SRCS)
 	@echo " Starting Rcpp::compileAttributes()..."
 	@[ -f NAMESPACE ] || cp NAMESPACE.in NAMESPACE
 	Rscript -e "Rcpp::compileAttributes()"
+	@grep -q "R_forceSymbols" src/RcppExports.cpp || \
+		perl -i -pe 's/R_useDynamicSymbols\(dll, FALSE\);/R_useDynamicSymbols(dll, FALSE);\n    R_forceSymbols(dll, TRUE);/' src/RcppExports.cpp
 
 RdFiles: src/RcppExports.cpp $(LOCAL_LIB)/.installed
 	@echo "Generate Rd documentation via Roxygen2..."
@@ -149,19 +181,22 @@ reference:
 
 # Builds the source package (.tar.gz) directly via devtools in the parent directory (..)
 # vignettes=TRUE ensures that devtools builds the vignettes cleanly and generates the index.
-source: build-clean
-	# to fix "Files in the 'vignettes' directory newer than all files in 'inst/doc':" error:
+
+$(PKG_TAR): $(PKG_SRCS)
+	$(MAKE) build-clean
 	@touch vignettes/*.html
 	if [ -f /opt/intel/oneapi/setvars.sh ]; then \
 		. /opt/intel/oneapi/setvars.sh; \
 	fi; \
 	R CMD build --no-manual . && mv $(PKG_NAME)_$(PKG_VER).tar.gz ..
 
+source: $(PKG_TAR)
+
 cleanchars:
 	perl -i -pe 's/[^\x00-\x7F]//g' R/OpenCLeaR-package.R R/debug.R R/nmath.R
 
 
-$(LOCAL_LIB)/.installed: $(PKG_SRCS) 
+$(LOCAL_LIB)/.installed: $(LOCAL_SRCS)
 	@if [ ! -d src/backend/lib/OpenCL-Headers/.git ]; then \
 		rm -rf src/backend/build; \
 	fi
@@ -175,6 +210,8 @@ test: install-local
 	@echo "Running tinytest suite against local build..."
 	R_LIBS=$(LOCAL_LIB) Rscript -e "tinytest::test_package('OpenCLeaR', lib.loc = '$(LOCAL_LIB)')"
 
+inst/tinytest/%: ;
+
 test-%: install-local
 	@echo "Running tinytest matching '$*' against local build..."
 	R_LIBS=$(LOCAL_LIB) Rscript -e 'files <- Sys.glob("inst/tinytest/test-*$**.R"); if (length(files) == 0L) stop("No test files matching: $*"); res <- lapply(files, tinytest::run_test_file); if (any(vapply(res, function(x) any(!as.logical(x)), logical(1L)))) quit(status = 1L)'
@@ -185,6 +222,34 @@ check-cran: source
 	@echo "Running R CMD check --as-cran on $(PKG_TAR)..."
 	@echo "=================================================================="
 	_R_CHECK_FORCE_SUGGESTS_=false R CMD check --as-cran --no-manual $(PKG_TAR)
+
+# Builds the common base images (reusable in other packages)
+base-images:
+	docker build -t $(BASE_GCC16) -f Dockerfile.base.gcc16 .
+	docker build -t $(BASE_ASAN)  -f Dockerfile.base.asan .
+
+# Builds the package-specific attachments (only builds base images if they don't already exist)
+docker-images:
+	@docker image inspect $(BASE_GCC16) >/dev/null 2>&1 || $(MAKE) base-images
+	@docker image inspect $(BASE_ASAN)  >/dev/null 2>&1 || $(MAKE) base-images
+	docker build -t openclear-check-gcc16 -f Dockerfile.gcc16 .
+	docker build -t openclear-check-asan  -f Dockerfile.asan .
+
+docker-check-gcc16: source
+	@echo "=================================================================="
+	@echo "Running R CMD check --as-cran (GCC 16) on $(PKG_TAR)..."
+	@echo "=================================================================="
+	docker run --rm -e _R_CHECK_FORCE_SUGGESTS_=false -v "$(CURDIR)/..":/pkg -w /pkg openclear-check-gcc16 \
+		R CMD check --as-cran --no-manual $(notdir $(PKG_TAR))
+
+# ASAN/UBSAN-Check in GCC-ASAN container without pdftex vignette rebuild, (Fedoras pdftex crashes with LD_PRELOAD)
+docker-check-asan: source
+	@echo "=================================================================="
+	@echo "Running R CMD check --as-cran (ASAN) on $(PKG_TAR)..."
+	@echo "=================================================================="
+	docker run --rm --cap-add SYS_PTRACE -e _R_CHECK_FORCE_SUGGESTS_=false -v "$(CURDIR)/..":/pkg -w /pkg openclear-check-asan \
+		R CMD check --as-cran --no-manual --no-build-vignettes $(notdir $(PKG_TAR))
+
 
 clean-conflicts:
 	find . -name '*SFConflict*' -delete

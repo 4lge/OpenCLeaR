@@ -1,0 +1,7 @@
+set(TARGET_FILE "${CMAKE_CURRENT_LIST_DIR}/../../../inst/include/cl_error_lookup.hpp")
+if(EXISTS "${TARGET_FILE}")
+  file(READ "${TARGET_FILE}" CONTENT)
+  if(NOT "${CONTENT}" MATCHES "\n$")
+    file(APPEND "${TARGET_FILE}" "\n")
+  endif()
+endif()

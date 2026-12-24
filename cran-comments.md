@@ -18,11 +18,11 @@
 * GitHub Actions CI across three platforms (`ubuntu-latest`, `macos-latest`,
   and `windows-latest`):
   - Linux (Ubuntu 24.04, Intel CPU with PoCL driver) and macOS (Apple Silicon
-    M-series GPU via Apple OpenCL Framework): full `R CMD check --as-cran`
-    including examples, vignettes, and the complete `tinytest` suite.
+    M-series GPU via Apple OpenCL Framework): `R CMD check --as-cran`
+    including examples, pre-built vignettes, and the `tinytest` suite.
   - Windows (`windows-latest`, headless runner without OpenCL ICD): clean
     CMake/Rcpp compilation via the bundled Khronos OpenCL ICD Loader;
-    hardware-dependent tests and vignettes are skipped.
+    hardware-dependent tests are skipped.
 
 ## Known unsupported platforms
 
@@ -60,9 +60,13 @@ R-release, or R-devel):
   technical terms such as `OpenCL`.
 * `checking installed package size ... INFO`: The package includes
   compiled static/shared backend libraries, the standalone JIT compiler
-  (`ocl_compiler`), pre-built HTML/PDF vignettes (including interactive 3D
-  WebGL visualizations), and offline HTML reference documentation (`inst/doc/doxygen`)
-  for the bundled OpenCL C kernel library (`libkernel.cl`).
+  (`ocl_compiler`), pre-built HTML vignettes (including interactive 3D
+  WebGL visualizations), and offline HTML reference documentation (`inst/doxygen`)
+  for the bundled OpenCL C kernel library (`libkernel.cl`) as well as 
+  the OpenCL-Wrapper Objects (`opencl.hpp`).
+* `checking examples ... NOTE` (`oclFunction` > 5s): Initial invocation
+  compiles and links the generated C++/Rcpp wrapper and OpenCL kernel
+  on the fly; subsequent invocations reuse the cached binary.
 * `checking pragmas in C/C++ headers`: Pragmas are inherited from
   upstream Khronos OpenCL/HPP headers to suppress cross-platform
   compiler diagnostics.
@@ -88,9 +92,9 @@ and documented in the bundled OpenCL C API reference (`open_cl_docs()` /
 https://4lge.github.io/OpenCLeaR/).
 
 To comply with CRAN policies for headless build servers, active hardware
-tests and vignette re-generation are gracefully skipped during
-`R CMD check` when no physical GPU or functional OpenCL ICD runtime is
-available, falling back to pre-rendered artifacts.
+tests are gracefully skipped during `R CMD check` when no physical GPU or
+functional OpenCL ICD runtime is available, and all vignettes are shipped
+as pre-rendered HTML documents via `R.rsp::asis`.
 
 While CRAN's macOS check servers may provide an OpenCL-capable GPU,
 running the full `tinytest` suite triggers numerous inline C++ and OpenCL

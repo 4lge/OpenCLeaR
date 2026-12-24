@@ -106,8 +106,8 @@ allowing clean abstraction.
 ## ⚙️ Backend with CMake
 
 The `src/backend` directory is a standalone **CMake** project. It
-builds a shared library (a static library under Windows) that is
-automatically linked to the R package.
+builds a static library (`libBACKEND.a` / `BACKEND.a`) that is
+automatically linked into the R package shared object (`OpenCLeaR.so` / `.dll`).
 
 - CMake handles all platform-dependent paths and setup.
 
@@ -156,13 +156,14 @@ provided a functional OpenCL ICD runtime is installed.
   ROCm OpenCL, and PoCL (CPU).
 - **macOS / Legacy OS X:** Apple OpenCL Framework (CL 1.2) on Intel
   Macs (AMD Radeon / Intel UHD GPUs / Nvidia GPUs) and Apple Silicon
-  M-series. *(Note 1: Intel CPUs on macOS \>= 11 are intentionally
-  filtered out because Apple's OpenCL CPU runtime returns non-portable
-  CVMS references instead of standalone binaries).* *(Note 2: When
-  running on legacy systems with Nvidia hardware and OSX \<=10.13 you
-  need rather modern compilers setup via homebrew or macports in
-  /usr/local or /opt/local , try to get the latest possible version
-  there.)*
+  M-series. 
+  - *Note 1: Intel CPUs on macOS \>= 11 are intentionally
+    filtered out because Apple's OpenCL CPU runtime returns non-portable
+    CVMS references instead of standalone binaries.* 
+  - *Note 2: When running on legacy systems with Nvidia hardware and OSX 
+    \<=10.13 you need rather modern compilers setup via homebrew or 
+    macports in /usr/local or /opt/local , try to get the latest possible 
+    version there.*
 - **Windows:** Nvidia CUDA OpenCL and Intel oneAPI OpenCL. *(If no
   OpenCL runtime is present at build time, compilation still succeeds
   via the bundled Khronos OpenCL ICD Loader).*

@@ -1,12 +1,9 @@
-PKG_CPPFLAGS = -I./backend/include -I./backend/build/local_install/include -DOPENCLEAR_NO_OUTPUT -DOPENCLEAR_R_BUILD 
-PKG_LIBS = -Wl,-rpath,'$$ORIGIN/../lib:$$ORIGIN' -Wl,--enable-new-dtags -L. -lBACKEND
+PKG_CPPFLAGS = -I./backend/include -I./backend/build/local_install/include -DBUILDING_STATIC_R_PACKAGE -DOPENCLEAR_NO_OUTPUT -DOPENCLEAR_R_BUILD
+PKG_LIBS = backend/build/libBACKEND.a -Wl,--no-as-needed -lOpenCL -Wl,--as-needed -Wl,-rpath,'$$ORIGIN/../lib' -Wl,--enable-new-dtags
 
 .PHONY: all prebuild
 
 all: $(SHLIB)
-	@echo " [OpenCLeaR] Copy binaries to the CRAN-compliant inst/lib directory..."
-	@mkdir -p $(R_PACKAGE_DIR)/lib/
-	@if [ -f libBACKEND.so ]; then cp libBACKEND.so $(R_PACKAGE_DIR)/lib/; fi
-	@if [ -f backend/build/local_install/lib/libOpenCL.so ]; then cp backend/build/local_install/lib/libOpenCL.so $(R_PACKAGE_DIR)/lib/; fi
-	@echo " [OpenCLeaR] Remove libBACKEND.so from src/ to prevent duplicates in libs/..."
-	@rm -f libBACKEND.so libBACKEND.dylib
+	mkdir -p $(R_PACKAGE_DIR)/lib/
+	cp backend/build/libBACKEND.a $(R_PACKAGE_DIR)/lib/
+	@if [ "0" = "1" ] && [ -f backend/build/local_install/lib/libOpenCL.so ]; then 		cp backend/build/local_install/lib/libOpenCL.so $(R_PACKAGE_DIR)/lib/; 	fi
