@@ -112,7 +112,7 @@
 <div class="section level2">
 <h2 id="gear-backend-with-cmake">⚙️ Backend with CMake<a class="anchor" aria-label="anchor" href="#gear-backend-with-cmake"></a>
 </h2>
-<p>The <code>src/backend</code> directory is a standalone <strong>CMake</strong> project. It builds a shared library (a static library under Windows) that is automatically linked to the R package.</p>
+<p>The <code>src/backend</code> directory is a standalone <strong>CMake</strong> project. It builds a static library (<code>libBACKEND.a</code> / <code>BACKEND.a</code>) that is automatically linked into the R package shared object (<code>OpenCLeaR.so</code> / <code>.dll</code>).</p>
 <ul>
 <li>CMake handles all platform-dependent paths and setup.</li>
 </ul>
@@ -152,7 +152,11 @@
 <li>
 <strong>Linux:</strong> Nvidia CUDA OpenCL, Intel oneAPI OpenCL (CPU &amp; GPU), AMD ROCm OpenCL, and PoCL (CPU).</li>
 <li>
-<strong>macOS / Legacy OS X:</strong> Apple OpenCL Framework (CL 1.2) on Intel Macs (AMD Radeon / Intel UHD GPUs / Nvidia GPUs) and Apple Silicon M-series. <em>(Note 1: Intel CPUs on macOS &gt;= 11 are intentionally filtered out because Apple’s OpenCL CPU runtime returns non-portable CVMS references instead of standalone binaries).</em> <em>(Note 2: When running on legacy systems with Nvidia hardware and OSX &lt;=10.13 you need rather modern compilers setup via homebrew or macports in /usr/local or /opt/local , try to get the latest possible version there.)</em>
+<strong>macOS / Legacy OS X:</strong> Apple OpenCL Framework (CL 1.2) on Intel Macs (AMD Radeon / Intel UHD GPUs / Nvidia GPUs) and Apple Silicon M-series.
+<ul>
+<li><em>Note 1: Intel CPUs on macOS &gt;= 11 are intentionally filtered out because Apple’s OpenCL CPU runtime returns non-portable CVMS references instead of standalone binaries.</em></li>
+<li><em>Note 2: When running on legacy systems with Nvidia hardware and OSX &lt;=10.13 you need rather modern compilers setup via homebrew or macports in /usr/local or /opt/local , try to get the latest possible version there.</em></li>
+</ul>
 </li>
 <li>
 <strong>Windows:</strong> Nvidia CUDA OpenCL and Intel oneAPI OpenCL. <em>(If no OpenCL runtime is present at build time, compilation still succeeds via the bundled Khronos OpenCL ICD Loader).</em>
