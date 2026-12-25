@@ -5,7 +5,7 @@ var indexSectionsWithContent =
   2: "lo",
   3: "abcdefgiklmopqrsw",
   4: "cdgilmnoptuv",
-  5: "r",
+  5: "dr",
   6: "acdhir",
   7: "cklo"
 };
