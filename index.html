@@ -68,13 +68,14 @@
 </h2>
 <ul>
 <li>✅ <strong>Dynamic JIT Compilation Pipeline:</strong> Compile arbitrary OpenCL C kernel strings at runtime using an automated host-interface gateway powered by <code><a href="reference/oclFunction.html">oclFunction()</a></code>. This functionality is made accessible via the <strong>inline</strong> package using the provided plugin and provides simple Rcpp integration to access the OpenCL backend.</li>
-<li>✅ <strong>Platform-Independent Topologies:</strong> Platform-independent configuration and linkage is achieved using <strong>CMake</strong>, this is inherited from <strong>rcpp-cmake-template</strong> package as upstream dependency. It is tested across Linux, macOS and Windows platforms and makes OpenCL platforms based on NVIDIA CUDA, AMD ROCm, Intel oneAPI (CPU &amp; GPU), Apple OpenCL Framework (macOS Apple Silicon/Intel), and vendor agnostic Portable Computing Language (PoCL) useable.</li>
-<li>✅ <strong>C++ Abstraction of low level OpenCL work:</strong> Easy access to lowlevel OpenCL interface is available via a C++ interface taken from (a fork of) ** ProjectPhysX/OpenCL-Wrapper** featuring <code>Device</code>, <code>Memory</code> and <code>Kernel</code> classes, originating from <code>https://github.com/ProjectPhysX/OpenCL-Wrapper</code>
+<li>✅ <strong>Platform-Independent Topologies:</strong> Platform-independent configuration and linkage is achieved using <strong>CMake</strong>, this is inherited from <strong>rcpp-cmake-template</strong> package as upstream dependency. It is tested across Linux, macOS and Windows platforms and makes OpenCL platforms based on NVIDIA CUDA, AMD ROCm, Intel oneAPI (CPU &amp; GPU), Apple OpenCL Framework (macOS Apple Silicon/Intel), and vendor agnostic Portable Computing Language (PoCL) usable.</li>
+<li>✅ <strong>C++ Abstraction of low level OpenCL work:</strong> Easy access to low-level OpenCL interfaces is available via a C++ wrapper adapted from a fork of <strong>ProjectPhysX/OpenCL-Wrapper</strong> featuring <code>Device</code>, <code>Memory</code> and <code>Kernel</code> classes, originating from <code>https://github.com/ProjectPhysX/OpenCL-Wrapper</code>
 </li>
 <li>✅ <strong>Built-in OpenCL C Library:</strong> OpenCL kernels have optional access to a kernel library providing some alternatives to R/Rcpp functions. This currently covers a collection of <code>r|d|p|q&lt;distribution&gt;</code> functions like <code>rnorm</code>, <code>dnorm</code>, <code>pnorm</code>, <code>qmvnorm</code> and so on. Some linear algebra functions are also available currently enabling full Generalized Least Squares (<code>wls_gls_fit</code>) and Cholesky decomposition workflows. Via the <code>math_lib</code> argument, you can also extend and chain multiple helper libraries in order across packages and local files, e.g., <code>math_lib = c("libkernel.cl", "./mylib.cl", "otherpkg::extra.cl")</code>.</li>
 <li>✅ <strong>Persistent Binary Cache Management:</strong> Utilizes scoped Immediately Invoked Function Expression (IIFE) closure patterns to cache compiled device binaries within the active R session, eliminating compilation overhead across iterative operations. OpenCL binaries are also cached in a subdirectory structure located at <code>.cl_cache</code> in the working directory.</li>
-<li>✅<strong>Modern C++20 Compliance:</strong> Fully engineered for modern toolchains (GCC &gt;= 14, MSVC) guaranteeing clean, warning-free CRAN package checks. But it also detects and works on older setups like legacy OSX 10.11 to 10.13 using decade old NVidia hardware. ___</li>
+<li>✅ <strong>Modern C++20 Compliance:</strong> Fully engineered for modern toolchains (GCC &gt;= 14, MSVC) guaranteeing clean, warning-free CRAN package checks. But it also detects and works on older setups like legacy OS X 10.11 to 10.13 using decade-old NVIDIA hardware.</li>
 </ul>
+<hr>
 </div>
 <div class="section level2">
 <h2 id="file_folder-project-structure">📁 Project Structure<a class="anchor" aria-label="anchor" href="#file_folder-project-structure"></a>
@@ -131,7 +132,7 @@
 <div class="section level2">
 <h2 id="gear-package-administration">⚙️ Package administration<a class="anchor" aria-label="anchor" href="#gear-package-administration"></a>
 </h2>
-<p>Development task like NAMESPACE generation are automated via a Makefile:</p>
+<p>Development tasks like <code>NAMESPACE</code> generation are automated via a <code>Makefile</code>:</p>
 <div class="sourceCode" id="cb4"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="fu">touch</span> NAMESPACE.in</span>
 <span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a><span class="fu">make</span> NAMESPACE</span>
 <span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a></span>
@@ -259,16 +260,15 @@
 <h5 id="id_-intel-oneapi-corexeon-cpus--arciris-graphics">▪ Intel oneAPI (Core/Xeon CPUs &amp; Arc/Iris Graphics)<a class="anchor" aria-label="anchor" href="#id_-intel-oneapi-corexeon-cpus--arciris-graphics"></a>
 </h5>
 <p>To get the official Intel compute runtime libraries execute the following as root:</p>
-<div class="sourceCode" id="cb9"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a><span class="co"># 1. Download the Intel package signing credentials</span></span>
+<div class="sourceCode" id="cb9"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a><span class="co"># 1. Download and register the Intel package signing key</span></span>
 <span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a><span class="fu">rm</span> <span class="at">-f</span> /usr/share/keyrings/intel-oneapi.gpg</span>
-<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a><span class="ex">apt</span> update <span class="kw">&amp;&amp;</span> <span class="ex">apt</span> install <span class="at">-y</span> gnupg wget</span>
-<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a><span class="fu">wget</span> <span class="at">-qO-</span> https://apt.repos.intel.com/intel-gpg-keys/GPG-PUB-KEY-INTEL-SW-PRODUCTS.PUB <span class="kw">|</span> <span class="ex">gpg</span> <span class="at">--dearmor</span> <span class="kw">|</span> <span class="fu">tee</span> /usr/share/keyrings/intel-oneapi.gpg <span class="op">&gt;</span> /dev/null</span>
+<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a><span class="ex">apt</span> update <span class="kw">&amp;&amp;</span> <span class="ex">apt</span> install <span class="at">-y</span> gnupg curl</span>
+<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-fsSL</span> https://apt.repos.intel.com/intel-gpg-keys/GPG-PUB-KEY-INTEL-SW-PRODUCTS.PUB <span class="kw">|</span> <span class="ex">gpg</span> <span class="at">--dearmor</span> <span class="at">-o</span> /usr/share/keyrings/intel-oneapi.gpg</span>
 <span id="cb9-5"><a href="#cb9-5" tabindex="-1"></a><span class="fu">chmod</span> 644 /usr/share/keyrings/intel-oneapi.gpg</span>
 <span id="cb9-6"><a href="#cb9-6" tabindex="-1"></a><span class="co"># 2. Add the oneAPI repo:</span></span>
-<span id="cb9-7"><a href="#cb9-7" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-fsSL</span> https://apt.repos.intel.com/intel-gpg-keys/GPG-PUB-KEY-INTEL-SW-PRODUCTS.PUB <span class="kw">|</span> <span class="fu">sudo</span> gpg <span class="at">--dearmor</span> <span class="at">-o</span> /usr/share/keyrings/intel-oneapi.gpg</span>
-<span id="cb9-8"><a href="#cb9-8" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"deb [signed-by=/usr/share/keyrings/intel-oneapi.gpg] https://apt.repos.intel.com/oneapi all main"</span> <span class="kw">|</span> <span class="fu">sudo</span> tee /etc/apt/sources.list.d/intel-oneapi.list</span>
-<span id="cb9-9"><a href="#cb9-9" tabindex="-1"></a><span class="co"># 3. Final install step</span></span>
-<span id="cb9-10"><a href="#cb9-10" tabindex="-1"></a><span class="ex">apt</span> update <span class="kw">&amp;&amp;</span> <span class="ex">apt</span> install <span class="at">-y</span> intel-oneapi-toolkit</span></code></pre></div>
+<span id="cb9-7"><a href="#cb9-7" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"deb [signed-by=/usr/share/keyrings/intel-oneapi.gpg] https://apt.repos.intel.com/oneapi all main"</span> <span class="kw">|</span> <span class="fu">sudo</span> tee /etc/apt/sources.list.d/intel-oneapi.list</span>
+<span id="cb9-8"><a href="#cb9-8" tabindex="-1"></a><span class="co"># 3. Final install step</span></span>
+<span id="cb9-9"><a href="#cb9-9" tabindex="-1"></a><span class="ex">apt</span> update <span class="kw">&amp;&amp;</span> <span class="ex">apt</span> install <span class="at">-y</span> intel-oneapi-toolkit</span></code></pre></div>
 <p>Note this downloads the complete toolkit, which needs roughly 9GB disk space.</p>
 <p>Alternatively you could search for installation instructions only targeting the OpenCL part.</p>
 </div>
@@ -319,14 +319,15 @@
 <div class="section level3">
 <h3 id="id_2-installing-the-r-package">2. Installing the R Package<a class="anchor" aria-label="anchor" href="#id_2-installing-the-r-package"></a>
 </h3>
-<p>Once your system tools (<strong>CMake</strong> and compiler) are verified, open your R session and run the installation pipeline via the <code>remotes</code> package:</p>
+<p>Once your system tools (<strong>CMake</strong> and compiler) are verified, open your R session and install <strong>OpenCLeaR</strong> from CRAN or directly from GitHub:</p>
 <div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Install the remotes manager if not already installed</span></span>
+<code class="sourceCode R"><span><span class="co"># Install from CRAN (once published)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"OpenCLeaR"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Or install the latest development version from GitHub</span></span>
 <span><span class="kw">if</span> <span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"remotes"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"remotes"</span><span class="op">)</span></span>
 <span><span class="op">}</span></span>
-<span></span>
-<span><span class="co"># Install OpenCLeaR directly from GitHub</span></span>
 <span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"4lge/OpenCLeaR"</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level3">
@@ -455,7 +456,7 @@
 <span>    interface_file <span class="op">=</span> <span class="st">"idw_rcpp.cpp"</span></span>
 <span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># 3. Execute the function. Sub-sequent hardware switches are handled automatically.</span></span>
+<span><span class="co"># 3. Execute the function. Subsequent hardware switches are handled automatically.</span></span>
 <span><span class="va">result</span> <span class="op">&lt;-</span> <span class="fu">idw_gpu</span><span class="op">(</span><span class="va">target_x</span>, <span class="va">target_y</span>, <span class="va">source_x</span>, <span class="va">source_y</span>, <span class="va">source_z</span>, p <span class="op">=</span> <span class="fl">2.0</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level3">
@@ -609,7 +610,7 @@
 <p>The accompanying library <code>libkernel.cl</code> of C functions for immediate use in your OpenCL kernels contains currently:</p>
 <ul>
 <li>
-<p>R-like functions to access probability distribution functions, cumulative probability distribution functions, quantile functions and random number generators using (almost) the same call scheme as R. Note that these functions are also directly available via the namespace of this library (using a <code>OCL</code> suffix in their names compared to R’s names). This is mainly intended to be able to run the unit tests which compare the <code>libkernel.cl</code> versions of distributions, RNGs and so with Rs output. In general this direct use of OpenCL versions of R functions will not gain speedups because GPU programming overhead will dominate the computing time.</p>
+<p>R-like functions to access probability distribution functions, cumulative probability distribution functions, quantile functions and random number generators using (almost) the same call scheme as R. Note that these functions are also directly available via the namespace of this library (using a <code>OCL</code> suffix in their names compared to R’s names). This is mainly intended to be able to run the unit tests which compare the <code>libkernel.cl</code> versions of distributions, RNGs, and linear algebra helpers with R’s output. In general, this direct use of OpenCL versions of R functions will not gain speedups because GPU programming overhead will dominate the computing time.</p>
 <p>The list currently includes <code>d&lt;distrib&gt;</code>, <code>p&lt;distrib&gt;</code>,<code>q&lt;distrib&gt;</code>,<code>r&lt;distrib&gt;</code> functions with the following options for <code>&lt;distrib&gt;</code> to choose from:</p>
 <ul>
 <li><code>beta</code></li>
