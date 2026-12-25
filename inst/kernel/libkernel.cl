@@ -732,7 +732,7 @@ static inline int rpois_internal(real lambda, RNG_PROTOTYPE) {
 /**
  * @brief Probability mass function (PMF) of the Binomial distribution.
  *
- * Evaluates @f$ \binom{n}{k}  p^k (1-p)^{n-k} @f$ in log-space using `lgamma` to prevent
+ * Evaluates @f$ {n \choose k}  p^k (1-p)^{n-k} @f$ in log-space using `lgamma` to prevent
  * integer and floating-point overflow for large @f$ n @f$.
  *
  * @param x Non-negative integer number of successes k.
@@ -755,7 +755,7 @@ static inline real dbinom(real x, int n, real p) {
 /**
  * @brief Cumulative distribution function (CDF) of the Binomial distribution.
  *
- * Computes the lower tail sum @f$ \sum_{i=0}^{\lfloor q \rfloor} \binom{n}{i}  p^i (1-p)^{n-i} @f$.
+ * Computes the lower tail sum @f$ \sum_{i=0}^{\lfloor q \rfloor} {n \choose i}  p^i (1-p)^{n-i} @f$.
  *
  * @param q Quantile threshold.
  * @param n Number of trials (non-negative integer).
@@ -1118,7 +1118,7 @@ static inline int rnbinom_internal(int size, real prob, RNG_PROTOTYPE) {
  *
  * Models the probability of drawing x white balls in k draws without replacement
  * from an urn containing m white and n black balls:
- * @f$ P(X = x) =  \frac{\binom{m}{x}  \binom{n}{k-x}}{\binom{m+n}{k} }@f$,
+ * @f$ P(X = x) =  \frac{{m \choose x}  {n \choose k-x}}{{m+n \choose k} }@f$,
  * evaluated via `lgamma` to prevent combinatorial overflow.
  *
  * @param x Non-negative integer number of white balls drawn.
@@ -2207,7 +2207,7 @@ static inline real pcauchy(real q, real location, real scale) {
 /**
  * @brief Quantile function (inverse CDF) of the Cauchy distribution.
  *
- * Evaluates @f$Q(p; x_0, \gamma) = x_0 + \gamma  * tan(\pi * (p - 0.5))@f$.
+ * Evaluates @f$Q(p; x_0, \gamma) = x_0 + \gamma  * \text{tan}(\pi * (p - 0.5))@f$.
  *
  * @param p        Probability level in @f$[0, 1]@f$.
  * @param location Location parameter @f$x_0@f$.
@@ -2224,7 +2224,7 @@ static inline real qcauchy(real p, real location, real scale) {
 /**
  * @brief Generates a Cauchy-distributed pseudo-random variate via inverse transform sampling.
  *
- * Evaluates @f$x_0 + \gamma * tan(\pi  * (U - 0.5))@f$ where @f$U ~ U(0, 1)@f$.
+ * Evaluates @f$x_0 + \gamma * \text{tan}(\pi  * (U - 0.5))@f$ where @f$U ~ U(0, 1)@f$.
  *
  * @param location      Location parameter x_0.
  * @param scale         Scale parameter @f$ \gamma @f$ (strictly positive).

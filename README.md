@@ -145,6 +145,15 @@ make src/RcppExports.cpp
    ...
 ```
 
+Default workflow is:
+``` bash
+make dist-clean
+make deploy
+make check-cran
+make docker-check-gcc16
+make docker-check-asan
+```
+
 ## 🖥️ Supported Hardware & Platform Notes
 
 **OpenCLeaR** works across GPUs and CPUs on Linux, macOS, and Windows,

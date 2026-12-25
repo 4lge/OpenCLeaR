@@ -39,5 +39,6 @@ HTML_OUTPUT            = html
 GENERATE_LATEX         = NO
 QUIET                  = YES
 WARNINGS               = YES
-USE_MATHJAX = YES
+USE_MATHJAX            = YES
+EXTRA_PACKAGES         = amsmath
 
