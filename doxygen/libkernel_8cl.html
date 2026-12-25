@@ -1651,7 +1651,7 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
 </div><div class="memdoc">
 
 <p>Probability mass function (PMF) of the Binomial distribution. </p>
-<p>Evaluates \( \binom{n}{k}  p^k (1-p)^{n-k} \) in log-space using <span class="tt">lgamma</span> to prevent integer and floating-point overflow for large \( n \).</p>
+<p>Evaluates \( {n \choose k}  p^k (1-p)^{n-k} \) in log-space using <span class="tt">lgamma</span> to prevent integer and floating-point overflow for large \( n \).</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">x</td><td>Non-negative integer number of successes k. </td></tr>
@@ -1959,7 +1959,7 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
 </div><div class="memdoc">
 
 <p>Probability mass function (PMF) of the Hypergeometric distribution. </p>
-<p>Models the probability of drawing x white balls in k draws without replacement from an urn containing m white and n black balls: \( P(X = x) =  \frac{\binom{m}{x}  \binom{n}{k-x}}{\binom{m+n}{k} }\), evaluated via <span class="tt">lgamma</span> to prevent combinatorial overflow.</p>
+<p>Models the probability of drawing x white balls in k draws without replacement from an urn containing m white and n black balls: \( P(X = x) =  \frac{{m \choose x}  {n \choose k-x}}{{m+n \choose k} }\), evaluated via <span class="tt">lgamma</span> to prevent combinatorial overflow.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">x</td><td>Non-negative integer number of white balls drawn. </td></tr>
@@ -2633,7 +2633,7 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
 </div><div class="memdoc">
 
 <p>Cumulative distribution function (CDF) of the Binomial distribution. </p>
-<p>Computes the lower tail sum \( \sum_{i=0}^{\lfloor q \rfloor} \binom{n}{i}  p^i (1-p)^{n-i} \).</p>
+<p>Computes the lower tail sum \( \sum_{i=0}^{\lfloor q \rfloor} {n \choose i}  p^i (1-p)^{n-i} \).</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">q</td><td>Quantile threshold. </td></tr>
@@ -3500,7 +3500,7 @@ static int&#160;</td><td class="memItemRight" valign="bottom"><b>rmvnorm_interna
 </div><div class="memdoc">
 
 <p>Quantile function (inverse CDF) of the Cauchy distribution. </p>
-<p>Evaluates \(Q(p; x_0, \gamma) = x_0 + \gamma  * tan(\pi * (p - 0.5))\).</p>
+<p>Evaluates \(Q(p; x_0, \gamma) = x_0 + \gamma  * \text{tan}(\pi * (p - 0.5))\).</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">p</td><td>Probability level in \([0, 1]\). </td></tr>
@@ -4368,7 +4368,7 @@ of Distributions". Revue de l'Institut International de Statistique, 5(4), 307-3
 </div><div class="memdoc">
 
 <p>Generates a Cauchy-distributed pseudo-random variate via inverse transform sampling. </p>
-<p>Evaluates \(x_0 + \gamma * tan(\pi  * (U - 0.5))\) where \(U ~ U(0, 1)\).</p>
+<p>Evaluates \(x_0 + \gamma * \text{tan}(\pi  * (U - 0.5))\) where \(U ~ U(0, 1)\).</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">location</td><td>Location parameter x_0. </td></tr>

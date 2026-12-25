@@ -140,6 +140,12 @@
 <span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a><span class="fu">make</span> src/RcppExports.cpp</span>
 <span id="cb4-7"><a href="#cb4-7" tabindex="-1"></a></span>
 <span id="cb4-8"><a href="#cb4-8" tabindex="-1"></a>   <span class="ex">...</span></span></code></pre></div>
+<p>Default workflow is:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="fu">make</span> dist-clean</span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a><span class="fu">make</span> deploy</span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a><span class="fu">make</span> check-cran</span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a><span class="fu">make</span> docker-check-gcc16</span>
+<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a><span class="fu">make</span> docker-check-asan</span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="desktop_computer-supported-hardware--platform-notes">🖥️ Supported Hardware &amp; Platform Notes<a class="anchor" aria-label="anchor" href="#desktop_computer-supported-hardware--platform-notes"></a>
@@ -193,76 +199,76 @@
 <h4 id="penguin-linux-ubuntu--debian--mint">🐧 Linux (Ubuntu / Debian / Mint)<a class="anchor" aria-label="anchor" href="#penguin-linux-ubuntu--debian--mint"></a>
 </h4>
 <p>Install the essential compiler tools, <strong>CMake</strong>, and standard OpenCL headers:</p>
-<div class="sourceCode" id="cb5"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="fu">sudo</span> apt update</span>
-<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a><span class="fu">sudo</span> apt install build-essential cmake opencl-headers</span></code></pre></div>
+<div class="sourceCode" id="cb6"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a><span class="fu">sudo</span> apt update</span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a><span class="fu">sudo</span> apt install build-essential cmake opencl-headers</span></code></pre></div>
 <p>To enable hardware-level execution, fetch the production-ready compute runtimes matching your silicon:</p>
 <div class="section level5">
 <h5 id="id_-nvidia-cuda-opencl-nvidia-gpus-and-tegra-socs">▪ NVIDIA CUDA OpenCL (NVIDIA GPUs and TEGRA SOCs)<a class="anchor" aria-label="anchor" href="#id_-nvidia-cuda-opencl-nvidia-gpus-and-tegra-socs"></a>
 </h5>
 <p>Do not install the stripped-down Ubuntu upstream drivers. Set up the official NVIDIA network repository to get the full deployment kit containing development headers and the runtime ICD:</p>
-<div class="sourceCode" id="cb6"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a><span class="co"># 1. Install the repository architecture requirements</span></span>
-<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a><span class="fu">sudo</span> apt install coreutils</span>
-<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a></span>
-<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a><span class="co"># 2. Fetch the official NVIDIA pinfile and repository details (example for Ubuntu 24.04)</span></span>
-<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a><span class="fu">wget</span> https://nvidia.com/compute/cuda/repos/ubuntu2404/x86_64/cuda-ubuntu2404.pin</span>
-<span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a><span class="fu">sudo</span> mv cuda-ubuntu2404.pin /etc/apt/preferences.d/cuda-repository-pin-600</span>
-<span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a><span class="fu">sudo</span> apt-key adv <span class="at">--fetch-keys</span> https://nvidia.com/compute/cuda/repos/ubuntu2404/x86_64/3bf863cc.pub</span>
-<span id="cb6-8"><a href="#cb6-8" tabindex="-1"></a><span class="fu">sudo</span> add-apt-repository <span class="st">"deb https://nvidia.com/compute/cuda/repos/ubuntu2404/x86_64/ /"</span></span>
-<span id="cb6-9"><a href="#cb6-9" tabindex="-1"></a></span>
-<span id="cb6-10"><a href="#cb6-10" tabindex="-1"></a><span class="co"># 3. Update index and install the mandatory OpenCL runtime packages</span></span>
-<span id="cb6-11"><a href="#cb6-11" tabindex="-1"></a><span class="fu">sudo</span> apt update</span>
-<span id="cb6-12"><a href="#cb6-12" tabindex="-1"></a><span class="fu">sudo</span> apt install cuda-drivers-target-opencl opencl-icd-loaders</span></code></pre></div>
+<div class="sourceCode" id="cb7"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="co"># 1. Install the repository architecture requirements</span></span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a><span class="fu">sudo</span> apt install coreutils</span>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a></span>
+<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a><span class="co"># 2. Fetch the official NVIDIA pinfile and repository details (example for Ubuntu 24.04)</span></span>
+<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a><span class="fu">wget</span> https://nvidia.com/compute/cuda/repos/ubuntu2404/x86_64/cuda-ubuntu2404.pin</span>
+<span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a><span class="fu">sudo</span> mv cuda-ubuntu2404.pin /etc/apt/preferences.d/cuda-repository-pin-600</span>
+<span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a><span class="fu">sudo</span> apt-key adv <span class="at">--fetch-keys</span> https://nvidia.com/compute/cuda/repos/ubuntu2404/x86_64/3bf863cc.pub</span>
+<span id="cb7-8"><a href="#cb7-8" tabindex="-1"></a><span class="fu">sudo</span> add-apt-repository <span class="st">"deb https://nvidia.com/compute/cuda/repos/ubuntu2404/x86_64/ /"</span></span>
+<span id="cb7-9"><a href="#cb7-9" tabindex="-1"></a></span>
+<span id="cb7-10"><a href="#cb7-10" tabindex="-1"></a><span class="co"># 3. Update index and install the mandatory OpenCL runtime packages</span></span>
+<span id="cb7-11"><a href="#cb7-11" tabindex="-1"></a><span class="fu">sudo</span> apt update</span>
+<span id="cb7-12"><a href="#cb7-12" tabindex="-1"></a><span class="fu">sudo</span> apt install cuda-drivers-target-opencl opencl-icd-loaders</span></code></pre></div>
 </div>
 <div class="section level5">
 <h5 id="id_-amd-rocm-opencl-radeon-gpus-ryzen-apus--strix-halo">▪ AMD ROCm OpenCL (Radeon GPUs, Ryzen APUs / Strix Halo)<a class="anchor" aria-label="anchor" href="#id_-amd-rocm-opencl-radeon-gpus-ryzen-apus--strix-halo"></a>
 </h5>
 <p>To prevent driver signature and scheduling mismatches, use the official AMD packages:</p>
-<div class="sourceCode" id="cb7"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="co"># Detect Ubuntu codename (e.g., focal, jammy, noble)</span></span>
-<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a><span class="va">UBUNTU_CODENAME</span><span class="op">=</span><span class="va">$(</span><span class="bu">.</span> /etc/os-release <span class="kw">&amp;&amp;</span> <span class="bu">echo</span> <span class="st">"</span><span class="va">${VERSION_CODENAME}</span><span class="st">"</span><span class="va">)</span></span>
-<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a></span>
-<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a><span class="co"># Split repository host and paths to avoid URL formatting issues</span></span>
-<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a><span class="va">ROCM_HOST</span><span class="op">=</span><span class="st">"https://repo.radeon.com"</span></span>
-<span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a><span class="va">ROCM_KEY_PATH</span><span class="op">=</span><span class="st">"/rocm/rocm.gpg.key"</span></span>
-<span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a></span>
-<span id="cb7-8"><a href="#cb7-8" tabindex="-1"></a><span class="co"># Ubuntu 20.04 (focal) was dropped in ROCm 6.0+, fall back to 5.7.</span></span>
-<span id="cb7-9"><a href="#cb7-9" tabindex="-1"></a><span class="co"># Newer releases (jammy, noble, ...) can use "latest" (7.2.x) or a pinned version like "6.3".</span></span>
-<span id="cb7-10"><a href="#cb7-10" tabindex="-1"></a><span class="cf">if</span> <span class="bu">[</span> <span class="st">"</span><span class="va">${UBUNTU_CODENAME}</span><span class="st">"</span> <span class="ot">=</span> <span class="st">"focal"</span> <span class="bu">]</span><span class="kw">;</span> <span class="cf">then</span></span>
-<span id="cb7-11"><a href="#cb7-11" tabindex="-1"></a>    <span class="va">ROCM_VER</span><span class="op">=</span><span class="st">"5.7"</span></span>
-<span id="cb7-12"><a href="#cb7-12" tabindex="-1"></a><span class="cf">else</span></span>
-<span id="cb7-13"><a href="#cb7-13" tabindex="-1"></a>    <span class="va">ROCM_VER</span><span class="op">=</span><span class="st">"latest"</span></span>
-<span id="cb7-14"><a href="#cb7-14" tabindex="-1"></a><span class="cf">fi</span></span>
-<span id="cb7-15"><a href="#cb7-15" tabindex="-1"></a></span>
-<span id="cb7-16"><a href="#cb7-16" tabindex="-1"></a><span class="va">ROCM_REPO_PATH</span><span class="op">=</span><span class="st">"/rocm/apt/</span><span class="va">${ROCM_VER}</span><span class="st">"</span></span>
-<span id="cb7-17"><a href="#cb7-17" tabindex="-1"></a></span>
-<span id="cb7-18"><a href="#cb7-18" tabindex="-1"></a><span class="co"># 1. Download and register the AMD repository GPG signing key</span></span>
-<span id="cb7-19"><a href="#cb7-19" tabindex="-1"></a><span class="fu">sudo</span> mkdir <span class="at">-p</span> /etc/apt/keyrings</span>
-<span id="cb7-20"><a href="#cb7-20" tabindex="-1"></a><span class="fu">sudo</span> rm <span class="at">-f</span> /etc/apt/keyrings/rocm.gpg</span>
-<span id="cb7-21"><a href="#cb7-21" tabindex="-1"></a><span class="fu">wget</span> <span class="at">-qO-</span> <span class="st">"</span><span class="va">${ROCM_HOST}${ROCM_KEY_PATH}</span><span class="st">"</span> <span class="kw">|</span> <span class="ex">gpg</span> <span class="at">--dearmor</span> <span class="kw">|</span> <span class="fu">sudo</span> tee /etc/apt/keyrings/rocm.gpg <span class="op">&gt;</span> /dev/null</span>
-<span id="cb7-22"><a href="#cb7-22" tabindex="-1"></a><span class="fu">sudo</span> chmod 644 /etc/apt/keyrings/rocm.gpg</span>
-<span id="cb7-23"><a href="#cb7-23" tabindex="-1"></a></span>
-<span id="cb7-24"><a href="#cb7-24" tabindex="-1"></a><span class="co"># 2. Add the matching ROCm APT repository</span></span>
-<span id="cb7-25"><a href="#cb7-25" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"deb [arch=amd64 signed-by=/etc/apt/keyrings/rocm.gpg] </span><span class="va">${ROCM_HOST}${ROCM_REPO_PATH}</span><span class="st"> </span><span class="va">${UBUNTU_CODENAME}</span><span class="st"> main"</span> <span class="kw">|</span> <span class="fu">sudo</span> tee /etc/apt/sources.list.d/rocm.list</span>
-<span id="cb7-26"><a href="#cb7-26" tabindex="-1"></a></span>
-<span id="cb7-27"><a href="#cb7-27" tabindex="-1"></a><span class="co"># 3. Prioritize AMD packages over native Ubuntu packages</span></span>
-<span id="cb7-28"><a href="#cb7-28" tabindex="-1"></a><span class="bu">printf</span> <span class="st">"Package: *\nPin: release o=repo.radeon.com\nPin-Priority: 600\n"</span> <span class="kw">|</span> <span class="fu">sudo</span> tee /etc/apt/preferences.d/rocm-pin</span>
-<span id="cb7-29"><a href="#cb7-29" tabindex="-1"></a></span>
-<span id="cb7-30"><a href="#cb7-30" tabindex="-1"></a><span class="co"># 4. Update package index and install the OpenCL runtime</span></span>
-<span id="cb7-31"><a href="#cb7-31" tabindex="-1"></a><span class="fu">sudo</span> apt update <span class="kw">&amp;&amp;</span> <span class="fu">sudo</span> apt install <span class="at">-y</span> rocm-opencl-runtime</span></code></pre></div>
+<div class="sourceCode" id="cb8"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a><span class="co"># Detect Ubuntu codename (e.g., focal, jammy, noble)</span></span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a><span class="va">UBUNTU_CODENAME</span><span class="op">=</span><span class="va">$(</span><span class="bu">.</span> /etc/os-release <span class="kw">&amp;&amp;</span> <span class="bu">echo</span> <span class="st">"</span><span class="va">${VERSION_CODENAME}</span><span class="st">"</span><span class="va">)</span></span>
+<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a></span>
+<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a><span class="co"># Split repository host and paths to avoid URL formatting issues</span></span>
+<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a><span class="va">ROCM_HOST</span><span class="op">=</span><span class="st">"https://repo.radeon.com"</span></span>
+<span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a><span class="va">ROCM_KEY_PATH</span><span class="op">=</span><span class="st">"/rocm/rocm.gpg.key"</span></span>
+<span id="cb8-7"><a href="#cb8-7" tabindex="-1"></a></span>
+<span id="cb8-8"><a href="#cb8-8" tabindex="-1"></a><span class="co"># Ubuntu 20.04 (focal) was dropped in ROCm 6.0+, fall back to 5.7.</span></span>
+<span id="cb8-9"><a href="#cb8-9" tabindex="-1"></a><span class="co"># Newer releases (jammy, noble, ...) can use "latest" (7.2.x) or a pinned version like "6.3".</span></span>
+<span id="cb8-10"><a href="#cb8-10" tabindex="-1"></a><span class="cf">if</span> <span class="bu">[</span> <span class="st">"</span><span class="va">${UBUNTU_CODENAME}</span><span class="st">"</span> <span class="ot">=</span> <span class="st">"focal"</span> <span class="bu">]</span><span class="kw">;</span> <span class="cf">then</span></span>
+<span id="cb8-11"><a href="#cb8-11" tabindex="-1"></a>    <span class="va">ROCM_VER</span><span class="op">=</span><span class="st">"5.7"</span></span>
+<span id="cb8-12"><a href="#cb8-12" tabindex="-1"></a><span class="cf">else</span></span>
+<span id="cb8-13"><a href="#cb8-13" tabindex="-1"></a>    <span class="va">ROCM_VER</span><span class="op">=</span><span class="st">"latest"</span></span>
+<span id="cb8-14"><a href="#cb8-14" tabindex="-1"></a><span class="cf">fi</span></span>
+<span id="cb8-15"><a href="#cb8-15" tabindex="-1"></a></span>
+<span id="cb8-16"><a href="#cb8-16" tabindex="-1"></a><span class="va">ROCM_REPO_PATH</span><span class="op">=</span><span class="st">"/rocm/apt/</span><span class="va">${ROCM_VER}</span><span class="st">"</span></span>
+<span id="cb8-17"><a href="#cb8-17" tabindex="-1"></a></span>
+<span id="cb8-18"><a href="#cb8-18" tabindex="-1"></a><span class="co"># 1. Download and register the AMD repository GPG signing key</span></span>
+<span id="cb8-19"><a href="#cb8-19" tabindex="-1"></a><span class="fu">sudo</span> mkdir <span class="at">-p</span> /etc/apt/keyrings</span>
+<span id="cb8-20"><a href="#cb8-20" tabindex="-1"></a><span class="fu">sudo</span> rm <span class="at">-f</span> /etc/apt/keyrings/rocm.gpg</span>
+<span id="cb8-21"><a href="#cb8-21" tabindex="-1"></a><span class="fu">wget</span> <span class="at">-qO-</span> <span class="st">"</span><span class="va">${ROCM_HOST}${ROCM_KEY_PATH}</span><span class="st">"</span> <span class="kw">|</span> <span class="ex">gpg</span> <span class="at">--dearmor</span> <span class="kw">|</span> <span class="fu">sudo</span> tee /etc/apt/keyrings/rocm.gpg <span class="op">&gt;</span> /dev/null</span>
+<span id="cb8-22"><a href="#cb8-22" tabindex="-1"></a><span class="fu">sudo</span> chmod 644 /etc/apt/keyrings/rocm.gpg</span>
+<span id="cb8-23"><a href="#cb8-23" tabindex="-1"></a></span>
+<span id="cb8-24"><a href="#cb8-24" tabindex="-1"></a><span class="co"># 2. Add the matching ROCm APT repository</span></span>
+<span id="cb8-25"><a href="#cb8-25" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"deb [arch=amd64 signed-by=/etc/apt/keyrings/rocm.gpg] </span><span class="va">${ROCM_HOST}${ROCM_REPO_PATH}</span><span class="st"> </span><span class="va">${UBUNTU_CODENAME}</span><span class="st"> main"</span> <span class="kw">|</span> <span class="fu">sudo</span> tee /etc/apt/sources.list.d/rocm.list</span>
+<span id="cb8-26"><a href="#cb8-26" tabindex="-1"></a></span>
+<span id="cb8-27"><a href="#cb8-27" tabindex="-1"></a><span class="co"># 3. Prioritize AMD packages over native Ubuntu packages</span></span>
+<span id="cb8-28"><a href="#cb8-28" tabindex="-1"></a><span class="bu">printf</span> <span class="st">"Package: *\nPin: release o=repo.radeon.com\nPin-Priority: 600\n"</span> <span class="kw">|</span> <span class="fu">sudo</span> tee /etc/apt/preferences.d/rocm-pin</span>
+<span id="cb8-29"><a href="#cb8-29" tabindex="-1"></a></span>
+<span id="cb8-30"><a href="#cb8-30" tabindex="-1"></a><span class="co"># 4. Update package index and install the OpenCL runtime</span></span>
+<span id="cb8-31"><a href="#cb8-31" tabindex="-1"></a><span class="fu">sudo</span> apt update <span class="kw">&amp;&amp;</span> <span class="fu">sudo</span> apt install <span class="at">-y</span> rocm-opencl-runtime</span></code></pre></div>
 </div>
 <div class="section level5">
 <h5 id="id_-intel-oneapi-corexeon-cpus--arciris-graphics">▪ Intel oneAPI (Core/Xeon CPUs &amp; Arc/Iris Graphics)<a class="anchor" aria-label="anchor" href="#id_-intel-oneapi-corexeon-cpus--arciris-graphics"></a>
 </h5>
 <p>To get the official Intel compute runtime libraries execute the following as root:</p>
-<div class="sourceCode" id="cb8"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a><span class="co"># 1. Download the Intel package signing credentials</span></span>
-<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a><span class="fu">rm</span> <span class="at">-f</span> /usr/share/keyrings/intel-oneapi.gpg</span>
-<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a><span class="ex">apt</span> update <span class="kw">&amp;&amp;</span> <span class="ex">apt</span> install <span class="at">-y</span> gnupg wget</span>
-<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a><span class="fu">wget</span> <span class="at">-qO-</span> https://apt.repos.intel.com/intel-gpg-keys/GPG-PUB-KEY-INTEL-SW-PRODUCTS.PUB <span class="kw">|</span> <span class="ex">gpg</span> <span class="at">--dearmor</span> <span class="kw">|</span> <span class="fu">tee</span> /usr/share/keyrings/intel-oneapi.gpg <span class="op">&gt;</span> /dev/null</span>
-<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a><span class="fu">chmod</span> 644 /usr/share/keyrings/intel-oneapi.gpg</span>
-<span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a><span class="co"># 2. Add the oneAPI repo:</span></span>
-<span id="cb8-7"><a href="#cb8-7" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-fsSL</span> https://apt.repos.intel.com/intel-gpg-keys/GPG-PUB-KEY-INTEL-SW-PRODUCTS.PUB <span class="kw">|</span> <span class="fu">sudo</span> gpg <span class="at">--dearmor</span> <span class="at">-o</span> /usr/share/keyrings/intel-oneapi.gpg</span>
-<span id="cb8-8"><a href="#cb8-8" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"deb [signed-by=/usr/share/keyrings/intel-oneapi.gpg] https://apt.repos.intel.com/oneapi all main"</span> <span class="kw">|</span> <span class="fu">sudo</span> tee /etc/apt/sources.list.d/intel-oneapi.list</span>
-<span id="cb8-9"><a href="#cb8-9" tabindex="-1"></a><span class="co"># 3. Final install step</span></span>
-<span id="cb8-10"><a href="#cb8-10" tabindex="-1"></a><span class="ex">apt</span> update <span class="kw">&amp;&amp;</span> <span class="ex">apt</span> install <span class="at">-y</span> intel-oneapi-toolkit</span></code></pre></div>
+<div class="sourceCode" id="cb9"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a><span class="co"># 1. Download the Intel package signing credentials</span></span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a><span class="fu">rm</span> <span class="at">-f</span> /usr/share/keyrings/intel-oneapi.gpg</span>
+<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a><span class="ex">apt</span> update <span class="kw">&amp;&amp;</span> <span class="ex">apt</span> install <span class="at">-y</span> gnupg wget</span>
+<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a><span class="fu">wget</span> <span class="at">-qO-</span> https://apt.repos.intel.com/intel-gpg-keys/GPG-PUB-KEY-INTEL-SW-PRODUCTS.PUB <span class="kw">|</span> <span class="ex">gpg</span> <span class="at">--dearmor</span> <span class="kw">|</span> <span class="fu">tee</span> /usr/share/keyrings/intel-oneapi.gpg <span class="op">&gt;</span> /dev/null</span>
+<span id="cb9-5"><a href="#cb9-5" tabindex="-1"></a><span class="fu">chmod</span> 644 /usr/share/keyrings/intel-oneapi.gpg</span>
+<span id="cb9-6"><a href="#cb9-6" tabindex="-1"></a><span class="co"># 2. Add the oneAPI repo:</span></span>
+<span id="cb9-7"><a href="#cb9-7" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-fsSL</span> https://apt.repos.intel.com/intel-gpg-keys/GPG-PUB-KEY-INTEL-SW-PRODUCTS.PUB <span class="kw">|</span> <span class="fu">sudo</span> gpg <span class="at">--dearmor</span> <span class="at">-o</span> /usr/share/keyrings/intel-oneapi.gpg</span>
+<span id="cb9-8"><a href="#cb9-8" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"deb [signed-by=/usr/share/keyrings/intel-oneapi.gpg] https://apt.repos.intel.com/oneapi all main"</span> <span class="kw">|</span> <span class="fu">sudo</span> tee /etc/apt/sources.list.d/intel-oneapi.list</span>
+<span id="cb9-9"><a href="#cb9-9" tabindex="-1"></a><span class="co"># 3. Final install step</span></span>
+<span id="cb9-10"><a href="#cb9-10" tabindex="-1"></a><span class="ex">apt</span> update <span class="kw">&amp;&amp;</span> <span class="ex">apt</span> install <span class="at">-y</span> intel-oneapi-toolkit</span></code></pre></div>
 <p>Note this downloads the complete toolkit, which needs roughly 9GB disk space.</p>
 <p>Alternatively you could search for installation instructions only targeting the OpenCL part.</p>
 </div>
@@ -270,7 +276,7 @@
 <h5 id="id_-pocl-hardware-independent-cpu-fallback">▪ PoCL (Hardware-Independent CPU Fallback)<a class="anchor" aria-label="anchor" href="#id_-pocl-hardware-independent-cpu-fallback"></a>
 </h5>
 <p>If you operate in pure headless sandbox virtualizations or non-accelerated CI runners without access to physical silicon, run the Portable Computing Language (PoCL) vendor package:</p>
-<div class="sourceCode" id="cb9"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a><span class="fu">sudo</span> apt install pocl-opencl-icd</span></code></pre></div>
+<div class="sourceCode" id="cb10"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a><span class="fu">sudo</span> apt install pocl-opencl-icd</span></code></pre></div>
 </div>
 </div>
 <div class="section level4">
@@ -278,7 +284,7 @@
 </h4>
 <p>You can set up the build chain either via <strong>Homebrew</strong> or <strong>MacPorts</strong>:</p>
 <p>Ensure the Xcode command-line compiler tools are installed:</p>
-<div class="sourceCode" id="cb10"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a><span class="ex">xcode-select</span> <span class="at">--install</span></span></code></pre></div>
+<div class="sourceCode" id="cb11"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a><span class="ex">xcode-select</span> <span class="at">--install</span></span></code></pre></div>
 <div class="section level5">
 <h5 id="using-homebrew">Using Homebrew:<a class="anchor" aria-label="anchor" href="#using-homebrew"></a>
 </h5>
@@ -301,12 +307,12 @@
 </ol>
 <p>Note that you can efficiently use <strong>Scoop</strong> (<code>https://scoop.sh</code>), an <code>apt</code> or <code>port</code> like installer, under Windows to complete this task (maybe switch your R installation completely to scoop).</p>
 <p>To set up the complete build chain via <strong>Scoop</strong>, open PowerShell and run:</p>
-<div class="sourceCode" id="cb11"><pre class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a><span class="co"># Install CMake</span></span>
-<span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a>scoop install cmake</span>
-<span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a></span>
-<span id="cb11-4"><a href="#cb11-4" tabindex="-1"></a><span class="co"># Install Rtools (provided via the 'linwin' bucket)</span></span>
-<span id="cb11-5"><a href="#cb11-5" tabindex="-1"></a>scoop bucket add linwin</span>
-<span id="cb11-6"><a href="#cb11-6" tabindex="-1"></a>scoop install rtools</span></code></pre></div>
+<div class="sourceCode" id="cb12"><pre class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb12-1"><a href="#cb12-1" tabindex="-1"></a><span class="co"># Install CMake</span></span>
+<span id="cb12-2"><a href="#cb12-2" tabindex="-1"></a>scoop install cmake</span>
+<span id="cb12-3"><a href="#cb12-3" tabindex="-1"></a></span>
+<span id="cb12-4"><a href="#cb12-4" tabindex="-1"></a><span class="co"># Install Rtools (provided via the 'linwin' bucket)</span></span>
+<span id="cb12-5"><a href="#cb12-5" tabindex="-1"></a>scoop bucket add linwin</span>
+<span id="cb12-6"><a href="#cb12-6" tabindex="-1"></a>scoop install rtools</span></code></pre></div>
 <hr>
 </div>
 </div>
@@ -314,7 +320,7 @@
 <h3 id="id_2-installing-the-r-package">2. Installing the R Package<a class="anchor" aria-label="anchor" href="#id_2-installing-the-r-package"></a>
 </h3>
 <p>Once your system tools (<strong>CMake</strong> and compiler) are verified, open your R session and run the installation pipeline via the <code>remotes</code> package:</p>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Install the remotes manager if not already installed</span></span>
 <span><span class="kw">if</span> <span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"remotes"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"remotes"</span><span class="op">)</span></span>
@@ -373,69 +379,69 @@
 <h3 id="id_1-the-opencl-kernel-instkernelidw_kernelcl">1. The OpenCL Kernel (<code>inst/kernel/idw_kernel.cl</code>)<a class="anchor" aria-label="anchor" href="#id_1-the-opencl-kernel-instkernelidw_kernelcl"></a>
 </h3>
 <p>This kernel executes on the GPU. The architecture-dependent placeholder <code>real</code> is dynamically defined as <code>float</code> or <code>double</code> at runtime depending on your active hardware capabilities.</p>
-<div class="sourceCode" id="cb15"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb15-1"><a href="#cb15-1" tabindex="-1"></a>__kernel <span class="dt">void</span> idw_kernel<span class="op">(</span>__global <span class="dt">const</span> real<span class="op">*</span> x0<span class="op">,</span> __global <span class="dt">const</span> real<span class="op">*</span> y0<span class="op">,</span> __global real<span class="op">*</span> z0<span class="op">,</span></span>
-<span id="cb15-2"><a href="#cb15-2" tabindex="-1"></a>                         __global <span class="dt">const</span> real<span class="op">*</span> x<span class="op">,</span>  __global <span class="dt">const</span> real<span class="op">*</span> y<span class="op">,</span>  __global <span class="dt">const</span> real<span class="op">*</span> z<span class="op">,</span></span>
-<span id="cb15-3"><a href="#cb15-3" tabindex="-1"></a>                         <span class="dt">const</span> <span class="dt">int</span> n0<span class="op">,</span> <span class="dt">const</span> <span class="dt">int</span> n<span class="op">,</span> <span class="dt">const</span> real p<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb15-4"><a href="#cb15-4" tabindex="-1"></a>    <span class="dt">int</span> i <span class="op">=</span> get_global_id<span class="op">(</span><span class="dv">0</span><span class="op">);</span></span>
-<span id="cb15-5"><a href="#cb15-5" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>i <span class="op">&gt;=</span> n0<span class="op">)</span> <span class="cf">return</span><span class="op">;</span></span>
-<span id="cb15-6"><a href="#cb15-6" tabindex="-1"></a></span>
-<span id="cb15-7"><a href="#cb15-7" tabindex="-1"></a>    real wsum <span class="op">=</span> <span class="fl">0.0</span><span class="op">,</span> num <span class="op">=</span> <span class="fl">0.0</span><span class="op">;</span></span>
-<span id="cb15-8"><a href="#cb15-8" tabindex="-1"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> j <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> j <span class="op">&lt;</span> n<span class="op">;</span> j<span class="op">++)</span> <span class="op">{</span></span>
-<span id="cb15-9"><a href="#cb15-9" tabindex="-1"></a>        real d <span class="op">=</span> sqrt<span class="op">((</span>x0<span class="op">[</span>i<span class="op">]-</span>x<span class="op">[</span>j<span class="op">])*(</span>x0<span class="op">[</span>i<span class="op">]-</span>x<span class="op">[</span>j<span class="op">])</span> <span class="op">+</span> <span class="op">(</span>y0<span class="op">[</span>i<span class="op">]-</span>y<span class="op">[</span>j<span class="op">])*(</span>y0<span class="op">[</span>i<span class="op">]-</span>y<span class="op">[</span>j<span class="op">]));</span></span>
-<span id="cb15-10"><a href="#cb15-10" tabindex="-1"></a>        <span class="cf">if</span> <span class="op">(</span>d <span class="op">&lt;</span> <span class="fl">1e-9</span><span class="op">)</span> <span class="op">{</span> z0<span class="op">[</span>i<span class="op">]</span> <span class="op">=</span> z<span class="op">[</span>j<span class="op">];</span> <span class="cf">return</span><span class="op">;</span> <span class="op">}</span></span>
-<span id="cb15-11"><a href="#cb15-11" tabindex="-1"></a>        real w <span class="op">=</span> <span class="fl">1.0</span> <span class="op">/</span> pow<span class="op">(</span>d<span class="op">,</span> p<span class="op">);</span></span>
-<span id="cb15-12"><a href="#cb15-12" tabindex="-1"></a>        wsum <span class="op">+=</span> w<span class="op">;</span> </span>
-<span id="cb15-13"><a href="#cb15-13" tabindex="-1"></a>        num <span class="op">+=</span> w <span class="op">*</span> z<span class="op">[</span>j<span class="op">];</span></span>
-<span id="cb15-14"><a href="#cb15-14" tabindex="-1"></a>    <span class="op">}</span></span>
-<span id="cb15-15"><a href="#cb15-15" tabindex="-1"></a>    z0<span class="op">[</span>i<span class="op">]</span> <span class="op">=</span> num <span class="op">/</span> wsum<span class="op">;</span></span>
-<span id="cb15-16"><a href="#cb15-16" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<div class="sourceCode" id="cb16"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb16-1"><a href="#cb16-1" tabindex="-1"></a>__kernel <span class="dt">void</span> idw_kernel<span class="op">(</span>__global <span class="dt">const</span> real<span class="op">*</span> x0<span class="op">,</span> __global <span class="dt">const</span> real<span class="op">*</span> y0<span class="op">,</span> __global real<span class="op">*</span> z0<span class="op">,</span></span>
+<span id="cb16-2"><a href="#cb16-2" tabindex="-1"></a>                         __global <span class="dt">const</span> real<span class="op">*</span> x<span class="op">,</span>  __global <span class="dt">const</span> real<span class="op">*</span> y<span class="op">,</span>  __global <span class="dt">const</span> real<span class="op">*</span> z<span class="op">,</span></span>
+<span id="cb16-3"><a href="#cb16-3" tabindex="-1"></a>                         <span class="dt">const</span> <span class="dt">int</span> n0<span class="op">,</span> <span class="dt">const</span> <span class="dt">int</span> n<span class="op">,</span> <span class="dt">const</span> real p<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb16-4"><a href="#cb16-4" tabindex="-1"></a>    <span class="dt">int</span> i <span class="op">=</span> get_global_id<span class="op">(</span><span class="dv">0</span><span class="op">);</span></span>
+<span id="cb16-5"><a href="#cb16-5" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>i <span class="op">&gt;=</span> n0<span class="op">)</span> <span class="cf">return</span><span class="op">;</span></span>
+<span id="cb16-6"><a href="#cb16-6" tabindex="-1"></a></span>
+<span id="cb16-7"><a href="#cb16-7" tabindex="-1"></a>    real wsum <span class="op">=</span> <span class="fl">0.0</span><span class="op">,</span> num <span class="op">=</span> <span class="fl">0.0</span><span class="op">;</span></span>
+<span id="cb16-8"><a href="#cb16-8" tabindex="-1"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> j <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> j <span class="op">&lt;</span> n<span class="op">;</span> j<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb16-9"><a href="#cb16-9" tabindex="-1"></a>        real d <span class="op">=</span> sqrt<span class="op">((</span>x0<span class="op">[</span>i<span class="op">]-</span>x<span class="op">[</span>j<span class="op">])*(</span>x0<span class="op">[</span>i<span class="op">]-</span>x<span class="op">[</span>j<span class="op">])</span> <span class="op">+</span> <span class="op">(</span>y0<span class="op">[</span>i<span class="op">]-</span>y<span class="op">[</span>j<span class="op">])*(</span>y0<span class="op">[</span>i<span class="op">]-</span>y<span class="op">[</span>j<span class="op">]));</span></span>
+<span id="cb16-10"><a href="#cb16-10" tabindex="-1"></a>        <span class="cf">if</span> <span class="op">(</span>d <span class="op">&lt;</span> <span class="fl">1e-9</span><span class="op">)</span> <span class="op">{</span> z0<span class="op">[</span>i<span class="op">]</span> <span class="op">=</span> z<span class="op">[</span>j<span class="op">];</span> <span class="cf">return</span><span class="op">;</span> <span class="op">}</span></span>
+<span id="cb16-11"><a href="#cb16-11" tabindex="-1"></a>        real w <span class="op">=</span> <span class="fl">1.0</span> <span class="op">/</span> pow<span class="op">(</span>d<span class="op">,</span> p<span class="op">);</span></span>
+<span id="cb16-12"><a href="#cb16-12" tabindex="-1"></a>        wsum <span class="op">+=</span> w<span class="op">;</span> </span>
+<span id="cb16-13"><a href="#cb16-13" tabindex="-1"></a>        num <span class="op">+=</span> w <span class="op">*</span> z<span class="op">[</span>j<span class="op">];</span></span>
+<span id="cb16-14"><a href="#cb16-14" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb16-15"><a href="#cb16-15" tabindex="-1"></a>    z0<span class="op">[</span>i<span class="op">]</span> <span class="op">=</span> num <span class="op">/</span> wsum<span class="op">;</span></span>
+<span id="cb16-16"><a href="#cb16-16" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="id_2-the-rcpp-interface-instinterfaceidw_rcppcpp">2. The Rcpp Interface (<code>inst/interface/idw_rcpp.cpp</code>)<a class="anchor" aria-label="anchor" href="#id_2-the-rcpp-interface-instinterfaceidw_rcppcpp"></a>
 </h3>
 <p>This C++ snippet manages memory allocation on the OpenCL device. Data is mapped efficiently using memory abstraction layers and handles data exchange safely without DLL locks.</p>
-<div class="sourceCode" id="cb16"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb16-1"><a href="#cb16-1" tabindex="-1"></a>NumericVector x0<span class="op">(</span>r_x0<span class="op">);</span></span>
-<span id="cb16-2"><a href="#cb16-2" tabindex="-1"></a>NumericVector y0<span class="op">(</span>r_y0<span class="op">);</span></span>
-<span id="cb16-3"><a href="#cb16-3" tabindex="-1"></a>NumericVector x<span class="op">(</span>r_x<span class="op">);</span></span>
-<span id="cb16-4"><a href="#cb16-4" tabindex="-1"></a>NumericVector y<span class="op">(</span>r_y<span class="op">);</span></span>
-<span id="cb16-5"><a href="#cb16-5" tabindex="-1"></a>NumericVector z<span class="op">(</span>r_z<span class="op">);</span></span>
-<span id="cb16-6"><a href="#cb16-6" tabindex="-1"></a></span>
-<span id="cb16-7"><a href="#cb16-7" tabindex="-1"></a><span class="dt">int</span> n0 <span class="op">=</span> x0<span class="op">.</span>size<span class="op">();</span></span>
-<span id="cb16-8"><a href="#cb16-8" tabindex="-1"></a><span class="dt">int</span> n <span class="op">=</span> x<span class="op">.</span>size<span class="op">();</span></span>
-<span id="cb16-9"><a href="#cb16-9" tabindex="-1"></a>NumericVector r_z0<span class="op">(</span>n0<span class="op">);</span></span>
-<span id="cb16-10"><a href="#cb16-10" tabindex="-1"></a></span>
-<span id="cb16-11"><a href="#cb16-11" tabindex="-1"></a><span class="co">// Allocate device memory utilizing the active device pointer</span></span>
-<span id="cb16-12"><a href="#cb16-12" tabindex="-1"></a>Memory<span class="op">&lt;</span>real<span class="op">&gt;</span> gpu_x0<span class="op">(*</span>device<span class="op">,</span> n0<span class="op">);</span></span>
-<span id="cb16-13"><a href="#cb16-13" tabindex="-1"></a>Memory<span class="op">&lt;</span>real<span class="op">&gt;</span> gpu_y0<span class="op">(*</span>device<span class="op">,</span> n0<span class="op">);</span></span>
-<span id="cb16-14"><a href="#cb16-14" tabindex="-1"></a>Memory<span class="op">&lt;</span>real<span class="op">&gt;</span> gpu_z0<span class="op">(*</span>device<span class="op">,</span> n0<span class="op">);</span></span>
-<span id="cb16-15"><a href="#cb16-15" tabindex="-1"></a>Memory<span class="op">&lt;</span>real<span class="op">&gt;</span> gpu_x<span class="op">(*</span>device<span class="op">,</span> n<span class="op">);</span></span>
-<span id="cb16-16"><a href="#cb16-16" tabindex="-1"></a>Memory<span class="op">&lt;</span>real<span class="op">&gt;</span> gpu_y<span class="op">(*</span>device<span class="op">,</span> n<span class="op">);</span></span>
-<span id="cb16-17"><a href="#cb16-17" tabindex="-1"></a>Memory<span class="op">&lt;</span>real<span class="op">&gt;</span> gpu_z<span class="op">(*</span>device<span class="op">,</span> n<span class="op">);</span></span>
-<span id="cb16-18"><a href="#cb16-18" tabindex="-1"></a></span>
-<span id="cb16-19"><a href="#cb16-19" tabindex="-1"></a><span class="co">// Populate host memory structures</span></span>
-<span id="cb16-20"><a href="#cb16-20" tabindex="-1"></a><span class="cf">for</span><span class="op">(</span><span class="dt">int</span> i<span class="op">=</span><span class="dv">0</span><span class="op">;</span> i<span class="op">&lt;</span>n0<span class="op">;</span> <span class="op">++</span>i<span class="op">)</span> <span class="op">{</span> gpu_x0<span class="op">[</span>i<span class="op">]</span> <span class="op">=</span> x0<span class="op">[</span>i<span class="op">];</span> gpu_y0<span class="op">[</span>i<span class="op">]</span> <span class="op">=</span> y0<span class="op">[</span>i<span class="op">];</span> <span class="op">}</span></span>
-<span id="cb16-21"><a href="#cb16-21" tabindex="-1"></a><span class="cf">for</span><span class="op">(</span><span class="dt">int</span> j<span class="op">=</span><span class="dv">0</span><span class="op">;</span> j<span class="op">&lt;</span>n<span class="op">;</span> <span class="op">++</span>j<span class="op">)</span>  <span class="op">{</span> gpu_x<span class="op">[</span>j<span class="op">]</span> <span class="op">=</span> x<span class="op">[</span>j<span class="op">];</span> gpu_y<span class="op">[</span>j<span class="op">]</span> <span class="op">=</span> y<span class="op">[</span>j<span class="op">];</span> gpu_z<span class="op">[</span>j<span class="op">]</span> <span class="op">=</span> z<span class="op">[</span>j<span class="op">];</span> <span class="op">}</span></span>
-<span id="cb16-22"><a href="#cb16-22" tabindex="-1"></a></span>
-<span id="cb16-23"><a href="#cb16-23" tabindex="-1"></a><span class="co">// Push buffers to the OpenCL device</span></span>
-<span id="cb16-24"><a href="#cb16-24" tabindex="-1"></a>gpu_x0<span class="op">.</span>write_to_device<span class="op">();</span> gpu_y0<span class="op">.</span>write_to_device<span class="op">();</span></span>
-<span id="cb16-25"><a href="#cb16-25" tabindex="-1"></a>gpu_x<span class="op">.</span>write_to_device<span class="op">();</span>  gpu_y<span class="op">.</span>write_to_device<span class="op">();</span> gpu_z<span class="op">.</span>write_to_device<span class="op">();</span></span>
-<span id="cb16-26"><a href="#cb16-26" tabindex="-1"></a></span>
-<span id="cb16-27"><a href="#cb16-27" tabindex="-1"></a><span class="co">// Enqueue and execute the JIT-compiled kernel</span></span>
-<span id="cb16-28"><a href="#cb16-28" tabindex="-1"></a>Kernel k<span class="op">(*</span>device<span class="op">,</span> n0<span class="op">,</span> <span class="st">"idw_kernel"</span><span class="op">,</span> gpu_x0<span class="op">,</span> gpu_y0<span class="op">,</span> gpu_z0<span class="op">,</span></span>
-<span id="cb16-29"><a href="#cb16-29" tabindex="-1"></a>         gpu_x<span class="op">,</span> gpu_y<span class="op">,</span> gpu_z<span class="op">,</span> n0<span class="op">,</span> n<span class="op">,</span> as<span class="op">&lt;</span>real<span class="op">&gt;(</span>p<span class="op">));</span></span>
-<span id="cb16-30"><a href="#cb16-30" tabindex="-1"></a>k<span class="op">.</span>run<span class="op">();</span></span>
-<span id="cb16-31"><a href="#cb16-31" tabindex="-1"></a></span>
-<span id="cb16-32"><a href="#cb16-32" tabindex="-1"></a><span class="co">// Read result matrix back to host RAM</span></span>
-<span id="cb16-33"><a href="#cb16-33" tabindex="-1"></a>gpu_z0<span class="op">.</span>read_from_device<span class="op">();</span></span>
-<span id="cb16-34"><a href="#cb16-34" tabindex="-1"></a><span class="cf">for</span><span class="op">(</span><span class="dt">int</span> i<span class="op">=</span><span class="dv">0</span><span class="op">;</span> i<span class="op">&lt;</span>n0<span class="op">;</span> <span class="op">++</span>i<span class="op">)</span> r_z0<span class="op">[</span>i<span class="op">]</span> <span class="op">=</span> gpu_z0<span class="op">[</span>i<span class="op">];</span></span>
-<span id="cb16-35"><a href="#cb16-35" tabindex="-1"></a></span>
-<span id="cb16-36"><a href="#cb16-36" tabindex="-1"></a><span class="cf">return</span> r_z0<span class="op">;</span></span></code></pre></div>
+<div class="sourceCode" id="cb17"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb17-1"><a href="#cb17-1" tabindex="-1"></a>NumericVector x0<span class="op">(</span>r_x0<span class="op">);</span></span>
+<span id="cb17-2"><a href="#cb17-2" tabindex="-1"></a>NumericVector y0<span class="op">(</span>r_y0<span class="op">);</span></span>
+<span id="cb17-3"><a href="#cb17-3" tabindex="-1"></a>NumericVector x<span class="op">(</span>r_x<span class="op">);</span></span>
+<span id="cb17-4"><a href="#cb17-4" tabindex="-1"></a>NumericVector y<span class="op">(</span>r_y<span class="op">);</span></span>
+<span id="cb17-5"><a href="#cb17-5" tabindex="-1"></a>NumericVector z<span class="op">(</span>r_z<span class="op">);</span></span>
+<span id="cb17-6"><a href="#cb17-6" tabindex="-1"></a></span>
+<span id="cb17-7"><a href="#cb17-7" tabindex="-1"></a><span class="dt">int</span> n0 <span class="op">=</span> x0<span class="op">.</span>size<span class="op">();</span></span>
+<span id="cb17-8"><a href="#cb17-8" tabindex="-1"></a><span class="dt">int</span> n <span class="op">=</span> x<span class="op">.</span>size<span class="op">();</span></span>
+<span id="cb17-9"><a href="#cb17-9" tabindex="-1"></a>NumericVector r_z0<span class="op">(</span>n0<span class="op">);</span></span>
+<span id="cb17-10"><a href="#cb17-10" tabindex="-1"></a></span>
+<span id="cb17-11"><a href="#cb17-11" tabindex="-1"></a><span class="co">// Allocate device memory utilizing the active device pointer</span></span>
+<span id="cb17-12"><a href="#cb17-12" tabindex="-1"></a>Memory<span class="op">&lt;</span>real<span class="op">&gt;</span> gpu_x0<span class="op">(*</span>device<span class="op">,</span> n0<span class="op">);</span></span>
+<span id="cb17-13"><a href="#cb17-13" tabindex="-1"></a>Memory<span class="op">&lt;</span>real<span class="op">&gt;</span> gpu_y0<span class="op">(*</span>device<span class="op">,</span> n0<span class="op">);</span></span>
+<span id="cb17-14"><a href="#cb17-14" tabindex="-1"></a>Memory<span class="op">&lt;</span>real<span class="op">&gt;</span> gpu_z0<span class="op">(*</span>device<span class="op">,</span> n0<span class="op">);</span></span>
+<span id="cb17-15"><a href="#cb17-15" tabindex="-1"></a>Memory<span class="op">&lt;</span>real<span class="op">&gt;</span> gpu_x<span class="op">(*</span>device<span class="op">,</span> n<span class="op">);</span></span>
+<span id="cb17-16"><a href="#cb17-16" tabindex="-1"></a>Memory<span class="op">&lt;</span>real<span class="op">&gt;</span> gpu_y<span class="op">(*</span>device<span class="op">,</span> n<span class="op">);</span></span>
+<span id="cb17-17"><a href="#cb17-17" tabindex="-1"></a>Memory<span class="op">&lt;</span>real<span class="op">&gt;</span> gpu_z<span class="op">(*</span>device<span class="op">,</span> n<span class="op">);</span></span>
+<span id="cb17-18"><a href="#cb17-18" tabindex="-1"></a></span>
+<span id="cb17-19"><a href="#cb17-19" tabindex="-1"></a><span class="co">// Populate host memory structures</span></span>
+<span id="cb17-20"><a href="#cb17-20" tabindex="-1"></a><span class="cf">for</span><span class="op">(</span><span class="dt">int</span> i<span class="op">=</span><span class="dv">0</span><span class="op">;</span> i<span class="op">&lt;</span>n0<span class="op">;</span> <span class="op">++</span>i<span class="op">)</span> <span class="op">{</span> gpu_x0<span class="op">[</span>i<span class="op">]</span> <span class="op">=</span> x0<span class="op">[</span>i<span class="op">];</span> gpu_y0<span class="op">[</span>i<span class="op">]</span> <span class="op">=</span> y0<span class="op">[</span>i<span class="op">];</span> <span class="op">}</span></span>
+<span id="cb17-21"><a href="#cb17-21" tabindex="-1"></a><span class="cf">for</span><span class="op">(</span><span class="dt">int</span> j<span class="op">=</span><span class="dv">0</span><span class="op">;</span> j<span class="op">&lt;</span>n<span class="op">;</span> <span class="op">++</span>j<span class="op">)</span>  <span class="op">{</span> gpu_x<span class="op">[</span>j<span class="op">]</span> <span class="op">=</span> x<span class="op">[</span>j<span class="op">];</span> gpu_y<span class="op">[</span>j<span class="op">]</span> <span class="op">=</span> y<span class="op">[</span>j<span class="op">];</span> gpu_z<span class="op">[</span>j<span class="op">]</span> <span class="op">=</span> z<span class="op">[</span>j<span class="op">];</span> <span class="op">}</span></span>
+<span id="cb17-22"><a href="#cb17-22" tabindex="-1"></a></span>
+<span id="cb17-23"><a href="#cb17-23" tabindex="-1"></a><span class="co">// Push buffers to the OpenCL device</span></span>
+<span id="cb17-24"><a href="#cb17-24" tabindex="-1"></a>gpu_x0<span class="op">.</span>write_to_device<span class="op">();</span> gpu_y0<span class="op">.</span>write_to_device<span class="op">();</span></span>
+<span id="cb17-25"><a href="#cb17-25" tabindex="-1"></a>gpu_x<span class="op">.</span>write_to_device<span class="op">();</span>  gpu_y<span class="op">.</span>write_to_device<span class="op">();</span> gpu_z<span class="op">.</span>write_to_device<span class="op">();</span></span>
+<span id="cb17-26"><a href="#cb17-26" tabindex="-1"></a></span>
+<span id="cb17-27"><a href="#cb17-27" tabindex="-1"></a><span class="co">// Enqueue and execute the JIT-compiled kernel</span></span>
+<span id="cb17-28"><a href="#cb17-28" tabindex="-1"></a>Kernel k<span class="op">(*</span>device<span class="op">,</span> n0<span class="op">,</span> <span class="st">"idw_kernel"</span><span class="op">,</span> gpu_x0<span class="op">,</span> gpu_y0<span class="op">,</span> gpu_z0<span class="op">,</span></span>
+<span id="cb17-29"><a href="#cb17-29" tabindex="-1"></a>         gpu_x<span class="op">,</span> gpu_y<span class="op">,</span> gpu_z<span class="op">,</span> n0<span class="op">,</span> n<span class="op">,</span> as<span class="op">&lt;</span>real<span class="op">&gt;(</span>p<span class="op">));</span></span>
+<span id="cb17-30"><a href="#cb17-30" tabindex="-1"></a>k<span class="op">.</span>run<span class="op">();</span></span>
+<span id="cb17-31"><a href="#cb17-31" tabindex="-1"></a></span>
+<span id="cb17-32"><a href="#cb17-32" tabindex="-1"></a><span class="co">// Read result matrix back to host RAM</span></span>
+<span id="cb17-33"><a href="#cb17-33" tabindex="-1"></a>gpu_z0<span class="op">.</span>read_from_device<span class="op">();</span></span>
+<span id="cb17-34"><a href="#cb17-34" tabindex="-1"></a><span class="cf">for</span><span class="op">(</span><span class="dt">int</span> i<span class="op">=</span><span class="dv">0</span><span class="op">;</span> i<span class="op">&lt;</span>n0<span class="op">;</span> <span class="op">++</span>i<span class="op">)</span> r_z0<span class="op">[</span>i<span class="op">]</span> <span class="op">=</span> gpu_z0<span class="op">[</span>i<span class="op">];</span></span>
+<span id="cb17-35"><a href="#cb17-35" tabindex="-1"></a></span>
+<span id="cb17-36"><a href="#cb17-36" tabindex="-1"></a><span class="cf">return</span> r_z0<span class="op">;</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="id_3-encapsulating-the-persistent-functional-cache-in-r">3. Encapsulating the Persistent Functional Cache in R<a class="anchor" aria-label="anchor" href="#id_3-encapsulating-the-persistent-functional-cache-in-r"></a>
 </h3>
 <p>In R, you stitch both files together using <code><a href="reference/oclFunction.html">oclFunction()</a></code>. The call pattern utilizes an <strong>Evaluate-in-Place</strong> pipeline via a double closure <code>()(...)</code>:</p>
-<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/4lge/OpenCLeaR" class="external-link">OpenCLeaR</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># 1. Activate your target OpenCL backend hardware (e.g., GPU)</span></span>
@@ -456,7 +462,7 @@
 <h3 id="id_4-encapsulate-the-function-in-a-r-wrapper-ready-to-be-used-in-your-library">4. Encapsulate the function in a R wrapper ready to be used in your library<a class="anchor" aria-label="anchor" href="#id_4-encapsulate-the-function-in-a-r-wrapper-ready-to-be-used-in-your-library"></a>
 </h3>
 <p>After development of your function you may use this cached IIFE function (Immediately Invoked Function Expression):</p>
-<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/numeric_version.html" class="external-link">getRversion</a></span><span class="op">(</span><span class="op">)</span> <span class="op">&gt;=</span> <span class="st">"2.15.1"</span><span class="op">)</span> <span class="op">{</span></span>
 <span>    <span class="fu">utils</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/utils/globalVariables.html" class="external-link">globalVariables</a></span><span class="op">(</span><span class="st">".idw_ocl_internal"</span><span class="op">)</span></span>
 <span><span class="op">}</span></span>
@@ -499,7 +505,7 @@
 <h3 id="running-the-example">Running the example<a class="anchor" aria-label="anchor" href="#running-the-example"></a>
 </h3>
 <p>Use some randomly pregenerated <code>xi</code> and <code>yi</code> values in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,1]</annotation></semantics></math>:</p>
-<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">xi</span> <span class="op">&lt;-</span></span>
 <span>    <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.11033510020934045</span>, <span class="fl">0.53979828581213951</span>, <span class="fl">0.5712338974699378</span>,</span>
 <span>      <span class="fl">0.61895154695957899</span>, <span class="fl">0.71485369349829853</span>, <span class="fl">0.1233005786780268</span>,</span>
@@ -553,7 +559,7 @@
 \left(-\frac{(9x-7)^{2}+(9y-3)^{2}}{4}\right)-\frac{1}{5}\exp
 \left(-(9x-4)^{2}-(9y-7)^{2}\right) </annotation></semantics></math></p>
 <p>at <code>(xi,yi)</code> values:</p>
-<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fi</span> <span class="op">&lt;-</span></span>
 <span>    <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.66703396196349263</span>, <span class="fl">0.43745237092621297</span>, <span class="fl">0.43284780743091933</span>,</span>
 <span>      <span class="fl">0.53063044551192828</span>, <span class="fl">0.28856563372859201</span>, <span class="fl">0.26711209832820537</span>,</span>
@@ -578,7 +584,7 @@
 <span>      <span class="fl">0.35460776764178753</span>, <span class="fl">0.4243117639766259</span>, <span class="fl">0.45000821385187068</span>,</span>
 <span>      <span class="fl">0.25924060651283404</span><span class="op">)</span></span></code></pre></div>
 <p>Generate grid matrices from <code>xi</code> and <code>yi</code></p>
-<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">x</span><span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="fl">0</span>,<span class="fl">1</span>,by<span class="op">=</span><span class="fl">0.001</span><span class="op">)</span></span>
 <span><span class="va">nx</span><span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span>
 <span><span class="va">y</span><span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="fl">0</span>,<span class="fl">1</span>,by<span class="op">=</span><span class="fl">0.001</span><span class="op">)</span></span>
@@ -586,11 +592,11 @@
 <span><span class="va">xm</span><span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="va">x</span>,<span class="va">ny</span><span class="op">)</span>,nrow<span class="op">=</span><span class="va">nx</span>,ncol<span class="op">=</span><span class="va">ny</span>,byrow<span class="op">=</span><span class="cn">FALSE</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">ym</span><span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="va">y</span>,<span class="va">nx</span><span class="op">)</span>,nrow<span class="op">=</span><span class="va">nx</span>,ncol<span class="op">=</span><span class="va">ny</span>,byrow<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <p>Finally run the OpenCL kernel:</p>
-<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">res</span> <span class="op">=</span> <span class="fu">idw_gpu</span><span class="op">(</span><span class="va">xm</span>,<span class="va">ym</span>,<span class="va">xi</span>,<span class="va">yi</span>,<span class="va">fi</span>,<span class="fl">1.0</span><span class="op">)</span></span>
 <span><span class="va">res</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="va">res</span>,<span class="va">nx</span>,<span class="va">ny</span><span class="op">)</span></span></code></pre></div>
 <p>Result:</p>
-<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/image.html" class="external-link">image</a></span><span class="op">(</span><span class="va">x</span>,<span class="va">y</span>,<span class="va">res</span><span class="op">)</span></span></code></pre></div>
 <div class="float">
 <img src="reference/figures/idw_example.png" title="Inverse Distance Interpolation" alt="Inverse Distance Interpolation"><div class="figcaption">Inverse Distance Interpolation</div>
