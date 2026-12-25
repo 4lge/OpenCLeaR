@@ -11,7 +11,6 @@
  *   `wls_gls_fit`, `ls_poly_fit`, `rmvnorm`).
  * - **C++ Host Wrapper:** See the **Classes** tab (`Device`, `Memory`, `Kernel`)
  *   for the host-side OpenCL execution layer.
-  * @note User-facing macro: call rnorm() instead (automatically injects `RNG_ARGS`).
  */
 
 /**
@@ -445,7 +444,7 @@ static inline real pnorm(real x, real mean, real sd) {
  * for initial estimation across central and tail regions, followed by up to 8 Newton-Raphson
  * refinement steps using `pnorm` and `dnorm`.
  *
- * @param p     Probability level in.
+ * @param p     Probability level in @f$[0, 1]@f$.
  * @param mu    Mean parameter (@f$ \mu @f$).
  * @param sigma Standard deviation (@f$ \sigma @f$, strictly positive).
  * @return Quantile x such that P(X <= x) = p.
@@ -561,7 +560,6 @@ static inline real rnorm_internal(__private real mu, __private real sigma,
  * @param min Lower bound a.
  * @param max Upper bound b (must satisfy min < max).
  * @return 1 / (b - a) if a <= x <= b, otherwise 0.0.
-  * @note User-facing macro: call runif() instead (automatically injects `RNG_ARGS`).
  */
 static inline real dunif(real x, real min, real max) {
   if (x < min || x > max || min >= max) return (real)0.0f;
@@ -585,7 +583,7 @@ static inline real punif(real q, real min, real max) {
 /**
  * @brief Quantile function (inverse CDF) of the continuous Uniform distribution.
  *
- * @param p   Probability level in.
+ * @param p   Probability level in @f$[0, 1]@f$.
  * @param min Lower bound a.
  * @param max Upper bound b (must satisfy min < max).
  * @return Quantile a + p * (b - a), or NAN for invalid arguments.
@@ -602,7 +600,7 @@ static inline real qunif(real p, real min, real max) {
  * @param max           Upper bound b (must satisfy min < max).
  * @param RNG_PROTOTYPE Generator state arguments injected by macro.
  * @return Pseudo-random draw from U(a, b), or NAN if min >= max.
-  * @note User-facing macro: call runif() instead (automatically injects `RNG_ARGS`).
+ * @note User-facing macro: call runif() instead (automatically injects `RNG_ARGS`).
  * @see runif()
  */
 static inline real runif_internal(real min, real max, RNG_PROTOTYPE) {
@@ -627,7 +625,6 @@ static inline real runif_internal(real min, real max, RNG_PROTOTYPE) {
  * @param x      Non-negative integer quantile k.
  * @param lambda Mean and variance parameter (@f$ \lambda @f$, non-negative).
  * @return Probability mass P(X = x), or 0.0 for non-integer or negative x.
-  * @note User-facing macro: call rexp() instead (automatically injects `RNG_ARGS`).
  */
 static inline real dpois(real x, real lambda) {
   if (lambda < (real)0.0f || x < (real)0.0f) return (real)0.0f;
@@ -643,7 +640,7 @@ static inline real dpois(real x, real lambda) {
 /**
  * @brief Cumulative distribution function (CDF) of the Poisson distribution.
  *
- * Computes the lower tail sum \sum_{i=0}^{\lfloor q \rfloor} P(X = i) directly in log-space.
+ * Computes the lower tail sum @f$ \sum_{i=0}^{\lfloor q \rfloor} P(X = i) @f$ directly in log-space.
  *
  * @param q      Quantile threshold.
  * @param lambda Mean parameter (@f$ \lambda @f$, non-negative).
@@ -667,9 +664,9 @@ static inline real ppois(real q, real lambda) {
  * @brief Quantile function (inverse CDF) of the Poisson distribution.
  *
  * Uses sequential upward summation of PMF terms via the recurrence
- * p_k = p_{k-1} * (@f$ \lambda @f$ / k) until the cumulative sum reaches p - @f$ \epsilon @f$.
+ * @f$p_k = p_{k-1} * ( \lambda / k)  @f$ until the cumulative sum reaches p - @f$ \epsilon @f$.
  *
- * @param p      Probability level in.
+ * @param p      Probability level in @f$[0, 1]@f$.
  * @param lambda Mean parameter (@f$ \lambda @f$, non-negative).
  * @return Smallest integer k such that P(X <= k) >= p, or -1 for invalid inputs.
  */
@@ -705,7 +702,7 @@ static inline int qpois(real p, real lambda) {
  * @par References:
  *   - Knuth, D. E. (1997). The Art of Computer Programming, Volume 2: Seminumerical
  *     Algorithms (3rd ed.). Addison-Wesley, Section 3.4.1, Algorithm Q.
-  * @note User-facing macro: call rpois() instead (automatically injects `RNG_ARGS`).
+ * @note User-facing macro: call rpois() instead (automatically injects `RNG_ARGS`).
  * @see rpois()
  */
 static inline int rpois_internal(real lambda, RNG_PROTOTYPE) {
@@ -735,12 +732,12 @@ static inline int rpois_internal(real lambda, RNG_PROTOTYPE) {
 /**
  * @brief Probability mass function (PMF) of the Binomial distribution.
  *
- * Evaluates @f$ \choose{n}{k} @f$ p^k (1-p)^{n-k} in log-space using `lgamma` to prevent
- * integer and floating-point overflow for large n.
+ * Evaluates @f$ \binom{n}{k}  p^k (1-p)^{n-k} @f$ in log-space using `lgamma` to prevent
+ * integer and floating-point overflow for large @f$ n @f$.
  *
  * @param x Non-negative integer number of successes k.
  * @param n Number of independent Bernoulli trials (non-negative integer).
- * @param p Probability of success on each trial in.
+ * @param p Probability of success on each trial in @f$[0, 1]@f$.
  * @return Probability mass P(X = x), or 0.0 for invalid or non-integer arguments.
  */
 static inline real dbinom(real x, int n, real p) {
@@ -758,7 +755,7 @@ static inline real dbinom(real x, int n, real p) {
 /**
  * @brief Cumulative distribution function (CDF) of the Binomial distribution.
  *
- * Computes the lower tail sum \sum_{i=0}^{\lfloor q \rfloor} @f$ \binom{n}{i} @f$ p^i (1-p)^{n-i}.
+ * Computes the lower tail sum @f$ \sum_{i=0}^{\lfloor q \rfloor} \binom{n}{i}  p^i (1-p)^{n-i} @f$.
  *
  * @param q Quantile threshold.
  * @param n Number of trials (non-negative integer).
@@ -784,7 +781,7 @@ static inline real pbinom(real q, int n, real p) {
  * Performs sequential upward summation of `dbinom` terms until the cumulative
  * probability reaches or exceeds `prob`.
  *
- * @param prob Probability level in.
+ * @param prob Probability level in @f$[0, 1]@f$.
  * @param n    Number of trials (non-negative integer).
  * @param p    Success probability in.
  * @return Smallest integer k such that P(X <= k) >= prob.
@@ -817,7 +814,7 @@ static inline int qbinom(real prob, int n, real p) {
  * @par References:
  *   - Devroye, L. (1986). Non-Uniform Random Variate Generation. Springer-Verlag,
  *     Chapter 10, Section 4 (Waiting Time / Bernoulli Sum Method).
-  * @note User-facing macro: call rbinom() instead (automatically injects `RNG_ARGS`).
+ * @note User-facing macro: call rbinom() instead (automatically injects `RNG_ARGS`).
  * @see rbinom()
  */
 static inline int rbinom_internal(int n, real p, RNG_PROTOTYPE) {
@@ -868,7 +865,7 @@ static inline real pexp(real q, real rate) {
 /**
  * @brief Quantile function (inverse CDF) of the Exponential distribution.
  *
- * @param p    Probability level in.
+ * @param p    Probability level in @f$[0, 1]@f$.
  * @param rate Rate parameter (@f$ \lambda @f$, strictly positive).
  * @return Quantile -log(1 - p) / @f$ \lambda @f$.
  */
@@ -889,7 +886,7 @@ static inline real qexp(real p, real rate) {
  * @par References:
  *   - Devroye, L. (1986). Non-Uniform Random Variate Generation. Springer-Verlag,
  *     Chapter 2, Section 2 (Inversion Method).
-  * @note User-facing macro: call rexp() instead (automatically injects `RNG_ARGS`).
+ * @note User-facing macro: call rexp() instead (automatically injects `RNG_ARGS`).
  * @see rexp()
  */
 static inline real rexp_internal(real rate, RNG_PROTOTYPE) {
@@ -913,9 +910,8 @@ static inline real rexp_internal(real rate, RNG_PROTOTYPE) {
  * Evaluated via `exp(k * log(1 - p))` for numerical stability.
  *
  * @param x    Non-negative integer number of failures k.
- * @param prob Probability of success on each trial in (0, 1].
+ * @param prob Probability of success on each trial in @f$(0, 1]@f$.
  * @return Probability mass P(X = x), or 0.0 for invalid or non-integer arguments.
-  * @note User-facing macro: call rgamma() instead (automatically injects `RNG_ARGS`).
  */
 static inline real dgeom(real x, real prob) {
   if (prob <= (real)0.0f || prob > (real)1.0f || x < (real)0.0f) return (real)0.0f;
@@ -929,10 +925,10 @@ static inline real dgeom(real x, real prob) {
 /**
  * @brief Cumulative distribution function (CDF) of the Geometric distribution.
  *
- * Computes P(X <= q) = 1 - (1 - p)^{\lfloor q \rfloor + 1}.
+ * Computes @f$ P(X <= q) = 1 - (1 - p)^{\lfloor q \rfloor + 1} @f$ .
  *
  * @param q    Quantile threshold.
- * @param prob Probability of success on each trial in (0, 1].
+ * @param prob Probability of success on each trial in @f$(0, 1]@f$.
  * @return Cumulative probability P(X <= q).
  */
 static inline real pgeom(real q, real prob) {
@@ -949,10 +945,11 @@ static inline real pgeom(real q, real prob) {
  *
  * Uses R's exact analytical inversion formula `ceil(log(1 - p) / log(1 - prob) - eps) - 1`,
  * subtracting `GPGPU_EPSILON` to guard against floating-point rounding upward on exact
- * integer boundaries.
+ * integer boundaries taking into account the floating point precision of the present
+ * OpenCL device.
  *
- * @param p    Probability level in.
- * @param prob Probability of success on each trial in (0, 1].
+ * @param p    Probability level in @f$[0, 1]@f$.
+ * @param prob Probability of success on each trial in @f$(0, 1]@f$.
  * @return Smallest integer k such that P(X <= k) >= p, or -1 for invalid arguments.
  * @par References:
  *   - R Core Team. R `src/nmath/qgeom.c` discrete inversion formula.
@@ -963,10 +960,11 @@ static inline int qgeom(real p, real prob) {
   if (p == (real)1.0f) return 2147483647; // INT_MAX for p = 1
   if (prob == (real)1.0f) return 0;
 
-  // THE ORIGINAL R-CORE ALGORITHM (From src/nmath/qgeom.c):
-  // R uses: ceil(log(1 - p) / log(1 - prob) - 1e-7) - 1;
-  // The subtracted GPGPU_EPSILON prevents exact integer boundaries 
-  // incorrectly rounded up due to GPU bit inaccuracies.
+  // THE ORIGINAL R-CORE ALGORITHM (From src/nmath/qgeom.c): R uses:
+  // ceil(log(1 - p) / log(1 - prob) - 1e-7) - 1; The subtracted
+  // GPGPU_EPSILON prevents exact integer boundaries incorrectly
+  // rounded up due to GPU bit inaccuracies taking into account the
+  // floating point precision of the present OpenCL device
   
   real num = log((real)1.0f - p);
   real denom = log((real)1.0f - prob);
@@ -988,7 +986,7 @@ static inline int qgeom(real p, real prob) {
  * @par References:
  *   - Devroye, L. (1986). Non-Uniform Random Variate Generation. Springer-Verlag,
  *     Chapter 10, Section 2.1 (Geometric Variates by Truncation of Exponential).
-  * @note User-facing macro: call rgeom() instead (automatically injects `RNG_ARGS`).
+ * @note User-facing macro: call rgeom() instead (automatically injects `RNG_ARGS`).
  * @see rgeom()
  */
 static inline int rgeom_internal(real prob, RNG_PROTOTYPE) {
@@ -1000,7 +998,7 @@ static inline int rgeom_internal(real prob, RNG_PROTOTYPE) {
   return (int)(floor(log((real)1.0f - u) / log((real)1.0f - prob)));
 }
 
-// 🎯 The macro hides the MT variables for the kernel call
+// The macro hides the MT variables for the kernel call
 /** @brief User-facing RNG macro for rgeom() (recommended). @details Wraps rgeom_internal() and automatically injects `RNG_ARGS`. @see rgeom_internal() */
 #define rgeom(prob) rgeom_internal((prob), RNG_ARGS)
 
@@ -1013,7 +1011,7 @@ static inline int rgeom_internal(real prob, RNG_PROTOTYPE) {
  * @brief Probability mass function (PMF) of the Negative Binomial distribution.
  *
  * Models the number of failures k before `size` successes occur:
- * P(X = k) = @f$ \frac{\Gamma(k + r)}{\Gamma(k + 1)\Gamma(r)} @f$ p^r (1 - p)^k,
+ * @f$ P(X = k) =  \frac{\Gamma(k + r)}{\Gamma(k + 1)\Gamma(r)}  p^r (1 - p)^k @f$,
  * evaluated in log-space via `lgamma`.
  *
  * @param x    Non-negative integer number of failures k.
@@ -1034,7 +1032,7 @@ static inline real dnbinom(real x, int size, real prob) {
 /**
  * @brief Cumulative distribution function (CDF) of the Negative Binomial distribution.
  *
- * Computes the lower tail sum \sum_{i=0}^{\lfloor q \rfloor} P(X = i).
+ * Computes the lower tail sum @f$ \sum_{i=0}^{\lfloor q \rfloor} P(X = i) @f$.
  *
  * @param q    Quantile threshold.
  * @param size Target number of successes r (strictly positive).
@@ -1059,7 +1057,7 @@ static inline real pnbinom(real q, int size, real prob) {
  * Uses sequential upward summation of `dnbinom` terms until the cumulative sum reaches `p`,
  * bounded at 100,000 iterations as a GPU safety guard.
  *
- * @param p    Probability level in.
+ * @param p    Probability level in @f$[0, 1]@f$.
  * @param size Target number of successes r (strictly positive).
  * @param prob Probability of success in (0, 1].
  * @return Smallest integer k such that P(X <= k) >= p.
@@ -1091,7 +1089,7 @@ static inline int qnbinom(real p, int size, real prob) {
  * @par References:
  *   - Devroye, L. (1986). Non-Uniform Random Variate Generation. Springer-Verlag,
  *     Chapter 3, Section 2 (Sequential Inversion for Discrete Distributions).
-  * @note User-facing macro: call rnbinom() instead (automatically injects `RNG_ARGS`).
+ * @note User-facing macro: call rnbinom() instead (automatically injects `RNG_ARGS`).
  * @see rnbinom()
  */
 static inline int rnbinom_internal(int size, real prob, RNG_PROTOTYPE) {
@@ -1120,7 +1118,7 @@ static inline int rnbinom_internal(int size, real prob, RNG_PROTOTYPE) {
  *
  * Models the probability of drawing x white balls in k draws without replacement
  * from an urn containing m white and n black balls:
- * P(X = x) = @f$ \frac{\binom{m}{x} @f$@f$ \binom{n}{k-x} @f$}{@f$ \binom{m+n}{k} @f$},
+ * @f$ P(X = x) =  \frac{\binom{m}{x}  \binom{n}{k-x}}{\binom{m+n}{k} }@f$,
  * evaluated via `lgamma` to prevent combinatorial overflow.
  *
  * @param x Non-negative integer number of white balls drawn.
@@ -1144,7 +1142,7 @@ static inline real dhyper(real x, int m, int n, int k) {
 /**
  * @brief Cumulative distribution function (CDF) of the Hypergeometric distribution.
  *
- * Computes the lower tail sum \sum_{i=0}^{\min(\lfloor q \rfloor, m, k)} P(X = i).
+ * Computes the lower tail sum @f$ \sum_{i=0}^{\min(\lfloor q \rfloor, m, k)} P(X = i)@f$.
  *
  * @param q Quantile threshold.
  * @param m Number of white balls in the urn.
@@ -1170,7 +1168,7 @@ static inline real phyper(real q, int m, int n, int k) {
  * Performs sequential upward summation of `dhyper` terms until the cumulative
  * probability reaches or exceeds `p`.
  *
- * @param p Probability level in.
+ * @param p Probability level in @f$[0, 1]@f$.
  * @param m Number of white balls in the urn.
  * @param n Number of black balls in the urn.
  * @param k Number of balls drawn.
@@ -1203,7 +1201,7 @@ static inline int qhyper(real p, int m, int n, int k) {
  * @par References:
  *   - Devroye, L. (1986). Non-Uniform Random Variate Generation. Springer-Verlag,
  *     Chapter 10, Section 6.1 (Direct Urn Simulation for Hypergeometric Variates).
-  * @note User-facing macro: call rhyper() instead (automatically injects `RNG_ARGS`).
+ * @note User-facing macro: call rhyper() instead (automatically injects `RNG_ARGS`).
  * @see rhyper()
  */
 static inline int rhyper_internal(int m, int n, int k, RNG_PROTOTYPE) {
@@ -1231,7 +1229,7 @@ static inline int rhyper_internal(int m, int n, int k, RNG_PROTOTYPE) {
 /**
  * @brief Probability density function (PDF) of the Gamma distribution (shape-rate parameterization).
  *
- * Evaluates f(x; @f$ \alpha @f$, @f$ \beta @f$) = @f$ \frac{\beta^\alpha}{\Gamma(\alpha)} @f$ x^{@f$ \alpha @f$ - 1} e^{-@f$ \beta @f$ x}
+ * Evaluates @f$ f(x; \alpha, \beta ) = \frac{\beta^\alpha}{\Gamma(\alpha)} x^{ \alpha  - 1} e^{- \beta  x}@f$
  * in log-space via `lgamma` to prevent numerical overflow.
  *
  * @param x     Quantile at which to evaluate the density (non-negative).
@@ -1254,8 +1252,8 @@ static inline real dgamma(real x, real shape, real rate) {
 /**
  * @brief Cumulative distribution function (CDF) of the Gamma distribution.
  *
- * Computes the regularized lower incomplete gamma function P(@f$ \alpha @f$, @f$ \beta @f$ q) using
- * power series expansion: P(a, x) = e^{-x} x^a \sum_{k=0}^{\infty} @f$ \frac{x^k}{\Gamma(a + k + 1)} @f$.
+ * Computes the regularized lower incomplete gamma function @f$ P( \alpha, \beta q)@f$ using
+ * power series expansion: @f$P(a, x) = e^{-x} x^a \sum_{k=0}^{\infty} \frac{x^k}{\Gamma(a + k + 1)} @f$.
  *
  * @param q     Quantile threshold.
  * @param shape Shape parameter @f$ \alpha @f$ (strictly positive).
@@ -1321,7 +1319,7 @@ static inline real pgamma(real q, real shape, real rate) {
  * Computes an initial guess via the Wilson-Hilferty cube-root normal transformation
  * followed by up to 10 Newton-Raphson iterations using `pgamma` and `dgamma`.
  *
- * @param p     Probability level in.
+ * @param p     Probability level in @f$[0, 1]@f$.
  * @param shape Shape parameter @f$ \alpha @f$ (strictly positive).
  * @param rate  Rate parameter @f$ \beta @f$ (strictly positive).
  * @return Quantile x such that P(X <= x) = p.
@@ -1359,7 +1357,7 @@ static inline real qgamma(real p, real shape, real rate) {
  *
  * Uses Marsaglia & Tsang's (2000) squeeze acceptance-rejection transformation for shape >= 1.
  * For shape below 1, applies the recursion-free Ahrens-Dieter shape boost (@f$ \alpha @f$ + 1) scaled
- * by U^{1/@f$ \alpha @f$} to adhere to OpenCL C's no-recursion constraint.
+ * by @f$ U^{1/ \alpha} @f$ to adhere to OpenCL C's no-recursion constraint.
  *
  * @param shape         Shape parameter @f$ \alpha @f$ (strictly positive).
  * @param rate          Rate parameter @f$ \beta @f$ (strictly positive).
@@ -1432,13 +1430,12 @@ static inline real rgamma_internal(real shape, real rate, RNG_PROTOTYPE) {
 /**
  * @brief Probability density function (PDF) of the Weibull distribution.
  *
- * Evaluates f(x; k, @f$ \lambda @f$) = (k / @f$ \lambda @f$) * (x / @f$ \lambda @f$)^{k - 1} * exp(-(x / @f$ \lambda @f$)^k).
+ * Evaluates  @f$ f(x; k,\lambda) = (k / \lambda) * (x / \lambda)^{k - 1} * exp(-(x / \lambda )^k) @f$.
  *
  * @param x     Quantile at which to evaluate the density (non-negative).
  * @param shape Shape parameter k (strictly positive).
  * @param scale Scale parameter @f$ \lambda @f$ (strictly positive).
  * @return Density value f(x; k, @f$ \lambda @f$).
-  * @note User-facing macro: call rweibull() instead (automatically injects `RNG_ARGS`).
  */
 static inline real dweibull(real x, real shape, real scale) {
   if (shape <= (real)0.0f || scale <= (real)0.0f || x < (real)0.0f) return (real)0.0f;
@@ -1454,7 +1451,7 @@ static inline real dweibull(real x, real shape, real scale) {
 /**
  * @brief Cumulative distribution function (CDF) of the Weibull distribution.
  *
- * Computes F(q; k, @f$ \lambda @f$) = 1 - exp(-(q / @f$ \lambda @f$)^k) for non-negative q.
+ * Computes  @f$ F(q; k, \lambda ) = 1 - exp(-(q / \lambda)^k) @f$  for non-negative q.
  *
  * @param q     Quantile threshold.
  * @param shape Shape parameter k (strictly positive).
@@ -1472,7 +1469,7 @@ static inline real pweibull(real q, real shape, real scale) {
  *
  * Computes Q(p; k, @f$ \lambda @f$) = @f$ \lambda @f$ * (-log(1 - p))^{1 / k}.
  *
- * @param p     Probability level in.
+ * @param p     Probability level in @f$[0, 1]@f$.
  * @param shape Shape parameter k (strictly positive).
  * @param scale Scale parameter @f$ \lambda @f$ (strictly positive).
  * @return Quantile x such that P(X <= x) = p.
@@ -1496,7 +1493,7 @@ static inline real qweibull(real p, real shape, real scale) {
  * @par References:
  *   - Devroye, L. (1986). Non-Uniform Random Variate Generation. Springer-Verlag,
  *     Chapter 9, Section 1 (Inversion Method for Weibull Variates).
-  * @note User-facing macro: call rweibull() instead (automatically injects `RNG_ARGS`).
+ * @note User-facing macro: call rweibull() instead (automatically injects `RNG_ARGS`).
  * @see rweibull()
  */
 static inline real rweibull_internal(real shape, real scale, RNG_PROTOTYPE) {
@@ -1517,12 +1514,11 @@ static inline real rweibull_internal(real shape, real scale, RNG_PROTOTYPE) {
 /**
  * @brief Probability density function (PDF) of the Chi-Squared distribution.
  *
- * Parameterized via the Gamma equivalence: @f$ \chi^2 @f$(@f$ \nu @f$) \equiv Gamma(shape = @f$ \nu @f$/2, rate = 1/2).
+ * Parameterized via the Gamma equivalence: @f$ \chi^2 (\nu ) \equiv Gamma(shape =  \nu /2, rate = 1/2)@f$.
  *
  * @param x  Quantile at which to evaluate the density (non-negative).
  * @param df Degrees of freedom @f$ \nu @f$ (positive integer).
  * @return Density value f(x; @f$ \nu @f$).
-  * @note User-facing macro: call rchisq() instead (automatically injects `RNG_ARGS`).
  */
 static inline real dchisq(real x, int df) {
   if (df <= 0) return (real)0.0f;
@@ -1549,7 +1545,7 @@ static inline real pchisq(real q, int df) {
  *
  * Evaluated via `qgamma(p, df * 0.5, 0.5)`.
  *
- * @param p  Probability level in.
+ * @param p  Probability level in @f$[0, 1]@f$.
  * @param df Degrees of freedom @f$ \nu @f$ (positive integer).
  * @return Quantile x such that P(X <= x) = p.
  */
@@ -1566,7 +1562,7 @@ static inline real qchisq(real p, int df) {
  * @param df            Degrees of freedom @f$ \nu @f$ (positive integer).
  * @param RNG_PROTOTYPE Generator state arguments injected by macro.
  * @return Pseudo-random draw from @f$ \chi^2 @f$(@f$ \nu @f$).
-  * @note User-facing macro: call rchisq() instead (automatically injects `RNG_ARGS`).
+ * @note User-facing macro: call rchisq() instead (automatically injects `RNG_ARGS`).
  * @see rchisq()
  */
 static inline real rchisq_internal(int df, RNG_PROTOTYPE) {
@@ -1586,14 +1582,13 @@ static inline real rchisq_internal(int df, RNG_PROTOTYPE) {
 /**
  * @brief Probability density function (PDF) of the Inverse-Gamma distribution.
  *
- * Evaluates f(x; @f$ \alpha @f$, @f$ \beta @f$) = @f$ \frac{\beta^\alpha}{\Gamma(\alpha)} @f$ x^{-@f$ \alpha @f$ - 1} e^{-@f$ \beta @f$ / x}
+ * Evaluates @f$ f(x;  \alpha, \beta) = \frac{\beta^\alpha}{\Gamma(\alpha)} x^{- \alpha  - 1} e^{- \beta  / x}@f$
  * in log-space via `lgamma`.
  *
  * @param x     Quantile at which to evaluate the density (strictly positive).
  * @param shape Shape parameter @f$ \alpha @f$ (strictly positive).
  * @param rate  Rate/scale parameter @f$ \beta @f$ (strictly positive, where X = 1/Y, Y ~ Gamma(@f$ \alpha @f$, @f$ \beta @f$)).
  * @return Density value f(x; @f$ \alpha @f$, @f$ \beta @f$).
-  * @note User-facing macro: call rinvgamma() instead (automatically injects `RNG_ARGS`).
  */
 
 static inline real dinvgamma(const real x, const real shape, const real rate) {
@@ -1606,7 +1601,7 @@ static inline real dinvgamma(const real x, const real shape, const real rate) {
  * @brief Cumulative distribution function (CDF) of the Inverse-Gamma distribution.
  *
  * Evaluated via the upper incomplete gamma identity:
- * F_{InvGamma}(x; @f$ \alpha @f$, @f$ \beta @f$) = 1 - F_{Gamma}(1/x; @f$ \alpha @f$, @f$ \beta @f$).
+ * @f$ F_{InvGamma}(x;  \alpha , \beta ) = 1 - F_{Gamma}(1/x; \alpha,  \beta)@f$.
  *
  * @param x     Quantile threshold (strictly positive).
  * @param shape Shape parameter @f$ \alpha @f$ (strictly positive).
@@ -1621,9 +1616,9 @@ static inline real pinvgamma(const real x, const real shape, const real rate) {
 /**
  * @brief Quantile function (inverse CDF) of the Inverse-Gamma distribution.
  *
- * Evaluated via Q_{InvGamma}(p; @f$ \alpha @f$, @f$ \beta @f$) = 1 / Q_{Gamma}(1 - p; @f$ \alpha @f$, @f$ \beta @f$).
+ * Evaluated via @f$Q_{InvGamma}(p; \alpha, \beta) = 1 / Q_{Gamma}(1 - p; \alpha, \beta)@f$.
  *
- * @param p     Probability level in.
+ * @param p     Probability level in @f$[0, 1]@f$.
  * @param shape Shape parameter @f$ \alpha @f$ (strictly positive).
  * @param rate  Rate/scale parameter @f$ \beta @f$ (strictly positive).
  * @return Quantile x such that P(X <= x) = p.
@@ -1645,7 +1640,7 @@ static inline real qinvgamma(const real p, const real shape, const real rate) {
  * @param rate          Rate/scale parameter @f$ \beta @f$ (strictly positive).
  * @param RNG_PROTOTYPE Generator state arguments injected by macro.
  * @return Pseudo-random draw from InvGamma(@f$ \alpha @f$, @f$ \beta @f$).
-  * @note User-facing macro: call rinvgamma() instead (automatically injects `RNG_ARGS`).
+ * @note User-facing macro: call rinvgamma() instead (automatically injects `RNG_ARGS`).
  * @see rinvgamma()
  */
 static inline real rinvgamma_internal(const real shape, const real rate, RNG_PROTOTYPE) {
@@ -1662,22 +1657,21 @@ static inline real rinvgamma_internal(const real shape, const real rate, RNG_PRO
 // ===============================================================================
 
 /**
- * @brief Regularized incomplete beta function I_x(a, b) via modified Lentz's method.
+ * @brief Regularized incomplete beta function @f$I_x(a, b)@f$ via modified Lentz's method.
  *
- * Evaluates the continued fraction representation of I_x(a, b) completely iteratively
+ * Evaluates the continued fraction representation of @f$I_x(a, b)@f$ completely iteratively
  * (recursion-free for OpenCL C compatibility), using the symmetry relation
- * I_x(a, b) = 1 - I_{1-x}(b, a) when x exceeds (a + 1) / (a + b + 2) for rapid convergence.
+ * @f$I_x(a, b) = 1 - I_{1-x}(b, a)@f$ when x exceeds @f$(a + 1) / (a + b + 2) @f$ for rapid convergence.
  *
- * @param x Upper limit of integration in.
+ * @param x Upper limit of integration in @f$[0, 1]@f$.
  * @param a First positive shape parameter (strictly positive).
  * @param b Second positive shape parameter (strictly positive).
- * @return Regularized incomplete beta value I_x(a, b) in.
+ * @return Regularized incomplete beta value @f$I_x(a, b)@f$ in @f$[0, 1]@f$.
  * @par References:
  *   - Lentz, W. J. (1976). "Generating Bessel functions in Mie scattering calculations
  *     using continued fractions". Applied Optics, 15(3), 668-671.
  *   - Press, W. H., Teukolsky, S. A., Vetterling, W. T., & Flannery, B. P. (2007).
  *     Numerical Recipes: The Art of Scientific Computing (3rd ed.), Section 6.4 ("betacf").
-  * @note User-facing macro: call rbeta() instead (automatically injects `RNG_ARGS`).
  */
 static inline real core_incomplete_beta(real x, real a, real b) {
   if (x <= (real)0.0f) return (real)0.0f;
@@ -1758,9 +1752,9 @@ static inline real core_incomplete_beta(real x, real a, real b) {
 /**
  * @brief Probability density function (PDF) of the Beta distribution.
  *
- * Evaluates f(x; a, b) = @f$ \frac{x^{a-1}(1-x)^{b-1}}{B(a, b)} @f$ in log-space via `lgamma`.
+ * Evaluates @f$ f(x; a, b) =  \frac{x^{a-1}(1-x)^{b-1}}{B(a, b)} @f$ in log-space via `lgamma`.
  *
- * @param x      Quantile in.
+ * @param x      Quantile in @f$[0, 1]@f$.
  * @param shape1 First shape parameter a (strictly positive).
  * @param shape2 Second shape parameter b (strictly positive).
  * @return Density value f(x; a, b).
@@ -1794,10 +1788,10 @@ static inline real pbeta(real q, real shape1, real shape2) {
  * starting from the distribution mean a / (a + b) to guarantee convergence across both
  * FP32 and FP64 hardware.
  *
- * @param p      Probability level in.
+ * @param p      Probability level in @f$[0, 1]@f$.
  * @param shape1 First shape parameter a (strictly positive).
  * @param shape2 Second shape parameter b (strictly positive).
- * @return Quantile x in [0, 1] such that I_x(a, b) = p.
+ * @return Quantile x in @f$[0, 1]@f$ such that @f$I_x(a, b) = p@f$.
  * @par References:
  *   - Press, W. H., Teukolsky, S. A., Vetterling, W. T., & Flannery, B. P. (2007).
  *     Numerical Recipes (3rd ed.), Section 9.4 ("rtsafe" Safeguarded Newton-Raphson).
@@ -1863,7 +1857,7 @@ static inline real qbeta(real p, real shape1, real shape2) {
 /**
  * @brief Generates a Beta-distributed pseudo-random variate via ratio of Gamma variates.
  *
- * Draws Y_1 ~ Gamma(a, 1) and Y_2 ~ Gamma(b, 1) and computes Y_1 / (Y_1 + Y_2).
+ * Draws @f$Y_1@f$ ~ Gamma(a, 1) and @f$Y_2@f$ ~ Gamma(b, 1) and computes @f$\frac{Y_1}{Y_1 + Y_2}@f$.
  *
  * @param shape1        First shape parameter a > 0.
  * @param shape2        Second shape parameter b > 0.
@@ -1892,13 +1886,12 @@ static inline real rbeta_internal(real shape1, real shape2, RNG_PROTOTYPE) {
 /**
  * @brief Probability density function (PDF) of the Student's t-distribution.
  *
- * Evaluates f(x; @f$ \nu @f$) = @f$ \frac{\Gamma((\nu+1)/2)}{\sqrt{\nu\pi}\Gamma(\nu/2)} @f$} (1 + x^2/@f$ \nu @f$)^{-(@f$ \nu @f$+1)/2}
+ * Evaluates @f$f(x; \nu) = \frac{\Gamma((\nu+1)/2)}{\sqrt{\nu\pi}\Gamma(\nu/2)} (1 + x^2/ \nu )^{-( \nu +1)/2}@f$
  * in log-space via `lgamma`.
  *
  * @param x  Quantile at which to evaluate the density.
  * @param df Degrees of freedom @f$ \nu @f$ > 0.
  * @return Density value f(x; @f$ \nu @f$).
-  * @note User-facing macro: call rt() instead (automatically injects `RNG_ARGS`).
  */
 static inline real dt(real x, int df) {
   if (df <= 0) return (real)0.0f;
@@ -1932,9 +1925,9 @@ static inline real pt(real q, int df) {
  * @brief Quantile function (inverse CDF) of the Student's t-distribution.
  *
  * Initializes with the first-order Cornish-Fisher / Peizer-Pratt asymptotic expansion
- * z + (z^3 + z) / (4@f$ \nu @f$), followed by up to 12 Newton-Raphson iterations.
+ * @f$z + (z^3 + z) / (4 \nu)@f$, followed by up to 12 Newton-Raphson iterations.
  *
- * @param p  Probability level in.
+ * @param p  Probability level in @f$[0, 1]@f$.
  * @param df Degrees of freedom @f$ \nu @f$ > 0.
  * @return Quantile x such that P(T <= x) = p.
  * @par References:
@@ -1964,11 +1957,11 @@ static inline real qt(real p, int df) {
 
 /**
  * @brief Generates a Student's t-distributed pseudo-random variate via normal-chi-squared ratio.
- * Computes Z / sqrt(V / @f$ \nu @f$) where Z ~ N(0, 1) (Box-Muller) and V ~ @f$ \chi^2 @f$(@f$ \nu @f$).
+ * Computes @f$\frac{Z}{\sqrt{\frac{V}{\nu}}}@f$ where @f$Z ~ N(0, 1)@f$ (Box-Muller) and @f$V ~ \chi^2(\nu)@f$.
  * @param df            Degrees of freedom @f$ \nu @f$ > 0.
  * @param RNG_PROTOTYPE Generator state arguments injected by macro.
  * @return Pseudo-random draw from t(@f$ \nu @f$).
-  * @note User-facing macro: call rt() instead (automatically injects `RNG_ARGS`).
+ * @note User-facing macro: call rt() instead (automatically injects `RNG_ARGS`).
  * @see rt()
  */
 static inline real rt_internal(int df, RNG_PROTOTYPE) {
@@ -2000,7 +1993,6 @@ static inline real rt_internal(int df, RNG_PROTOTYPE) {
  * @param df1 Numerator degrees of freedom d_1 (positive integer).
  * @param df2 Denominator degrees of freedom d_2 (positive integer).
  * @return Density value f(x; d_1, d_2).
-  * @note User-facing macro: call rf() instead (automatically injects `RNG_ARGS`).
  */
 static inline real df(real x, int df1, int df2) {
   if (df1 <= 0 || df2 <= 0 || x < (real)0.0f) return (real)0.0f;
@@ -2017,7 +2009,7 @@ static inline real df(real x, int df1, int df2) {
  * @brief Cumulative distribution function (CDF) of the F-distribution.
  *
  * Evaluated via the regularized incomplete beta identity:
- * P(F <= q) = I_{(d_1 q) / (d_1 q + d_2)}(d_1 / 2, d_2 / 2).
+ * @f$P(F <= q) = I_{\frac{d_1 q}{d_1 q + d_2}}(\frac{d_1}{2}, \frac{d_2}{2})@f$.
  *
  * @param q   Quantile threshold.
  * @param df1 Numerator degrees of freedom d_1 (positive integer).
@@ -2038,11 +2030,11 @@ static inline real pf(real q, int df1, int df2) {
 /**
  * @brief Quantile function (inverse CDF) of the F-distribution.
  *
- * Inverts the incomplete beta relation x = I^{-1}_p(d_1/2, d_2/2) to obtain
- * an initial estimate (x * d_2) / (d_1 * (1 - x)), followed by up to 10
+ * Inverts the incomplete beta relation @f$x = I^{-1}_p(d_1/2, d_2/2)@f$ to obtain
+ * an initial estimate @f$(x * d_2) / (d_1 * (1 - x))@f$, followed by up to 10
  * Newton-Raphson refinement steps.
  *
- * @param p   Probability level in.
+ * @param p   Probability level in @f$[0, 1]@f$.
  * @param df1 Numerator degrees of freedom d_1 (positive integer).
  * @param df2 Denominator degrees of freedom d_2 (positive integer).
  * @return Quantile q such that P(F <= q) = p.
@@ -2073,13 +2065,13 @@ static inline real qf(real p, int df1, int df2) {
 /**
  * @brief Generates an F-distributed pseudo-random variate via ratio of scaled Chi-Squared variates.
  *
- * Draws V_1 ~ @f$ \chi^2 @f$(d_1) and V_2 ~ @f$ \chi^2 @f$(d_2) and computes (V_1 / d_1) / (V_2 / d_2).
+ * Draws @f$V_1 ~ \chi^2(d_1)@f$ and @f$V_2 ~ \chi^2(d_2)@f$ and computes @f$\frac{\frac{V_1}{d_1}}{\frac{V_2}{d_2}}@f$.
  *
  * @param df1           Numerator degrees of freedom d_1 (positive integer).
  * @param df2           Denominator degrees of freedom d_2 (positive integer).
  * @param RNG_PROTOTYPE Generator state arguments injected by macro.
  * @return Pseudo-random draw from F(d_1, d_2).
-  * @note User-facing macro: call rf() instead (automatically injects `RNG_ARGS`).
+ * @note User-facing macro: call rf() instead (automatically injects `RNG_ARGS`).
  * @see rf()
  */
 static inline real rf_internal(int df1, int df2, RNG_PROTOTYPE) {
@@ -2108,7 +2100,6 @@ static inline real rf_internal(int df1, int df2, RNG_PROTOTYPE) {
  * @param meanlog Mean of the distribution on the log scale (@f$ \mu @f$).
  * @param sdlog   Standard deviation on the log scale (@f$ \sigma @f$, positive).
  * @return Density value f(x; @f$ \mu @f$, @f$ \sigma @f$).
-  * @note User-facing macro: call rlnorm() instead (automatically injects `RNG_ARGS`).
  */
 static inline real dlnorm(real x, real meanlog, real sdlog) {
   if (sdlog <= (real)0.0f || x <= (real)0.0f) return (real)0.0f;
@@ -2137,7 +2128,7 @@ static inline real plnorm(real q, real meanlog, real sdlog) {
  *
  * Evaluated via `exp(qnorm(p, meanlog, sdlog))`.
  *
- * @param p       Probability level in.
+ * @param p       Probability level in @f$[0, 1]@f$.
  * @param meanlog Mean on the log scale (@f$ \mu @f$).
  * @param sdlog   Standard deviation on the log scale (@f$ \sigma @f$, positive).
  * @return Quantile x such that P(X <= x) = p.
@@ -2159,7 +2150,7 @@ static inline real qlnorm(real p, real meanlog, real sdlog) {
  * @param sdlog         Standard deviation on the log scale (@f$ \sigma @f$, positive).
  * @param RNG_PROTOTYPE Generator state arguments injected by macro.
  * @return Pseudo-random draw from LogNormal(@f$ \mu @f$, @f$ \sigma @f$^2).
-  * @note User-facing macro: call rlnorm() instead (automatically injects `RNG_ARGS`).
+ * @note User-facing macro: call rlnorm() instead (automatically injects `RNG_ARGS`).
  * @see rlnorm()
  */
 static inline real rlnorm_internal(real meanlog, real sdlog, RNG_PROTOTYPE) {
@@ -2185,13 +2176,12 @@ static inline real rlnorm_internal(real meanlog, real sdlog, RNG_PROTOTYPE) {
 /**
  * @brief Probability density function (PDF) of the Cauchy distribution.
  *
- * Evaluates f(x; x_0, @f$ \gamma @f$) = @f$ \frac{1}{\pi \gamma [1 + ((x - x_0)/\gamma)^2]} @f$.
+ * Evaluates @f$ f(x; x_0, \gamma) = \frac{1}{\pi \gamma \left[1 + \left(\frac{x - x_0}{\gamma}\right)^2\right]} @f$.
  *
  * @param x        Quantile at which to evaluate the density.
  * @param location Location parameter x_0.
  * @param scale    Scale parameter @f$ \gamma @f$ (strictly positive).
  * @return Density value f(x; x_0, @f$ \gamma @f$).
-  * @note User-facing macro: call rcauchy() instead (automatically injects `RNG_ARGS`).
  */
 static inline real dcauchy(real x, real location, real scale) {
   if (scale <= (real)0.0f) return (real)0.0f;
@@ -2202,7 +2192,7 @@ static inline real dcauchy(real x, real location, real scale) {
 /**
  * @brief Cumulative distribution function (CDF) of the Cauchy distribution.
  *
- * Evaluates F(q; x_0, @f$ \gamma @f$) = 0.5 + (1 / @f$ \pi @f$) * atan((q - x_0) / @f$ \gamma @f$).
+ * Evaluates @f$ F(q; x_0, \gamma) = 0.5 + \frac{1}{\pi} \cdot \text{atan}\left(\frac{q - x_0}{\gamma}\right) @f$.
  *
  * @param q        Quantile threshold.
  * @param location Location parameter x_0.
@@ -2217,10 +2207,10 @@ static inline real pcauchy(real q, real location, real scale) {
 /**
  * @brief Quantile function (inverse CDF) of the Cauchy distribution.
  *
- * Evaluates Q(p; x_0, @f$ \gamma @f$) = x_0 + @f$ \gamma @f$ * tan(@f$ \pi @f$ * (p - 0.5)).
+ * Evaluates @f$Q(p; x_0, \gamma) = x_0 + \gamma  * tan(\pi * (p - 0.5))@f$.
  *
- * @param p        Probability level in.
- * @param location Location parameter x_0.
+ * @param p        Probability level in @f$[0, 1]@f$.
+ * @param location Location parameter @f$x_0@f$.
  * @param scale    Scale parameter @f$ \gamma @f$ (strictly positive).
  * @return Quantile x such that P(X <= x) = p.
  */
@@ -2234,7 +2224,7 @@ static inline real qcauchy(real p, real location, real scale) {
 /**
  * @brief Generates a Cauchy-distributed pseudo-random variate via inverse transform sampling.
  *
- * Evaluates x_0 + @f$ \gamma @f$ * tan(@f$ \pi @f$ * (U - 0.5)) where U ~ U(0, 1).
+ * Evaluates @f$x_0 + \gamma * tan(\pi  * (U - 0.5))@f$ where @f$U ~ U(0, 1)@f$.
  *
  * @param location      Location parameter x_0.
  * @param scale         Scale parameter @f$ \gamma @f$ (strictly positive).
@@ -2243,7 +2233,7 @@ static inline real qcauchy(real p, real location, real scale) {
  * @par References:
  *   - Devroye, L. (1986). Non-Uniform Random Variate Generation. Springer-Verlag,
  *     Chapter 9, Section 2 (Inversion Method for Cauchy Variates).
-  * @note User-facing macro: call rcauchy() instead (automatically injects `RNG_ARGS`).
+ * @note User-facing macro: call rcauchy() instead (automatically injects `RNG_ARGS`).
  * @see rcauchy()
  */
 static inline real rcauchy_internal(real location, real scale, RNG_PROTOTYPE) {
@@ -2263,14 +2253,13 @@ static inline real rcauchy_internal(real location, real scale, RNG_PROTOTYPE) {
 /**
  * @brief Probability density function (PDF) of the Logistic distribution.
  *
- * Evaluates f(x; @f$ \mu @f$, s) = @f$ \frac{e^{-(x-\mu)/s}}{s (1 + e^{-(x-\mu)/s})^2} @f$,
+ * Evaluates @f$f(x; \mu, s) = \frac{e^{-(x-\mu)/s}}{s (1 + e^{-(x-\mu)/s})^2} @f$,
  * guarded against floating-point overflow for |z| above 50.
  *
  * @param x        Quantile at which to evaluate the density.
  * @param location Location parameter @f$ \mu @f$.
  * @param scale    Scale parameter s (strictly positive).
  * @return Density value f(x; @f$ \mu @f$, s).
-  * @note User-facing macro: call rlogis() instead (automatically injects `RNG_ARGS`).
  */
 static inline real dlogis(real x, real location, real scale) {
   if (scale <= (real)0.0f) return (real)0.0f;
@@ -2284,7 +2273,7 @@ static inline real dlogis(real x, real location, real scale) {
 /**
  * @brief Cumulative distribution function (CDF) of the Logistic distribution.
  *
- * Evaluates F(q; @f$ \mu @f$, s) = @f$ \frac{1}{1 + e^{-(q-\mu)/s}} @f$.
+ * Evaluates @f$F(q; \mu, s) = \frac{1}{1 + e^{-(q-\mu)/s}} @f$.
  *
  * @param q        Quantile threshold.
  * @param location Location parameter @f$ \mu @f$.
@@ -2300,9 +2289,9 @@ static inline real plogis(real q, real location, real scale) {
 /**
  * @brief Quantile function (inverse CDF) of the Logistic distribution.
  *
- * Evaluates the logit transform Q(p; @f$ \mu @f$, s) = @f$ \mu @f$ + s * log(p / (1 - p)).
+ * Evaluates the logit transform @f$Q(p; \mu, s) = \mu + s * log(p / (1 - p))@f$.
  *
- * @param p        Probability level in.
+ * @param p        Probability level in @f$[0, 1]@f$.
  * @param location Location parameter @f$ \mu @f$.
  * @param scale    Scale parameter s (strictly positive).
  * @return Quantile x such that P(X <= x) = p.
@@ -2317,7 +2306,7 @@ static inline real qlogis(real p, real location, real scale) {
 /**
  * @brief Generates a Logistically distributed pseudo-random variate via inverse transform.
  *
- * Evaluates @f$ \mu @f$ + s * log(U / (1 - U)) where U ~ U(0, 1), clamped away from 0 to prevent -Inf.
+ * Evaluates @f$ \mu  + s * log(U / (1 - U))@f$ where @f$U ~ U(0, 1)@f$, clamped away from 0 to prevent -Inf.
  *
  * @param location      Location parameter @f$ \mu @f$.
  * @param scale         Scale parameter s (strictly positive).
@@ -2326,7 +2315,7 @@ static inline real qlogis(real p, real location, real scale) {
  * @par References:
  *   - Devroye, L. (1986). Non-Uniform Random Variate Generation. Springer-Verlag,
  *     Chapter 9, Section 2 (Inversion Method for Logistic Variates).
-  * @note User-facing macro: call rlogis() instead (automatically injects `RNG_ARGS`).
+ * @note User-facing macro: call rlogis() instead (automatically injects `RNG_ARGS`).
  * @see rlogis()
  */
 static inline real rlogis_internal(real location, real scale, RNG_PROTOTYPE) {
@@ -2346,11 +2335,11 @@ static inline real rlogis_internal(real location, real scale, RNG_PROTOTYPE) {
 // =========================================================================
 
 /**
- * @brief Solves the linear least-squares problem min ||A * x - b||_2 via Householder QR decomposition.
+ * @brief Solves the linear least-squares problem min @f$||A * x - b||_2@f$ via Householder QR decomposition.
  *
  * Operates entirely in caller-provided workspace arrays without dynamic memory allocation
  * (`malloc` is unsupported in OpenCL C). Applies sequential Householder reflections to transform
- * A into an upper triangular matrix R and simultaneously updates Q^T b, followed by back-substitution.
+ * A into an upper triangular matrix @f$R@f$ and simultaneously updates @f$Q^T b@f$, followed by back-substitution.
  *
  * @param A_in Pointer to the m x n design matrix (row-major layout).
  * @param b_in Pointer to the m-dimensional right-hand side response vector.
@@ -2358,7 +2347,7 @@ static inline real rlogis_internal(real location, real scale, RNG_PROTOTYPE) {
  * @param n    Number of parameters / unknowns.
  * @param x    Output buffer (length n) receiving the estimated least-squares coefficients.
  * @param R    Workspace buffer (length m * n) overwritten with the upper triangular factor R.
- * @param qty  Workspace buffer (length m) overwritten with Q^T b.
+ * @param qty  Workspace buffer (length m) overwritten with @f$Q^T b@f$.
  * @return 0 on success, or -1 on invalid dimensions, null pointers, or rank deficiency.
  * @par References:
  *   - Golub, G. H., & Van Loan, C. F. (2013). Matrix Computations (4th ed.). Johns Hopkins
@@ -2419,7 +2408,7 @@ static inline int core_qr_ls_solve(const real *A_in, const real *b_in, int m, in
 }
 
 /**
- * @brief Constructs a normalized Vandermonde polynomial design matrix over.
+ * @brief Constructs a normalized Vandermonde polynomial design matrix over @f$[0, 1]@f$.
  *
  * Maps predictor values x_i onto x_norm = (x_i - min(x)) / (max(x) - min(x)) to prevent
  * ill-conditioning of high-degree Vandermonde matrices in single-precision (FP32) arithmetic.
@@ -2544,10 +2533,10 @@ static inline int core_cholesky(const real *Sigma, int m, real *L) {
 /**
  * @brief Solves a lower-triangular linear system L * y = b via forward substitution.
  *
- * @param L Pointer to the m x m lower-triangular matrix (row-major).
- * @param b Pointer to the m-dimensional right-hand side vector.
- * @param m System dimension (m > 0).
- * @param y Output buffer (length m) receiving the solution vector y.
+ * @param L       Pointer to the m x m lower-triangular matrix (row-major).
+ * @param input   Pointer to the m-dimensional right-hand side vector b.
+ * @param m       System dimension (m > 0).
+ * @param output  Output buffer (length m) receiving the solution vector y.
  * @return 0 on success, or -1 if a diagonal element is near zero or arguments are invalid.
  */
 static inline void core_forward_substitute(const real *L, int m, const real *input, real *output) {
@@ -2564,7 +2553,7 @@ static inline void core_forward_substitute(const real *L, int m, const real *inp
  * @brief Fits Ordinary (OLS), Weighted (WLS), or Generalized Least Squares (GLS) models.
  *
  * Whitens the design matrix A and response vector b using either the Cholesky factor L of
- * the error covariance matrix @f$ \Sigma @f$ (solving $f@L * \tilde{A} = A and L * \tilde{b}  = b @f$ via
+ * the error covariance matrix @f$ \Sigma @f$ (solving @f$L * \tilde{A} = A@f$ and @f$L * \tilde{b}  = b @f$ via
  * forward substitution) or diagonal observation weights w_i, then invokes `core_qr_ls_solve`.
  * Operates completely without dynamic memory allocation using caller-supplied workspaces.
  *
@@ -2847,7 +2836,7 @@ DEFINE_DMVNORM(__global,  __private, __private, __private)
  * @param n_samples Number of Monte Carlo samples within this thread
  * @param workspace Temporary buffer of length [dim] (in __private or __global storage)
  * @param RNG_PROTOTYPE Generator state arguments injected by macro.
- * @return Estimated probability in, or NAN on invalid parameters.
+ * @return Estimated probability in @f$[0, 1]@f$, or NAN on invalid parameters.
  */
 #define DEFINE_PMVNORM_INTERNAL(BOUND_AS, MU_AS, SIGMA_AS, WS_AS) \
 __attribute__((overloadable)) \
@@ -2911,7 +2900,7 @@ DEFINE_PMVNORM_INTERNAL(__private, __private, __global,  __private)
  * Brackets the quantile search range using univariate normal bounds and runs 18 bisection
  * iterations calling `pmvnorm_internal` on the GPU.
  *
- * @param p             Target probability level in.
+ * @param p             Target probability level in @f$[0, 1]@f$.
  * @param mu            Mean vector of length `dim`.
  * @param Sigma_L       Compact covariance/Cholesky buffer of length `dim * dim + 1`.
  * @param dim           Vector dimension (positive integer).
