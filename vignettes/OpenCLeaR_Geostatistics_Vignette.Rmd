@@ -31,7 +31,7 @@ where $d_{ij} = \sqrt{(x_i - x_j)^2 + (y_i - y_j)^2}$ represents the Euclidean d
 
 Computing this estimator represents an $O(N^2)$ computational complexity. For a dataset containing $60,000$ unique measurement stations, the algorithm must evaluate nearly **1.8 billion unique point pairs** ($\frac{60000 \times 59999}{2} = 1,799,970,000$). Executing this combinatorial bottleneck sequentially inside an R interpreter loop is highly inefficient.
 
-This vignette demonstrates how `OpenCLeaR` bypasses this barrier by mapping the combinatorial pair-generation space onto a hardware-parallelized 1D OpenCL execution grid. Furthermore, this element-wise 1D configuration serves as the architectural stepping stone for advanced multi-dimensional stencil masks ($2\text{D}/3\text{D}$ neighborhood kriging structures) detailed in the upcoming chapters.
+This vignette demonstrates how `OpenCLeaR` bypasses this barrier by mapping the combinatorial pair-generation space onto a hardware-parallelized 1D OpenCL execution grid, before transitioning to a 2D execution grid for Ordinary Kriging interpolation.
 
 ### Hardware Environment Validation
 
@@ -260,11 +260,9 @@ ggplot(empirical_variogram, aes(x = Lag_Center, y = Semivario)) +
 
 ------------------------------------------------------------------------
 
-------------------------------------------------------------------------
-
 ### 4.1 Variogram Modeling and Curve Fitting
 
-This step does not contain any part which needs parallel computing. Since modeling the theoretical variogram (e.g., fitting a spherical model) involves a highly compact parameter space (just our 15 empirical lag bins), this curve-fitting phase represents an $O(1)$ load. We execute this non-linear least squares optimization natively via `RcppEigen`:
+This step does not require parallelization: because fitting a theoretical variogram model (here, a spherical variogram) operates only on the 15 aggregated empirical lag bins, it incurs negligible computational cost and is solved directly on the CPU via Gauss-Newton nonlinear least squares using `RcppEigen`:
 
 ```{r create_cpp_fitting}
 fitting_src <- '
@@ -428,7 +426,7 @@ __kernel void ordinary_kriging_2d(
     real pred_y = min_y + row_idx * cell_size;
 
     // =========================================================================
-    // MODIFIZIERTE NACHBARSCHAFTSSUCHE (RADIUS + MAX_NEIGHBORS CAP)
+    // MODIFIED NEIGHBORHOOD SEARCH (RADIUS + MAX_NEIGHBORS CAP)
     // =========================================================================
     real max_krig_dist = range * 1.2f;
     int nb_idx[MAX_NEIGHBORS];
@@ -444,12 +442,12 @@ __kernel void ordinary_kriging_2d(
         real dy = pred_y - obs_y[i];
         real d = sqrt(dx * dx + dy * dy);
         
-        // 🛡️ RADIUS-BREMSE: Punkte außerhalb des Suchradius sofort überspringen
+        // RADIUS GUARD: Skip points outside the search radius immediately
         if (d > max_krig_dist) {
             continue;
         }
         
-        // Insertion Sort über das feste Register-Array
+        // Insertion sort across the fixed register array
         for (int j = 0; j < MAX_NEIGHBORS; ++j) {
             if (d < nb_dist[j]) {
                 for (int k = MAX_NEIGHBORS - 1; k > j; --k) {
@@ -463,7 +461,7 @@ __kernel void ordinary_kriging_2d(
         }
     }
 
-    // Ermittle dynamisch, wie viele gültige Punkte tatsächlich im Radius lagen
+    // Dynamically count how many valid points actually fell within the radius
     int n_comp = 0;
     for (int i = 0; i < MAX_NEIGHBORS; ++i) {
         if (nb_idx[i] != -1) n_comp++;
@@ -472,13 +470,13 @@ __kernel void ordinary_kriging_2d(
 
     int target_pixel_idx = row_idx * grid_cols + col_idx;
 
-    // Falls gar kein Punkt im Suchradius liegt, weise einen sicheren Fallback-Wert zu
+    // If no point lies within the search radius, assign a safe fallback value
     if (n_comp == 0) {
         kriging_surface[target_pixel_idx] = 0.0f;
         return;
     }
 
-    // 2. Erstellung der Kovarianzstrukturen für das GLS-Modell
+    // 2. Construct covariance structures for the GLS model
     real Sigma[MAX_NEIGHBORS * MAX_NEIGHBORS];
     real b_z[MAX_NEIGHBORS];
     real A_design[MAX_NEIGHBORS]; 
@@ -498,7 +496,7 @@ __kernel void ordinary_kriging_2d(
         }
     }
 
-    // 3. Registerallokation für den libkernel.cl wls_gls_fit Workspace
+    // 3. Register allocation for the libkernel.cl wls_gls_fit workspace
     real x_out; 
     real workspace_A_tilde[MAX_NEIGHBORS];
     real workspace_b_tilde[MAX_NEIGHBORS];
@@ -507,7 +505,7 @@ __kernel void ordinary_kriging_2d(
     real workspace_R[MAX_NEIGHBORS];
     real workspace_qty[MAX_NEIGHBORS];
 
-    // 4. Direkter Aufruf der geladenen GLS-Funktion
+    // 4. Direct call to the loaded GLS solver function
     int status = wls_gls_fit(
         A_design, b_z, n_comp, 1, 
         Sigma, 0, &x_out,
@@ -522,13 +520,13 @@ __kernel void ordinary_kriging_2d(
         return;
     }
 
-    // 5. Rechten-Seiten-Vektor (Kovarianz zum Vorhersagepunkt) aufbauen
+    // 5. Build right-hand side vector (covariance to prediction location)
     real c_pred[MAX_NEIGHBORS];
     for (int i = 0; i < n_comp; ++i) {
         c_pred[i] = (nugget + sill) - eval_spherical(nb_dist[i], nugget, sill, range);
     }
 
-    // 6. Kriging-Gewichte über die Cholesky-Zerlegung (L) berechnen
+    // 6. Compute kriging weights via Cholesky decomposition (L)
     real cy[MAX_NEIGHBORS];
     core_forward_substitute(workspace_L, n_comp, c_pred, cy);
     
@@ -541,7 +539,7 @@ __kernel void ordinary_kriging_2d(
         w_weights[i] = sum / workspace_L[i * n_comp + i];
     }
 
-    // 7. Finale Kombination aus Gewichten und Beobachtungen
+    // 7. Final linear combination of weights and observations
     real z_pred = 0.0f;
     real weight_sum = 0.0f;
     for (int i = 0; i < n_comp; ++i) {
@@ -631,17 +629,17 @@ krigingOCL <- (function() {
 })()
 ```
 
-### 5.5. GPU Heavy Stress-Testing & Warm-up (9 Million Nodes)
+### 5.5. GPU Heavy Stress-Testing & Warm-up (2.25 Million Nodes)
 
-Before running the comparative benchmark against CPU-bound frameworks, we subject the GPGPU streaming multiprocessors to an intensive stress test. We instantiate a massive $3,000 \times 3,000$ prediction surface ($9,000,000$ target nodes) evaluated globally against **all** $60,000$ simulated monitoring stations.
+Before running the comparative benchmark against CPU-bound frameworks, we subject the GPGPU streaming multiprocessors to an intensive stress test. We instantiate a dense $1,500 \times 1,500$ prediction surface ($2,250,000$ target nodes) evaluated globally against **all** $60,000$ simulated monitoring stations.
 
-This unmeasured warm-up cycle triggers over **540 billion inner matrix loop iterations** executed entirely within local VRAM, ensuring that the OpenCL driver caches are fully saturated and JIT compilation overhead is eliminated.
+This unmeasured warm-up cycle triggers **135 billion neighbor distance checks** plus local Cholesky/GLS kriging solves executed entirely within device memory, ensuring that the OpenCL driver caches are warm and JIT compilation overhead is eliminated.
 
 ```{r gpu_heavy_stress_test}
 grid_size_heavy <- 1500L
 cell_res_heavy  <- 6.666667
 
-cat("🔥 Activating OpenCLeaR GPGPU Heavy Stress-Test (540 Billion Iterations)... \n")
+cat("🔥 Activating OpenCLeaR GPGPU Heavy Stress-Test (135 Billion Iterations)... \n")
 invisible(krigingOCL(
   obs_x     = x,
   obs_y     = y,
@@ -661,7 +659,7 @@ cat("✅ VRAM registers saturated. Hardware pipelines ready for cross-validation
 
 ### 5.6. Sub-Sampled Structural Modeling & Cross-Package Validation
 
-To guarantee a fluid compilation sequence without multi-hour CPU stalls, we scale the validation footprint dynamically. We extract a randomized sub-sample of **500 reference points** from the 60,000 global trackings for the direct timed comparison and evaluate a synchronized $50 \times 50$ interpolation surface ($2,500$ target nodes). Otherwise 'gstat' would not be able to finish this computation in finite time.
+To keep vignette build times practical without lengthy single-core CPU stalls, we extract a randomized sub-sample of **500 reference points** from the 60,000 global stations for the direct timed comparison and evaluate a synchronized $100 \times 100$ interpolation surface ($10,000$ target nodes)—a scale at which `gstat` completes in seconds rather than hours.
 
 To ensure numerical stability and consistent covariance matrices, we re-estimate the empirical and theoretical variogram layers exclusively for this 500-point subset before launching the OpenCLeaR Kriging solvers.
 

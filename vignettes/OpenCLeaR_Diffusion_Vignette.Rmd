@@ -72,7 +72,7 @@ $$\Delta t < \min \left( \frac{(\Delta x)^2}{6D}, \frac{\Delta x}{|u_x| + |u_y| 
 
 The core numeric solver is written in native OpenCL C to leverage massive hardware parallelization across thousands of hardware processing cores. Each voxel element $(i, j, k)$ is mapped directly onto an independent execution thread (Work-Item).
 
-It embeds a emission source at the top of a 'guassian' hill with temporaraly fluctuating emission rate. The wind starts west-east but rotates later on.
+It embeds a point emission source above the peak of a Gaussian hill with a stochastically fluctuating emission rate $S(x, y, z, t)$. The ambient wind initially blows from west to east and rotates smoothly over time.
 
 ```{r opencl_kernel}
 diffusion_kernel <- '
@@ -360,29 +360,31 @@ c_start[source_x, source_y, source_z] <- 500.0
 # 4. Serialize multi-dimensional configurations into linearized 1D arrays
 c_start_flat <- as.numeric(c_start)
 dem_mask_flat <- as.numeric(dem_mask)
+
+# 5. Meteorological baseline and temporal simulation parameters
+iterations <- 20000L
+diff_coeff <- 1.5
+wind_x     <- 4.0      # Dominant westerly breeze profile
+wind_y     <- 0.5
+wind_z     <- 0.2
+
+seed_init <- 12345L
+t_init    <- 0L
 ```
 
 
-This uses ~1GB on a Nvida GPU when used with 'double' (the default), it simulates `r nx * ny * nz` voxels in a `r nx` by `r ny` by `r nz` array, it covers  `r nx * ny * dx^2` square meters. 
+At full grid resolution ($580 \times 580 \times 160$), this simulation requires roughly $1\text{ GB}$ of VRAM in `double` precision (the default); here, it simulates `r nx * ny * nz` voxels in a `r nx` by `r ny` by `r nz` grid covering `r nx * ny * dx^2` square meters.
 
 
 ### 4.2 Monolithic GPU Execution Test
 
-Before executing the interactive visual framing script, we perform a non-interrupted, monolithic test execution over 2000 steps directly inside the isolated compute kernel.
+Before executing the interactive visual framing script, we perform an uninterrupted, monolithic test run over `r iterations` time steps directly inside the OpenCL compute pipeline.
 
 ```{r test_gpu_run}
-# Configure meteorological baseline parameters
-iterations <- 20000L
-diff_coeff <- 1.5      
-wind_x     <- 4.0      # Dominant westerly breeze profile
-wind_y     <- 0.5      
-wind_z     <- 0.2      
-
+# Ensure integer source coordinates match the OpenCL kernel signature
 s_x  <- as.integer(nx / 2)
 s_y  <- as.integer(ny / 2)
 s_z  <- 10L
-seed_init <- 12345L
-t_init    <- 0L
 
 cat("🎬 Launching monolithic 3D voxel advection-diffusion pipeline on the GPU...\n")
 t_start <- Sys.time()
@@ -432,7 +434,7 @@ image(
 contour(x = 1:nx, y = 1:ny, z = slice_data, add = TRUE, col = "black")
 ```
 
-## 5. Interactive 3D Simulation & GIS-Visualisierung (rgl Loop)
+## 5. Interactive 3D Simulation & 3D Visualization (`rgl` Loop)
 
 To prevent R session host-memory exhaustion when handling large multi-dimensional voxel arrays (120x120x40 = 576,000 spatial nodes per block iteration), the continuous time domain is parsed into compact block windows ($n_0 = 50$ steps). 
 
@@ -440,7 +442,7 @@ After each compute frame terminates, the current concentration state is streamed
 
 ### 5.1. The Segmented Memory-Streaming Script
 
-This section is only really useable in an interactive session. It opens a rgl window and you can watch 'total_steps' of simulation in a 3d interactive stream flying by.
+This section is primarily intended for interactive R sessions: it opens an `rgl` window and renders `total_steps` of the simulation as a live 3D stream.
 
 ```{r rgl_interactive_loop, echo=TRUE, eval=TRUE}
 library(rgl)
@@ -559,7 +561,7 @@ for (block in seq(1, total_steps, by = n0)) {
 final_scene <<- rgl::scene3d()
 ```
 
-For non-interactive views the next section shows a single frame from the end of this simulation in an interactive JavaScript viewer embedded below. 
+For non-interactive HTML reports, the next section embeds the final frame of this simulation in an interactive WebGL viewer below.
 
 ### 5.2 Interactive WebGL-Export for the HTML Report
 

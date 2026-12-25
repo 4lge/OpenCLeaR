@@ -37,10 +37,10 @@ and hosted at GitHub
   and makes OpenCL platforms based on NVIDIA CUDA, AMD ROCm, Intel
   oneAPI (CPU & GPU), Apple OpenCL Framework (macOS Apple
   Silicon/Intel), and vendor agnostic Portable Computing Language
-  (PoCL) useable.
+  (PoCL) usable.
 - ✅ **C++ Abstraction of low level OpenCL work:** Easy access to
-  lowlevel OpenCL interface is available via a C++ interface taken
-  from (a fork of) \*\* ProjectPhysX/OpenCL-Wrapper\*\* featuring
+  low-level OpenCL interfaces is available via a C++ wrapper adapted
+  from a fork of **ProjectPhysX/OpenCL-Wrapper** featuring
   `Device`, `Memory` and `Kernel` classes, originating from
   `https://github.com/ProjectPhysX/OpenCL-Wrapper`
 - ✅ **Built-in OpenCL C Library:** OpenCL kernels have optional
@@ -59,10 +59,12 @@ and hosted at GitHub
   eliminating compilation overhead across iterative operations. OpenCL
   binaries are also cached in a subdirectory structure located at
   `.cl_cache` in the working directory.
-- ✅**Modern C++20 Compliance:** Fully engineered for modern
-  toolchains (GCC \>= 14, MSVC) guaranteeing clean, warning-free CRAN
+- ✅ **Modern C++20 Compliance:** Fully engineered for modern
+  toolchains (GCC >= 14, MSVC) guaranteeing clean, warning-free CRAN
   package checks. But it also detects and works on older setups like
-  legacy OSX 10.11 to 10.13 using decade old NVidia hardware. \_\_\_
+  legacy OS X 10.11 to 10.13 using decade-old NVIDIA hardware.
+
+------------------------------------------------------------------------
 
 ## 📁 Project Structure
 
@@ -132,7 +134,7 @@ source(paste(system.file("examples", package = "OpenCLeaR"),"idw.R",sep="/"))
 
 ## ⚙️ Package administration
 
-Development task like NAMESPACE generation are automated via a Makefile:
+Development tasks like `NAMESPACE` generation are automated via a `Makefile`:
 
 ``` bash
 touch NAMESPACE.in
@@ -278,13 +280,12 @@ sudo apt update && sudo apt install -y rocm-opencl-runtime
 To get the official Intel compute runtime libraries execute the following as root:
 
 ``` bash
-# 1. Download the Intel package signing credentials
+# 1. Download and register the Intel package signing key
 rm -f /usr/share/keyrings/intel-oneapi.gpg
-apt update && apt install -y gnupg wget
-wget -qO- https://apt.repos.intel.com/intel-gpg-keys/GPG-PUB-KEY-INTEL-SW-PRODUCTS.PUB | gpg --dearmor | tee /usr/share/keyrings/intel-oneapi.gpg > /dev/null
+apt update && apt install -y gnupg curl
+curl -fsSL https://apt.repos.intel.com/intel-gpg-keys/GPG-PUB-KEY-INTEL-SW-PRODUCTS.PUB | gpg --dearmor -o /usr/share/keyrings/intel-oneapi.gpg
 chmod 644 /usr/share/keyrings/intel-oneapi.gpg
 # 2. Add the oneAPI repo:
-curl -fsSL https://apt.repos.intel.com/intel-gpg-keys/GPG-PUB-KEY-INTEL-SW-PRODUCTS.PUB | sudo gpg --dearmor -o /usr/share/keyrings/intel-oneapi.gpg
 echo "deb [signed-by=/usr/share/keyrings/intel-oneapi.gpg] https://apt.repos.intel.com/oneapi all main" | sudo tee /etc/apt/sources.list.d/intel-oneapi.list
 # 3. Final install step
 apt update && apt install -y intel-oneapi-toolkit
@@ -356,16 +357,16 @@ scoop install rtools
 ### 2. Installing the R Package
 
 Once your system tools (**CMake** and compiler) are verified, open
-your R session and run the installation pipeline via the `remotes`
-package:
+your R session and install **OpenCLeaR** from CRAN or directly from GitHub:
 
 ``` r
-# Install the remotes manager if not already installed
+# Install from CRAN (once published)
+install.packages("OpenCLeaR")
+
+# Or install the latest development version from GitHub
 if (!requireNamespace("remotes", quietly = TRUE)) {
   install.packages("remotes")
 }
-
-# Install OpenCLeaR directly from GitHub
 remotes::install_github("4lge/OpenCLeaR")
 ```
 
@@ -542,7 +543,7 @@ idw_gpu <- oclFunction(
     interface_file = "idw_rcpp.cpp"
 )
 
-# 3. Execute the function. Sub-sequent hardware switches are handled automatically.
+# 3. Execute the function. Subsequent hardware switches are handled automatically.
 result <- idw_gpu(target_x, target_y, source_x, source_y, source_z, p = 2.0)
 ```
 
@@ -718,7 +719,7 @@ use in your OpenCL kernels contains currently:
   namespace of this library (using a `OCL` suffix in their
   names compared to R's names). This is mainly intended to be able to
   run the unit tests which compare the `libkernel.cl` versions of
-  distributions, RNGs and so with Rs output. In general this direct
+  distributions, RNGs, and linear algebra helpers with R's output. In general, this direct
   use of OpenCL versions of R functions will not gain speedups because
   GPU programming overhead will dominate the computing time.
 

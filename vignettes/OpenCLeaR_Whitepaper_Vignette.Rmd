@@ -24,11 +24,11 @@ library(OpenCLeaR)
 ## Abstract
 
 Traditional high-performance R packages written in compiled languages
-(C, C++, Fortran) rely obviously on static ahead-of-time (AOT)
+(C, C++, Fortran) rely on static ahead-of-time (AOT)
 compilation during the package installation phase. While highly
-efficient for fixed algorithmic paths, this paradigm introduces 
-limitations when handling user-defined mathematical models which need 
-to be adopted to the underlying computational hardware on the fly.
+efficient for fixed algorithmic paths, this paradigm introduces
+limitations when handling user-defined mathematical models that must
+be adapted to the underlying computational hardware on the fly.
 
 This whitepaper details the architectural design of `OpenCLeaR`, an R
 framework that bypasses the static compilation barrier. By bridging
@@ -53,10 +53,11 @@ $$\hat{z}(s_0) = \frac{\sum_{i=1}^{N} w_i z_i}{\sum_{i=1}^{N} w_i},
 
 Evaluating this expression across a massive target prediction matrix
 $M$ against $N$ tracking stations maps to an $O(M \times N)$
-computational complexity. It is choosen here as an introductory
-example because of its algorithmic simplicity. Of course there is no
-need to search for a parallel solution if you apply this only to
-small to medium sized setups, so 
+computational complexity. It is chosen here as an introductory
+example because of its algorithmic simplicity. While parallel
+offloading is unnecessary for small- to medium-sized datasets,
+pure interpreter loops quickly become prohibitive as problem
+dimensions scale into millions of pairs.
 
 The early design phase of this framework faced a stark dilemma:
 Forcing the user to pre-define all potential distance metrics and
@@ -81,9 +82,9 @@ ___
 
 ## 1.1. The Hardware-API Barrier: Massive Configuration Overhead in CUDA and Raw OpenCL
 
-When moving CPU task from single-threading over multi-threading
-to dedicated hardware accelerators like GPUs, the programming overhead
-expands exponentially. The researcher is forced to leave the
+When scaling a computational task from single-threaded CPU execution
+to multi-threading and finally to dedicated accelerators such as GPUs,
+the programming overhead expands dramatically. The researcher is forced to leave the
 mathematical domain entirely and act as a low-level hardware
 orchestrator.
 
@@ -221,7 +222,7 @@ where it is compared to serial interpreted and compiled code.
 ## 1.2. The OpenCLeaR Solution: Automated JIT Abstraction
 
 `OpenCLeaR` entirely eradicates this hundreds-of-lines configuration
-layer thanks to the C++ objects created by Moritz Lehmann in his
+layer through the C++ abstractions created by Moritz Lehmann in his
 upstream ProjectPhysx OpenCL Wrapper classes. Now in combination with Rcpp it
 synthesizes the performance of native OpenCL with the structural
 simplicity of standard R.
@@ -303,25 +304,24 @@ for(int i=0; i<n0; ++i) r_z0[i] = gpu_z0[i];
 return r_z0;
 ```
 
-This clean interface is achieved by using c++ `Device`, `Memory` und
-`Kernel` objects inherited from the ProjectPhysx OpenCL-Wrapper C++
-header-only library available at
-https://github.com/ProjectPhysX/OpenCL-Wrapper by Moritz Lehman
-<moritz.lehmann@uni-bayreuth.de>. It is used here via a GitHub fork as
-in its origianl formit is not intended to be used via dynamic loading
-from whithin another application like R. It's error handling and
-output behaviour had to be rewritten and some new methods and members
-had to be added to its core structure.
-
+This clean interface is built on the C++ `Device`, `Memory`, and
+`Kernel` abstractions derived from Moritz Lehmann's ProjectPhysX
+[OpenCL-Wrapper](https://github.com/ProjectPhysX/OpenCL-Wrapper)
+header-only library. Here, it is integrated via a dedicated GitHub
+fork because the upstream library is designed for standalone
+executables rather than dynamic loading inside an interactive host
+environment like R; accordingly, its error handling and stream output
+routines were adapted and extended with additional helper methods.
+ 
 ## 2. The `oclFunction` Pipeline Architecture
 
-The core operational unit of OpenCLeaR is the oclFunction runtime
+The core operational unit of `OpenCLeaR` is the `oclFunction` runtime
 factory wrapper. It orchestrates a multi-layered compilation and
 execution stack that bridges three distinct environments:
 
-R Session (Interpreter) -> Methods Signature Checking -> Rcpp Native
-Host Gateway -> Automated Memory Marshalling -> OpenCL Driver JIT
-Engine -> Physical Device (e.g. GPU Cores)
+`R Session (Interpreter)` -> `methods::signature Checking` ->
+`Rcpp Native Host Gateway` -> `Automated Memory Marshalling` ->
+`OpenCL Driver JIT Engine` -> `Physical Device (e.g., GPU Cores)`
 
 To instantiate C++ template classes such as `Memory<real>` and
 `Kernel` directly against the runtime-selected precision (`double` vs.
@@ -377,8 +377,8 @@ probability density curves), the package exports its C++ wrapper headers
 OpenCL C math library (`libkernel.cl`) to `inst/kernel/` during
 installation.
 
-At runtime, the oclFunction fabric strings these source components
-together on the host file system. This ensures that the JIT compiler
+At runtime, `oclFunction` dynamically assembles these source components
+on the host file system. This ensures that the JIT compiler
 has immediate access to the full mathematical portfolio of the package
 without requiring a local development toolchain on the client machine.
 
@@ -519,7 +519,7 @@ To quantify the impact of runtime GPGPU offloading, we compare
 reference implementation (`outer()` matrix distance evaluation). For
 an extended cross-language comparison covering pure R, C/Fortran,
 `Rcpp` / `RcppParallel`, native CUDA, and raw OpenCL on identical
-spatial interpolation tasks, see the accompanying benchmark study at an 
+spatial interpolation tasks, see the
 [accompanying benchmark study](https://www.stat.aau.at/agebhard/posts/r-code-benchmark/).
 
 ```{r benchmark_idw}

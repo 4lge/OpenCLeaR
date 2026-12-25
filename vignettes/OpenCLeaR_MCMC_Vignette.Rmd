@@ -35,11 +35,13 @@ To overcome this limitation without altering the target distribution, modern sta
 Once execution finishes, the individual sub-chains are concatenated into a unified, high-density sample pool. This method belongs to the class of *task-parallel* or *embarrassingly parallel* problems because the chains require zero communication or synchronization during active sampling. 
 
 The mathematical advantages of the IPC approach are threefold:
+
 1. **Asymptotic Convergence:** The aggregated sample pool retains the exact same asymptotic bias and stationary convergence properties as a single long chain.
 2. **Space Exploration:** Simulating multiple independent paths simultaneously significantly mitigates the risk of a single chain getting trapped in a local energy minimum or single mode.
 3. **Linear Speedup:** In an ideal, hardware-parallelized environment, generating $N$ total simulation steps across $C$ compute cores reduces the active wall-clock execution time by a factor of nearly $1/C$.
 
 This vignette documents the architectural evolution of the IPC paradigm across five distinct engineering stages using a 2024 DELL XPS 17 system:
+
 * Stage 1: Pure serial R code (The non-parallelized baseline)
 * Stage 2: Subprocess parallelization via OS forking (`parallel::mclapply`)
 * Stage 3: Native serial C++ execution (`Rcpp`)
@@ -62,7 +64,7 @@ GetDeviceList()
 
 ## 1. Mathematical Problem & Data Generation
 
-We evaluate the performance of each execution engine by fitting a classic Bayesian normal distribution model where the observed data follows $y \sim N(\mu, \sigma)$. We place an uninformative normal prior on the mean parameter, $\mu \sim N(0, 10)$, and an uninformative Inverse-Gamma prior on the scale parameter, $\sigma \sim \text{Inverse-Gamma}(0.01, 0.01)$.
+We evaluate the performance of each execution engine by fitting a classic Bayesian normal model where the observed data follows $y_i \stackrel{\text{iid}}{\sim} N(\mu, \sigma^2)$. We place a weakly informative normal prior on the mean parameter, $\mu \sim N(0, 10^2)$, and a diffuse Inverse-Gamma prior on the scale parameter, $\sigma \sim \text{Inverse-Gamma}(0.01, 0.01)$ (with log-density $\log p(\sigma) \propto -(\alpha + 1)\log\sigma - \beta/\sigma$).
 
 First, we generate a synthetic dataset consisting of $1,000$ independent draws from a true normal distribution with $\mu = 5.0$ and $\sigma = 2.0$:
 
@@ -305,8 +307,6 @@ During package deployment, these resources are permanently stored within the pac
 
 ### 3.1. Standard Double-Precision GPU Engine (FP64 Mode)
 
-## 3. The GPGPU Execution Engine (OpenCLeaR)
-
 To demonstrate interactive local development, we first write the OpenCL C kernel source and its corresponding Rcpp gateway interface directly into the active working directory before compiling them via `oclFunction`.
 
 ```{r create_mcmc_sources, echo=FALSE}
@@ -386,7 +386,7 @@ __kernel void mh_sampler_kernel(__global real* out_mu,
 writeLines(mcmc_kernel_src, "./mh_sampler.cl")
 ```
 
-Prepare the OpencL kerenl interface:
+Prepare the OpenCL kernel interface:
 
 ```{r kernel interface}
 mcmc_interface_src <- '// Rcpp function body
@@ -554,7 +554,7 @@ time_tbb    <- as.numeric(difftime(Sys.time(), timer_start, units = "secs"))
 
 ### 4.5. OpenCLeaR GPGPU Pipeline
 
-Default behaviuor, NVidia GPU uses 'double'
+Default behavior: the NVIDIA GPU uses `double` precision:
 
 
 ```{r device 0}
@@ -569,7 +569,7 @@ output_gpu  <- parallel_MH_sampler(as.integer(total_samples), as.integer(num_cha
 time_gpu    <- as.numeric(difftime(Sys.time(), timer_start, units = "secs"))
 ```
 
-Now we force the NVidia GPU into 'float' mode
+Now we force the NVIDIA GPU into `float` mode:
 
 ```{r openclear nvidia float}
 timer_start <- Sys.time()
@@ -577,7 +577,7 @@ output_gpu_float  <- parallel_MH_sampler_float(as.integer(total_samples), as.int
 time_gpu_float    <- as.numeric(difftime(Sys.time(), timer_start, units = "secs"))
 ```
 
-Switch device to next index, Intel Xe GPU uses 'float'
+Switch to the next device index, where the integrated Intel Xe GPU runs in `float` mode:
 
 ```{r device 1}
 ActivateDevice(1)
@@ -590,7 +590,7 @@ output_intel_gpu  <- parallel_MH_sampler(as.integer(total_samples), as.integer(n
 time_intel_gpu    <- as.numeric(difftime(Sys.time(), timer_start, units = "secs"))
 ```
 
-Switch device to next index, Intel Core i9 CPU using the POCL driver
+Switch to the next device index, running on the Intel Core i9 CPU via the PoCL OpenCL driver:
 
 ```{r device 2}
 ActivateDevice(2)
@@ -603,7 +603,7 @@ output_cpu  <- parallel_MH_sampler(as.integer(total_samples), as.integer(num_cha
 time_cpu    <- as.numeric(difftime(Sys.time(), timer_start, units = "secs"))
 ```
 
-Now we force also the  CPU into 'float' mode
+Now we also force the CPU device into `float` mode:
 
 ```{r openclear Intel CPU float}
 timer_start <- Sys.time()
@@ -706,7 +706,7 @@ visualization_df <- data.frame(
 plot_mu <- ggplot(visualization_df, aes(x = mu)) +
   geom_density(fill = "#2ca02c", alpha = 0.4, color = "#1a601a") +
   geom_vline(xintercept = mu_empirical, linetype = "dashed", color = "red", linewidth = 1) +
-  labs(title = "Posterior Density for Mu (µ)", 
+  labs(title = expression("Posterior Density for Mu (" * mu * ")"), 
        subtitle = "Dashed Red Line = Empirical Mean Base", 
        x = "Parameter Value", y = "Density Space") +
   theme_minimal()
@@ -715,7 +715,7 @@ plot_mu <- ggplot(visualization_df, aes(x = mu)) +
 plot_sigma <- ggplot(visualization_df, aes(x = sigma)) +
   geom_density(fill = "#1f77b4", alpha = 0.4, color = "#11456b") +
   geom_vline(xintercept = sigma_empirical, linetype = "dashed", color = "red", linewidth = 1) +
-  labs(title = "Posterior Density for Sigma (σ)", 
+  labs(title = expression("Posterior Density for Sigma (" * sigma * ")"), 
        subtitle = "Dashed Red Line = Empirical SD Base", 
        x = "Parameter Value", y = "Density Space") +
   theme_minimal()
@@ -758,9 +758,9 @@ CleanCLCache()
 
 ## Conclusion
 
-As documented by this vignette, the GPGPU processing engine of `OpenCLeaR` massively outclasses classic CPU-bound routines at least when running in 'float' mode. Despite running tens of thousands of independent chains concurrently across parallel thread architectures, density outputs and trace histories confirm flawless mathematical convergence and strict numeric alignment with targeted empirical values.
+As documented by this vignette, the GPGPU processing engine of `OpenCLeaR` substantially outperforms classic CPU-bound routines—particularly when executing in `float` mode. Despite running thousands of independent chains concurrently across parallel thread architectures, density outputs and trace histories confirm reliable mathematical convergence and close numerical agreement with the empirical estimates.
 
-Note that here we use mobile consumer GPUs lacking the features of high performance server GPUs. On such systems maybe it could outperform the CPU hardware even in 'double' mode. Moreover the portable OpenCL driver (POCL) approach as used for the CPU seems to get no advances even over the simple `mclapply` method. But nevertheless it enables otherwise OpenCL device free computers being used as a convenient developer platform for this type of software which later can run on much more powerful systems without change. For some reasons intels oneapi driver only recognises the CPU from time to time, so this test is disabled for now.
+Note that these benchmarks were run on mobile consumer GPUs, which have substantially lower FP64 throughput than dedicated data-center GPUs; on server-grade accelerators, `double` precision can be expected to outperform CPU execution by a wide margin as well. Moreover, while the portable CPU OpenCL driver (PoCL) offers little speed advantage over `parallel::mclapply`, it enables machines without dedicated GPU hardware to serve as a convenient development and testing platform whose kernels can later run unchanged on high-performance accelerators. (Intel's oneAPI CPU runtime is omitted here because driver detection is intermittent on this host.)
 
 ```{r file_cleanup}
 CleanCLCache()

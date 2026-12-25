@@ -56,26 +56,26 @@ static inline real compute_sigmoid(real x) {
 writeLines(libkernel_src, "./libkernel.cl")
 ```
 Note that we use an abstract 'real' type instead of 'float' or 'double'
-it will be replaced with the appropriate floating point type depending
-on the capability of your OpenCL device later on the fly. Also note that
-we write floating point constants as '(real)1.0f' forcing them into the
-right format avoiding compiler warnings about 'double' constants appearing in
-a 'float' only environment.
+which is replaced on the fly with the appropriate floating-point type depending
+on the capability of your OpenCL device. Also note that
+we write floating-point constants as '(real)1.0f' to cast them into the
+matching format, avoiding compiler warnings about 'double' constants appearing in
+a 'float'-only environment.
 
 Furthermore the function is defined as 'static inline' which instructs
 the OpenCL compiler built into your OpenCL driver to only include this
-function if it is actually call by one of your kernels. This is
+function if it is actually called by one of your kernels. This is
 important because OpenCL binaries are not dynamically linked as you
-may be accustomed to by your C/C++ experience otherwise.
+may be accustomed to from standard C/C++ toolchains.
 
-In this case we save the helper library in the actual working
+In this case we save the helper library in the current working
 directory and are also referencing it this way './libkernel.cl'. If we
 reference it as 'libkernel.cl' it will be searched under the 'kernel'
-sub directory of the installed library (which is 'system.file("kernel",
+subdirectory of the installed package (which is 'system.file("kernel",
 package = "OpenCLeaR")').  The helper library located there under this
-name contains a collection of '[dpqr]<ditributionname>' functions like
+name contains a collection of '[dpqr]<distributionname>' functions like
 'runif' which can be used in your OpenCL code with similar but not
-completely equal call signatures as in R itself. We will use them in a
+completely identical call signatures as in R itself. We will use them in a
 later example.
 
 ## Section 1.2: Generating the Element-Wise OpenCL Kernel
@@ -114,8 +114,8 @@ scope of variables:
 
 * A variable defined without any prefix is '__private',
 * a variable defined with the prefix '__global' is shared with other
-threads and write access to indices other than 'get_global_id(0)'
-may cause trouble,depending on your algorithm layout.
+threads, and write access to indices other than 'get_global_id(0)'
+may cause race conditions depending on your algorithm layout.
 * A variable with prefix '__constant' is local and immutable. Such
 declarations have to appear at the very beginning of the kernel.
 * There is no 'malloc()', array pointers enter the kernel as '__global'
@@ -136,7 +136,7 @@ signature of our function as follows:
 signature(a = "numeric", b = "numeric")
 ```
 
-So in the first two lines of of the following C++ interface code we grab 
+So in the first two lines of the following C++ interface code we grab 
 these two arguments and store them onto 'NumericVector' variables 
 'r_a' and 'r_b':
 
@@ -195,7 +195,7 @@ Finally we can execute our kernel
 k.run();
 ```
 and transfer the device memory of the result variable 'gpu_c' 
-back in read it in the Rcpp result vector 'r_c'.
+back to host RAM to copy it into the Rcpp result vector 'r_c'.
 
 ```{r create_vector_rcpp_8, eval = FALSE}
 gpu_c.read_from_device();
@@ -249,19 +249,19 @@ case 'system.file("interface", package = "OpenCLeaR")'.
 
 Now we stitch the two parts above together via 'oclFunction'. Its call
 needs the aforementioned call signature and the file paths to a
-kernel,an interface and an optional mathematical library. I f the
+kernel, an interface, and an optional mathematical library. If the
 latter is omitted the 'system' library 'libkernel.cl' sitting at
 'system.file("kernel", package = "OpenCLeaR")' will be used. Remember
 that only functions which are really called at least once will be
-included in the OpenCL binary as they all are declared 'static inline'-
+included in the OpenCL binary as they all are declared 'static inline'.
 
 Furthermore note that we embed the 'OpenCLeaR::oclFunction' into a
 IIEF (Immediately Invoked Function Expression, the
 '(function(){...})()' construct) R wrapper using lexical scoping which
 makes it possible for this function to go into your own R library as
-other R functions, you can prepend a roxygen header containing your
+any other R function: you can prepend a roxygen header containing your
 documentation, roxygen will recognize it as function to be exported
-into your NAMESPACE on so on.
+into your NAMESPACE and so on.
 
 You can look at the 'runifOCL()' functions in the source to learn how
 you can use this wrapping mechanism to cache the result of the
@@ -324,11 +324,11 @@ cat("⏱️ GPU Vector Time:", round(time_gpu_vec, 4), "s (Speedup:", round(time
 ```
 
 In this example the parallel processing overhead of shifting memory
-forth and back between host and device diminishes the speed gain from
+back and forth between host and device diminishes the speed gain from
 OpenCL. Of course this depends on the hardware used to execute this
-example: on some hardware OpenCL is faster on other hardware it is
+example: on some hardware OpenCL is faster, while on other hardware it is
 slower than your CPU. To see real speed gains we have to switch to
-some more realistic examples then one.
+more computationally intensive workloads.
 
 ## Section 1.6: Key OpenCL Design Principles Applied So Far
 
@@ -387,11 +387,11 @@ the dense layer by computing the inner product of the input matrices,
 injects the corresponding bias vector components, and maps the output
 matrix elements directly through the logistic activation function.
 
-Note that we now execute the complete sum on a single compute node,
-the previous example we distributed the sum across all compute
-nodes. But in contrast to the previous example we compute now all
+Note that we now execute the complete inner product on a single compute thread,
+whereas in the previous example we distributed a single element-wise sum across all
+threads. In contrast to the previous example, we now compute all
 weighted sums for a complete neural network in parallel. Each compute
-node represents a single neuron of our neural net.
+thread represents a single output element of our neuronal network.
 
 ```{r create_forward_kernel}
 nn_kernels_src <- '
@@ -514,12 +514,13 @@ cat("⏱️ GPU Vector Time:", round(time_gpu_nnet, 4), "s (Speedup:", round(tim
 ```
 
 Here again the speedup depends on your hardware. If your local BLAS
-libraries use for matrix multiplication are really fast the non
-parallel CPU call might win here.
+libraries used for matrix multiplication are highly optimized, the
+CPU call may still outperform the GPU at this modest matrix size.
 
 ## Section 2.2: Generating the Analytical Backward Pass Kernels
 
 The backward pass requires a modular pipeline to isolate gradients:
+
 * Delta Kernel: Implements the chain rule by scaling the incoming loss
   gradient vector components with the analytical derivative
   (d_sigmoid) of the forward activation states.
@@ -919,11 +920,11 @@ silent_warmup_loop <- nn_train_loop_gpu(mat_X[1:10, ], mat_W, vec_b, mat_dY[1:10
 cat("✅ JIT-Compiler cache verified.\n\n")
 ```
 
-Perform the analoge steps sequentially in pure R to create verification
+Perform the analogous steps sequentially in pure R to create verification
 results and a computing time baseline.
 
 ```{r cpu run}
-cat("⏳ Launching Multi-Epoch Neural Loop on CPU...\n")
+cat("⏳ Launching Multi-Epoch Neuronal Loop on CPU...\n")
 cpu_W <- mat_W
 cpu_b <- vec_b
 start_cpu <- Sys.time()
@@ -946,7 +947,7 @@ ranges. Final discrepancy checks evaluate numerical precision levels
 across host and device allocations before releasing kernel contexts.
 
 ```{r execute_gpu_and_verify}
-cat("⏳ Launching Multi-Epoch Neural Loop on GPGPU...\n")
+cat("⏳ Launching Multi-Epoch Neuronal Loop on GPGPU...\n")
 start_gpu <- Sys.time()
 gpu_loop_res <- nn_train_loop_gpu(mat_X, mat_W, vec_b, mat_dY, lr, epochs)
 end_gpu <- Sys.time()
@@ -970,7 +971,7 @@ if(total_final_diff < 1e-6) {
 
 ```
 
-Now switch to device 1, an Intel Xe GPU, which is only float capabable:
+Now switch to device 1, an Intel Xe GPU, which is only `float`-capable:
 
 ```{r intel}
 ActivateDevice(1)
@@ -979,7 +980,7 @@ silent_warmup_loop <- nn_train_loop_gpu(mat_X[1:10, ], mat_W, vec_b, mat_dY[1:10
 ```
 
 ```{r execute_gpu_and_verify float}
-cat("⏳ Launching Multi-Epoch Neural Loop on GPGPU...\n")
+cat("⏳ Launching Multi-Epoch Neuronal Loop on GPGPU...\n")
 start_gpu <- Sys.time()
 gpu_loop_res <- nn_train_loop_gpu(mat_X, mat_W, vec_b, mat_dY, lr, epochs)
 end_gpu <- Sys.time()
@@ -1028,7 +1029,7 @@ silent_warmup_loop <- nn_train_loop_gpu_float(mat_X[1:10, ], mat_W, vec_b, mat_d
 
 
 ```{r execute_gpu_and_verify float on nvidia}
-cat("⏳ Launching Multi-Epoch Neural Loop on GPGPU...\n")
+cat("⏳ Launching Multi-Epoch Neuronal Loop on GPGPU...\n")
 start_gpu <- Sys.time()
 gpu_loop_res <- nn_train_loop_gpu_float(mat_X, mat_W, vec_b, mat_dY, lr, epochs)
 end_gpu <- Sys.time()
@@ -1053,7 +1054,7 @@ if(total_final_diff < 1e-6) {
 
 # Part 4: Statistical Application – Non-Linear Binary Classification
 
-To demonstrate that our enclosed GPGPU neural network solves real
+To demonstrate that our enclosed GPGPU neuronal network solves real
 statistical estimation problems, we apply it to a **non-linear binary
 classification task**. Suppose we observe $N = 2{,}000$ subjects with
 two standardized predictors $(x_1, x_2)$ and polynomial interaction
@@ -1253,11 +1254,11 @@ obs_df <- data.frame(
 )
 
 ggplot() +
-  geom_raster(data = grid_df, aes(x = x1, y = x2, fill = prob_hat), lr = 0.75) +
+  geom_raster(data = grid_df, aes(x = x1, y = x2, fill = prob_hat), alpha = 0.75) +
   geom_contour(data = grid_df, aes(x = x1, y = x2, z = prob_hat),
                breaks = 0.5, color = "black", linewidth = 1.1) +
   geom_point(data = obs_df, aes(x = x1, y = x2, color = Class),
-             lr = 0.55, size = 1.4) +
+             alpha = 0.55, size = 1.4) +
   scale_fill_gradient2(low = "#2b8cbe", mid = "#f7f7f7", high = "#e34a33",
                        midpoint = 0.5, name = "Est. P(Y=1)") +
   scale_color_manual(values = c("Class 0" = "#08519c", "Class 1" = "#a50f15")) +
@@ -1281,7 +1282,7 @@ caching mechanism: the expensive multi-kernel compilation step happens
 exactly once during the very first invocation, while subsequent
 training cycles instantly execute the pre-compiled VRAM pipeline.
 
-To make a complex architecture like our multi-epoch neural classifier
+To make a complex architecture like our multi-epoch neuronal classifier
 fully compliant with CRAN policies and `roxygen2` documentation
 pipelines, you can package it using the following blueprint:
 
@@ -1291,7 +1292,7 @@ if (getRversion() >= "2.15.1") {
   utils::globalVariables(".nn_classify_gpu_internal")
 }
 
-##' Enclosed Multi-Epoch Neural Network Training via OpenCL
+##' Enclosed Multi-Epoch Neuronal Network Training via OpenCL
 ##' 
 ##' This function demonstrates how to wrap a complex OpenCLeaR JIT-compiled 
 ##' multi-kernel pipeline into a standard R package function utilizing 
@@ -1353,7 +1354,7 @@ nn_classify_gpu <- (function() {
   `oclFunction` allows your package users to seamlessly inject
   hardware control flags at runtime (such as forcing single-precision
   compilation using `force_float = TRUE`) without changing a single
-  line of your C++ backend code.  ```
+  line of your C++ backend code.
 
 ---
 
