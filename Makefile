@@ -181,10 +181,9 @@ reference:
 
 # Builds the source package (.tar.gz) directly via devtools in the parent directory (..)
 # vignettes=TRUE ensures that devtools builds the vignettes cleanly and generates the index.
-
-$(PKG_TAR): $(PKG_SRCS)
+ $(PKG_TAR): $(PKG_SRCS)
 	$(MAKE) build-clean
-	@touch vignettes/*.html
+	@touch vignettes/*.html.asis
 	if [ -f /opt/intel/oneapi/setvars.sh ]; then \
 		. /opt/intel/oneapi/setvars.sh; \
 	fi; \

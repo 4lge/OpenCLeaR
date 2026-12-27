@@ -35,6 +35,7 @@
 ^html(/|$)
 ^Meta$
 ^vignettes/.*\.Rmd$
+^vignettes/.*\.html$
 ^vignettes/.*\.qmd$
 ^vignettes/.*\.png$
 ^vignettes/.*\.pdf$
