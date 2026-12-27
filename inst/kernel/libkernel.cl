@@ -24,7 +24,10 @@
  */
 
 #ifdef __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wunknown-warning-option"
 #pragma clang diagnostic ignored "-Wnan-infinity-disabled"
+#pragma clang diagnostic pop
 #endif
 
 //  define several constants regarding float/double differences
@@ -101,7 +104,7 @@ static inline void atomic_add_real(volatile __global float * const source, const
 #endif
 }
 
-#if defined(cl_khr_fp64) || defined(cl_amd_fp64)
+#if (defined(cl_khr_fp64) || defined(cl_amd_fp64)) && defined(cl_khr_int64_base_atomics)
 /**
  * @brief Lock-free atomic addition for double-precision floating-point values (`double`).
  * @param source Pointer to target value in `__global` device memory.
@@ -2185,7 +2188,6 @@ static inline real rlnorm_internal(real meanlog, real sdlog, RNG_PROTOTYPE) {
  */
 static inline real dcauchy(real x, real location, real scale) {
   if (scale <= (real)0.0f) return (real)0.0f;
-  real x_scaled = (x - location) / scale;
   return (real)(1.0f / M_PI) * (scale / (scale * scale + (x - location) * (x - location)));
 }
 

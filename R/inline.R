@@ -1,3 +1,33 @@
+##' helper function
+##' @keywords internal
+.get_opencl_linker_flags <- function() {
+    sys_name <- Sys.info()[["sysname"]]
+    pkg_lib_dir <- system.file("lib", package = "OpenCLeaR")
+
+    if (.Platform$OS.type == "windows") {
+        paste0(
+            " -L", system.file("libs", package = "OpenCLeaR"), " -l:BACKEND.a ",
+            " -L", system.file("libs/x64", package = "OpenCLeaR"), " -lOpenCL"
+        )
+    } else if (sys_name == "Darwin") {
+        local_dylib <- file.path(pkg_lib_dir, "libOpenCL.dylib")
+        ocl_flag <- if (file.exists(local_dylib)) "-lOpenCL" else "-framework OpenCL"
+        paste0(
+            " ", shQuote(file.path(pkg_lib_dir, "libBACKEND.a")),
+            " -Wl,-rpath,", pkg_lib_dir,
+            " -L", pkg_lib_dir, " ", ocl_flag
+        )
+    } else {
+        paste0(
+            " ", shQuote(file.path(pkg_lib_dir, "libBACKEND.a")),
+            " -Wl,-rpath,", pkg_lib_dir,
+            " -L", pkg_lib_dir,
+            " -Wl,--no-as-needed -lOpenCL -Wl,--as-needed"
+        )
+    }
+}
+
+
 ##' inline plugin
 ##'
 ##' @rdname inline
@@ -27,16 +57,7 @@ inlineCxxPlugin <- function(...) {
     sys_name <- Sys.info()[["sysname"]]
     pkg_lib_dir <- system.file("lib", package = "OpenCLeaR")
 
-    if (.Platform$OS.type == "windows") {
-        ##  Windows: Static linking, NO rpath!
-        linker_flags <- paste(" -L", system.file("libs", package = "OpenCLeaR"), " -l:BACKEND.a ", " -L", system.file("libs/x64", package = "OpenCLeaR")," -lOpenCL", sep="")
-    } else if (sys_name == "Darwin") {
-        ## macOS: Link against the 'lib' path and use macOS rpath
-        linker_flags <- paste(" ", shQuote(file.path(pkg_lib_dir, "libBACKEND.a")), " -Wl,-rpath,", pkg_lib_dir, " -L", pkg_lib_dir, " -framework OpenCL", sep="")
-    } else {
-        ## Linux: Link against the 'lib' path and use Linux rpath
-        linker_flags <- paste(" ", shQuote(file.path(pkg_lib_dir, "libBACKEND.a")), " -Wl,-rpath,", pkg_lib_dir, " -L", pkg_lib_dir, " -Wl,--no-as-needed -lOpenCL -Wl,--as-needed", sep="")
-    }
+    linker_flags <- .get_opencl_linker_flags()
 
     plugin <- Rcpp::Rcpp.plugin.maker(
                         include.before = "#include <regex>\n#include \"CLpp.hpp\"\n#include \"init.hpp\"\n#include \"cl_error_lookup.hpp\"\nstatic std::string global_math_library_code = \"\\n\"; inline std::string get_opencl_c_code() { return global_math_library_code; }\n",
@@ -72,16 +93,7 @@ inlineCxxPluginFloat <- function(...) {
     sys_name <- Sys.info()[["sysname"]]
     pkg_lib_dir <- system.file("lib", package = "OpenCLeaR")
 
-    if (.Platform$OS.type == "windows") {
-        ##  Windows: Static linking, NO rpath!
-        linker_flags <- paste(" -L", system.file("libs", package = "OpenCLeaR"), " -l:BACKEND.a ", " -L", system.file("libs/x64", package = "OpenCLeaR")," -lOpenCL", sep="")
-    } else if (sys_name == "Darwin") {
-        ## macOS: Link against the 'lib' path and use macOS rpath
-        linker_flags <- paste(" ", shQuote(file.path(pkg_lib_dir, "libBACKEND.a")), " -Wl,-rpath,", pkg_lib_dir, " -L", pkg_lib_dir, " -framework OpenCL", sep="")
-    } else {
-        ## Linux: Link against the 'lib' path and use Linux rpath
-        linker_flags <- paste(" ", shQuote(file.path(pkg_lib_dir, "libBACKEND.a")), " -Wl,-rpath,", pkg_lib_dir, " -L", pkg_lib_dir, " -Wl,--no-as-needed -lOpenCL -Wl,--as-needed", sep="")
-    }
+    linker_flags <- .get_opencl_linker_flags()
 
     plugin <- Rcpp::Rcpp.plugin.maker(
                         include.before = "#include <regex>\n#include \"CLpp.hpp\"\n#include \"init.hpp\"\n#include \"cl_error_lookup.hpp\"\nstatic std::string global_math_library_code = \"\\n\";  inline std::string get_opencl_c_code() { return global_math_library_code; }\n",
@@ -118,16 +130,7 @@ inlineCxxPluginDouble <- function(...) {
     sys_name <- Sys.info()[["sysname"]]
     pkg_lib_dir <- system.file("lib", package = "OpenCLeaR")
 
-    if (.Platform$OS.type == "windows") {
-        ##  Windows: Static linking, NO rpath!
-        linker_flags <- paste(" -L", system.file("libs", package = "OpenCLeaR"), " -l:BACKEND.a ", " -L", system.file("libs/x64", package = "OpenCLeaR")," -lOpenCL", sep="")
-    } else if (sys_name == "Darwin") {
-        ## macOS: Link against the 'lib' path and use macOS rpath
-        linker_flags <- paste(" ", shQuote(file.path(pkg_lib_dir, "libBACKEND.a")), " -Wl,-rpath,", pkg_lib_dir, " -L", pkg_lib_dir, " -framework OpenCL", sep="")
-    } else {
-        ## Linux: Link against the 'lib' path and use Linux rpath
-        linker_flags <- paste(" ", shQuote(file.path(pkg_lib_dir, "libBACKEND.a")), " -Wl,-rpath,", pkg_lib_dir, " -L", pkg_lib_dir, " -Wl,--no-as-needed -lOpenCL -Wl,--as-needed", sep="")
-    }
+    linker_flags <- .get_opencl_linker_flags()
 
     plugin <- Rcpp::Rcpp.plugin.maker(
                         include.before = "#include <regex>\n#include \"CLpp.hpp\"\n#include \"init.hpp\"\n#include \"cl_error_lookup.hpp\"\nstatic std::string global_math_library_code = \"\\n\"; inline std::string get_opencl_c_code() { return global_math_library_code; }\n",

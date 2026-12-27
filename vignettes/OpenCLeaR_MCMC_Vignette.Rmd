@@ -1,7 +1,7 @@
 ---
 title: "OpenCLeaR: GPGPU-Accelerated MCMC Sampling"
 subtitle: "From Serial R Code to Hardware-Parallelized Markov Chains"
-author: "OpenCLeaR Developer"
+author: "Albrecht Gebhardt <albrecht.gebhardt@aau.at>"
 date: "`r Sys.Date()`"
 output:
   pdf_document: 

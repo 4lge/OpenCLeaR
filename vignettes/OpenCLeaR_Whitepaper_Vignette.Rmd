@@ -1,7 +1,7 @@
 ---
 title: "OpenCLeaR: Architectural Internals and Runtime JIT Compilation"
 subtitle: "Breaking the Static Compilation Barrier in Parallel R Packages"
-author: "OpenCLeaR Developer"
+author: "Albrecht Gebhardt <albrecht.gebhardt@aau.at>"
 date: "`r Sys.Date()`"
 output:
   rmarkdown::html_vignette:

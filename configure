@@ -43,10 +43,15 @@ echo "** SUCCESSFULLY BUILT OPENCL BACKEND CODE! **"
 # Go back to the main directory of the package
 cd ../../..
 
-# Determine OpenCL linker flags (local fallback if built, otherwise system -lOpenCL)
+UNAME=$(uname)
+
+# Determine OpenCL linker flags (local fallback if built, otherwise system OpenCL)
 if [ -f "src/backend/build/local_install/lib/libOpenCL.so" ] || [ -f "src/backend/build/local_install/lib/libOpenCL.dylib" ]; then
     LOCAL_OCL_LIBS="-Lbackend/build/local_install/lib -lOpenCL"
     HAS_LOCAL_OCL=1
+elif [ "${UNAME}" = "Darwin" ]; then
+    LOCAL_OCL_LIBS="-framework OpenCL"
+    HAS_LOCAL_OCL=0
 else
     LOCAL_OCL_LIBS="-lOpenCL"
     HAS_LOCAL_OCL=0
@@ -55,8 +60,6 @@ fi
 # =========================================================================
 #  Generate platform-specific src/Makevars (static linking of libBACKEND.a)
 # =========================================================================
-UNAME=$(uname)
-
 if [ "${UNAME}" = "Darwin" ]; then
     cat << EOF > src/Makevars
 PKG_CPPFLAGS = -I./backend/include -I./backend/build/local_install/include -DBUILDING_STATIC_R_PACKAGE -DOPENCLEAR_NO_OUTPUT -DOPENCLEAR_R_BUILD

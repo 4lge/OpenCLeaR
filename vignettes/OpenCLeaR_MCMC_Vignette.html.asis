@@ -15,9 +15,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-<meta name="author" content="OpenCLeaR Developer" />
+<meta name="author" content="Albrecht Gebhardt albrecht.gebhardt@aau.at" />
 
-<meta name="date" content="2026-12-25" />
+<meta name="date" content="2026-12-27" />
 
 <title>OpenCLeaR: GPGPU-Accelerated MCMC Sampling</title>
 
@@ -347,8 +347,8 @@ code > span.er { color: #a61717; background-color: #e3d2d2; }
 Sampling</h1>
 <h3 class="subtitle">From Serial R Code to Hardware-Parallelized Markov
 Chains</h3>
-<h4 class="author">OpenCLeaR Developer</h4>
-<h4 class="date">2026-12-25</h4>
+<h4 class="author">Albrecht Gebhardt <a href="mailto:albrecht.gebhardt@aau.at" class="email">albrecht.gebhardt@aau.at</a></h4>
+<h4 class="date">2026-12-27</h4>
 
 
 
@@ -954,7 +954,7 @@ convergence traceplots.</p>
 <tr class="odd">
 <td align="left">🔴 Pure R Script (1 Core)</td>
 <td align="left">Double</td>
-<td align="left">34.7793s</td>
+<td align="left">33.2905s</td>
 <td align="left">1.00x (Baseline)</td>
 <td align="right">5.0084</td>
 <td align="right">2.0273</td>
@@ -962,64 +962,64 @@ convergence traceplots.</p>
 <tr class="even">
 <td align="left">🟤 R Subprocesses (mclapply Multi)</td>
 <td align="left">Double</td>
-<td align="left">3.8593s</td>
-<td align="left">9.01x</td>
+<td align="left">4.0931s</td>
+<td align="left">8.13x</td>
 <td align="right">5.0084</td>
 <td align="right">2.0273</td>
 </tr>
 <tr class="odd">
 <td align="left">🟠 Native C++ Kernel (1 Thread)</td>
 <td align="left">Double</td>
-<td align="left">11.6314s</td>
-<td align="left">2.99x</td>
+<td align="left">12.4261s</td>
+<td align="left">2.68x</td>
 <td align="right">5.0086</td>
 <td align="right">2.0275</td>
 </tr>
 <tr class="even">
 <td align="left">🟡 RcppParallel TBB (CPU Threads)</td>
 <td align="left">Double</td>
-<td align="left">0.9606s</td>
-<td align="left">36.21x</td>
+<td align="left">0.9754s</td>
+<td align="left">34.13x</td>
 <td align="right">5.0085</td>
 <td align="right">2.0760</td>
 </tr>
 <tr class="odd">
 <td align="left">🚀 OpenCLeaR: NVIDIA GPU (Dev 0) double</td>
 <td align="left">Double</td>
-<td align="left">2.7576s</td>
-<td align="left">12.61x</td>
+<td align="left">2.7435s</td>
+<td align="left">12.13x</td>
 <td align="right">5.0085</td>
 <td align="right">2.0757</td>
 </tr>
 <tr class="even">
 <td align="left">🚀 OpenCLeaR: NVIDIA GPU (Dev 0) float</td>
 <td align="left">Float</td>
-<td align="left">0.3803s</td>
-<td align="left">91.46x</td>
+<td align="left">0.3830s</td>
+<td align="left">86.92x</td>
 <td align="right">5.0089</td>
 <td align="right">2.0759</td>
 </tr>
 <tr class="odd">
 <td align="left">🚀 OpenCLeaR: Intel GPU (Dev 1) float</td>
 <td align="left">Float</td>
-<td align="left">0.9229s</td>
-<td align="left">37.68x</td>
+<td align="left">0.9611s</td>
+<td align="left">34.64x</td>
 <td align="right">5.0080</td>
 <td align="right">2.0759</td>
 </tr>
 <tr class="even">
 <td align="left">🚀 OpenCLeaR: Intel CPU (Dev 2) POCL double</td>
 <td align="left">Double</td>
-<td align="left">9.2909s</td>
-<td align="left">3.74x</td>
+<td align="left">9.4432s</td>
+<td align="left">3.53x</td>
 <td align="right">5.0085</td>
 <td align="right">2.0760</td>
 </tr>
 <tr class="odd">
 <td align="left">🚀 OpenCLeaR: Intel CPU (Dev 2) POCL float</td>
 <td align="left">Float</td>
-<td align="left">7.9739s</td>
-<td align="left">4.36x</td>
+<td align="left">8.1012s</td>
+<td align="left">4.11x</td>
 <td align="right">5.0084</td>
 <td align="right">2.0760</td>
 </tr>
